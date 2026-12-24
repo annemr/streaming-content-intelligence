@@ -1,0 +1,125 @@
+# Sources. Every URL here was copied from the publisher's own page (see "page"), not
+# written from memory. Raw files land in the git-ignored data/raw/<source>/.
+# Files added by hand anywhere under data/raw/<source>/ are picked up the same way.
+#
+# header:     exact first line of the file (tab-separated); a file with another header fails.
+# grain:      columns unique per file; grain_sorted = true: checked as strictly ascending
+#             (string order), which is how IMDb sorts its files (no memory needed).
+# min_rows / max_rows: data rows (header excluded) allowed per file; outside the range fails.
+#   - Netflix Top 10: a file must have at least the previous load's row count of its source
+#     (the history only grows) and at most 1.5x it, checked at load time. The range below
+#     applies only to a source's first load (0.9x to 1.5x of the 2026-12-03 download).
+#   - What We Watched: 10,000 to 30,000 rows per report (observed 15,569 to 18,217).
+#   - IMDb raw (full .gz) files: 0.9x to 1.5x of the 2026-12-03 download.
+# extract_min_rows / extract_max_rows (IMDb): data rows of the filtered extract that is loaded;
+#   0.8x to 1.5x the first filter run.
+
+user_agent = "streaming-content-intelligence/0.1 (personal non-commercial portfolio project)"
+
+[sources.netflix_top10_global]
+page = "https://www.netflix.com/tudum/top10"
+urls = ["https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv"]
+pattern = "*.tsv"
+format = "tsv"
+header = "week\tcategory\tweekly_rank\tshow_title\tseason_title\tweekly_hours_viewed\truntime\tweekly_views\tcumulative_weeks_in_top_10"
+min_rows = 10188
+max_rows = 16980
+grain = ["week", "category", "weekly_rank"]
+
+[sources.netflix_top10_countries]
+page = "https://www.netflix.com/tudum/top10"
+urls = ["https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv"]
+pattern = "*.tsv"
+format = "tsv"
+header = "country_name\tcountry_iso2\tweek\tcategory\tweekly_rank\tshow_title\tseason_title\tcumulative_weeks_in_top_10"
+min_rows = 474372
+max_rows = 790620
+grain = ["country_iso2", "week", "category", "weekly_rank"]
+
+# What We Watched engagement reports, one .xlsx per half-year. Article pages, in order:
+#   https://about.netflix.com/en/news/what-we-watched-a-netflix-engagement-report (2023 Jan-Jun)
+#   https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2023
+#   https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2024
+#   https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2024
+#   https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025
+#   https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025
+#   https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026
+[sources.netflix_www]
+page = "https://about.netflix.com/en/newsroom"
+urls = [
+    "https://assets.ctfassets.net/4cd45et68cgf/1HyknFM84ISQpeua6TjM7A/97a0a393098937a8f29c9d29c48dbfa8/What_We_Watched_A_Netflix_Engagement_Report_2023Jan-Jun.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/inuAnzotdsAEgbInGLzH5/1be323ba419b2af3a96bffa29acc31a3/What_We_Watched_A_Netflix_Engagement_Report_2023Jul-Dec.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/2PoZlfdc46dH2gQvI8eUzI/9db5840720c47acfcf7b89ffe2402860/What_We_Watched_A_Netflix_Engagement_Report_2024Jan-Jun.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/6XSmoEjBjVMPRtYybT9d1E/8c0b0b2645b8712d5597b0bdbe0d64e2/What_We_Watched_A_Netflix_Engagement_Report_2024Jul-Dec.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/mplcXj5ulHDfbCPCr0f0I/5dbb6ec09f03df89706476e380e9b8bd/What_We_Watched_A_Netflix_Engagement_Report_2025Jan-Jun.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/2vdDPGLKA0XX2cjF2APJFn/7f1c367b39ed73a6a588751d3c5d0252/What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.xlsx",
+    "https://assets.ctfassets.net/4cd45et68cgf/40WGcHJa9vRua31kU6Gbz5/43b15c7fbd6924392fc80e885839e39f/Netflix-s_What_We_Watched_Report_2026Jan-Jun__1_.xlsx",
+]
+pattern = "*.xlsx"
+format = "xlsx"
+header = ""
+min_rows = 10000
+max_rows = 30000
+grain = ["sheet_name", "sheet_row"]
+# Header rows (columns B onward) seen in the seven reports: 2023 H1 has four columns, the
+# later reports add Runtime and Views.
+www_layouts = [
+    ["Title", "Available Globally?", "Release Date", "Hours Viewed"],
+    ["Title", "Available Globally?", "Release Date", "Hours Viewed", "Runtime", "Views"],
+]
+# The smallest sheet seen has 6,599 data rows.
+www_min_data_rows_per_sheet = 5000
+
+# IMDb non-commercial datasets: https://data.imdb.com/non-commercial-datasets/ (developer.imdb.com/non-commercial-datasets/
+# redirects there, 301, 2026-12-03). Licence: non-commercial use, with attribution (README).
+[sources.imdb_title_basics]
+page = "https://data.imdb.com/non-commercial-datasets/"
+urls = ["https://datasets.imdbws.com/title.basics.tsv.gz"]
+pattern = "title.basics*.tsv.gz"
+format = "tsv.gz"
+header = "tconst\ttitleType\tprimaryTitle\toriginalTitle\tisAdult\tstartYear\tendYear\truntimeMinutes\tgenres"
+min_rows = 11724829
+max_rows = 19541382
+extract_min_rows = 812544
+extract_max_rows = 1523520
+grain = ["tconst"]
+grain_sorted = true
+
+[sources.imdb_title_episode]
+page = "https://data.imdb.com/non-commercial-datasets/"
+urls = ["https://datasets.imdbws.com/title.episode.tsv.gz"]
+pattern = "title.episode*.tsv.gz"
+format = "tsv.gz"
+header = "tconst\tparentTconst\tseasonNumber\tepisodeNumber"
+min_rows = 9080262
+max_rows = 15133771
+extract_min_rows = 719285
+extract_max_rows = 1348660
+grain = ["tconst"]
+grain_sorted = true
+
+[sources.imdb_title_ratings]
+page = "https://data.imdb.com/non-commercial-datasets/"
+urls = ["https://datasets.imdbws.com/title.ratings.tsv.gz"]
+pattern = "title.ratings*.tsv.gz"
+format = "tsv.gz"
+header = "tconst\taverageRating\tnumVotes"
+min_rows = 1565097
+max_rows = 2608495
+extract_min_rows = 291522
+extract_max_rows = 546604
+grain = ["tconst"]
+grain_sorted = true
+
+[sources.imdb_title_akas]
+page = "https://data.imdb.com/non-commercial-datasets/"
+urls = ["https://datasets.imdbws.com/title.akas.tsv.gz"]
+pattern = "title.akas*.tsv.gz"
+format = "tsv.gz"
+header = "titleId\tordering\ttitle\tregion\tlanguage\ttypes\tattributes\tisOriginalTitle"
+min_rows = 54717085
+max_rows = 91195143
+extract_min_rows = 4283077
+extract_max_rows = 8030770
+grain = ["titleId", "ordering"]
+grain_sorted = true

@@ -1,0 +1,14 @@
+netflix_key,netflix_source,title_a,title_b,content_types,in_global,in_countries,first_week,status,reason,tconst,stage,matched_field,score,season_number,season_in_imdb,candidates,imdb_load_id,matched_at
+top10Harbor Lightsfilm,top10,Harbor Lights,,film,true,true,2026-11-22,matched,,tt8000001,1,primary,0.95,,,"[[""tt8000001"", 1, ""primary"", 0.95]]",I2,2026-12-11 00:00:00 UTC
+top10The Quiet CoastThe Quiet Coast: Season 2tv,top10,The Quiet Coast,The Quiet Coast: Season 2,tv,true,false,2026-11-29,ambiguous,tie,,,,,2,,"[[""tt8000002"", 1, ""primary"", 0.9], [""tt8000003"", 1, ""primary"", 0.9]]",I2,2026-12-11 00:00:00 UTC
+top10Old Reelfilm,top10,Old Reel,,film,true,false,2021-07-04,unmatched,no_candidate,,,,,,,[],I2,2026-12-11 00:00:00 UTC
+"top10Ordinary Folk: The ""Lost"" TapesOrdinary Folk: The ""Lost"" Tapes: Season 1tv",top10,"Ordinary Folk: The ""Lost"" Tapes","Ordinary Folk: The ""Lost"" Tapes: Season 1",tv,false,true,2026-11-29,matched,,tt8000004,1,primary,0.9,1,true,"[[""tt8000004"", 1, ""primary"", 0.9]]",I2,2026-12-11 00:00:00 UTC
+"top10""Hello"" Againfilm",top10,"""Hello"" Again",,film,false,true,2026-11-29,unmatched,reviewed_no_match,,,,,,,[],I2,2026-12-11 00:00:00 UTC
+top10Nightfall DiariesNightfall Diaries: Limited Seriestv,top10,Nightfall Diaries,Nightfall Diaries: Limited Series,tv,true,false,2026-11-29,matched,,tt8000005,2,primary,0.85,1,,"[[""tt8000005"", 2, ""primary"", 0.85]]",I2,2026-12-11 00:00:00 UTC
+top10Simple ShowSimple Show: Season 1tv,top10,Simple Show,Simple Show: Season 1,tv,false,true,2026-11-29,matched,vote_ratio,tt8000006,1,primary,0.95,1,false,"[[""tt8000006"", 1, ""primary"", 0.95]]",I2,2026-12-11 00:00:00 UTC
+wwwQuiet Coast: Season 2Costa Silenciosa: Temporada 2,www,Quiet Coast: Season 2,Costa Silenciosa: Temporada 2,tv,,,,unmatched,fuzzy_only,,,,,2,,"[[""tt8000002"", 3, ""primary"", 0.7]]",I2,2026-12-11 00:00:00 UTC
+wwwHarbor Lights,www,Harbor Lights,,film,,,,matched,,tt8000001,1,primary,0.95,,,"[[""tt8000001"", 1, ""primary"", 0.95]]",I2,2026-12-11 00:00:00 UTC
+wwwThe Night OwlsLos Búhos,www,The Night Owls,Los Búhos,,,,,unmatched,imdb_stale,,,,,,,[],I2,2026-12-11 00:00:00 UTC
+wwwPaper Kites: Limited Series,www,Paper Kites: Limited Series,,tv,,,,matched,,tt8000007,1,primary,0.9,1,,"[[""tt8000007"", 1, ""primary"", 0.9]]",I2,2026-12-11 00:00:00 UTC
+wwwSolo Climb,www,Solo Climb,,,,,,matched,,tt8000008,1,primary,0.9,,,"[[""tt8000008"", 1, ""primary"", 0.9]]",I2,2026-12-11 00:00:00 UTC
+wwwTidewater: Season 1,www,Tidewater: Season 1,,tv,,,,matched,,tt8000009,1,primary,0.95,1,true,"[[""tt8000009"", 1, ""primary"", 0.95]]",I2,2026-12-11 00:00:00 UTC

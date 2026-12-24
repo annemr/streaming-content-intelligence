@@ -1,0 +1,118 @@
+version: 2
+
+# Raw tables loaded by ingestion: every data column is text, as in the files; each row has
+# _load_id, _source_file, _file_sha256 and _loaded_at. Every version of a file is kept under its own
+# _load_id, so the raw grain always includes _load_id. Staging picks the right load (R1).
+#
+# Fixture mode (`make check-dbt`, var use_fixtures): the source points at the target schema, where
+# the made-up seeds in seeds/fixtures/ land under the same table names.
+#
+# Freshness (R7, run by `make transform` only):
+#   - Top 10 on data time (latest week): warn after 9 days, error after 16.
+#   - IMDb on load time: warn after 35 days, error after 45 (refreshed monthly).
+#   - What We Watched on load time: warn after 400 days, error after 460, because Netflix moves to
+#     annual engagement reports from Q1 2027.
+
+sources:
+  - name: raw
+    database: iceberg
+    schema: "{{ target.schema if var('use_fixtures', false) else var('raw_schema') }}"
+    tables:
+      - name: netflix_top10_global
+        description: >
+          Netflix global Top 10, all weeks; every load is the full history. Raw grain:
+          (_load_id, week, category, weekly_rank).
+        config:
+          loaded_at_field: "cast(cast(week as date) as timestamp(6) with time zone)"
+          freshness:
+            warn_after: {count: 9, period: day}
+            error_after: {count: 16, period: day}
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+          - name: show_title
+            data_tests: [well_formed_csv_quotes]
+          - name: season_title
+            data_tests: [well_formed_csv_quotes]
+
+      - name: netflix_top10_countries
+        description: >
+          Netflix Top 10 by country, all weeks; every load is the full history. Raw grain:
+          (_load_id, country_iso2, week, category, weekly_rank).
+        config:
+          loaded_at_field: "cast(cast(week as date) as timestamp(6) with time zone)"
+          freshness:
+            warn_after: {count: 9, period: day}
+            error_after: {count: 16, period: day}
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+          - name: country_name
+            data_tests: [well_formed_csv_quotes]
+          - name: show_title
+            data_tests: [well_formed_csv_quotes]
+          - name: season_title
+            data_tests: [well_formed_csv_quotes]
+
+      - name: netflix_www
+        description: >
+          What We Watched reports, every sheet row of every report (title rows, headers and
+          footnotes), converted from .xlsx. Raw grain: (_load_id, sheet_name, sheet_row).
+        config:
+          loaded_at_field: _loaded_at
+          freshness:
+            warn_after: {count: 400, period: day}
+            error_after: {count: 460, period: day}
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+          - name: _source_file
+            description: >
+              File name holding the report period, e.g. ..._2025Jul-Dec__6_.tsv (R6a). The
+              pattern is the same as the macro www_period_regex() used by the model.
+            data_tests:
+              - matches_regex:
+                  arguments:
+                    pattern: "(20[0-9]{2})(Jan-Jun|Jul-Dec)[^/]*$"
+
+      - name: imdb_title_basics
+        description: "IMDb title.basics extract. Raw grain: (_load_id, tconst)."
+        config: &imdb_freshness
+          loaded_at_field: _loaded_at
+          freshness:
+            warn_after: {count: 35, period: day}
+            error_after: {count: 45, period: day}
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+
+      - name: imdb_title_episode
+        description: "IMDb title.episode extract. Raw grain: (_load_id, tconst)."
+        config: *imdb_freshness
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+
+      - name: imdb_title_ratings
+        description: "IMDb title.ratings extract. Raw grain: (_load_id, tconst)."
+        config: *imdb_freshness
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+
+      - name: imdb_title_akas
+        description: "IMDb title.akas extract. Raw grain: (_load_id, titleid, ordering)."
+        config: *imdb_freshness
+        columns:
+          - name: _load_id
+            data_tests: [not_null]
+
+      - name: load_manifest
+        description: >
+          One row per landed or loaded file. For IMDb, derived_from holds the filter
+          set that identifies an ingest run (R1), and for a `reused` row the load it reuses.
+
+      - name: load_retired
+        description: >
+          Loads removed by make imdb-retention (rows deleted; their manifest rows stay). A run
+          naming a retired load fails assert_imdb_newest_run_complete.

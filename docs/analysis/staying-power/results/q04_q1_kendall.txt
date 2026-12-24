@@ -1,0 +1,12 @@
+# query: docs/analysis/staying-power/queries/q04_q1_kendall.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+list	staying	n	kendall_tau_b
+Films (English)	half_life_weeks	469	-0.11709424639042113
+Films (English)	weeks_charted	1108	0.43805601371077724
+Films (Non-English)	half_life_weeks	626	-0.13037045203319933
+Films (Non-English)	weeks_charted	1155	0.5676758548906395
+TV (English)	half_life_weeks	432	-0.11099047283837425
+TV (English)	weeks_charted	965	0.5613152432467379
+TV (Non-English)	half_life_weeks	433	-0.07281869028041586
+TV (Non-English)	weeks_charted	828	0.3097637303428866

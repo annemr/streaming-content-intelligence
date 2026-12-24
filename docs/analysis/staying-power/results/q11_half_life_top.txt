@@ -1,0 +1,34 @@
+# query: docs/analysis/staying-power/queries/q11_half_life_top.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+list	half_life_weeks	runs	top_rank
+Films (English)	7.730769230769231	1	1
+Films (English)	4.0	1	2
+Films (English)	3.4423076923076925	1	3
+Films (English)	3.3410852713178296	1	4
+Films (English)	3.1390041493775933	1	5
+Films (English)	3.0410628019323673	1	6
+Films (English)	3.0	1	7
+Films (English)	2.625	1	8
+Films (English)	2.423076923076923	1	9
+Films (English)	2.3923076923076922	1	10
+Films (Non-English)	3.4785353535353534	1	1
+Films (Non-English)	2.6615384615384614	1	2
+Films (Non-English)	2.2533333333333334	1	3
+Films (Non-English)	2.0	127	4
+TV (English)	6.569767441860465	1	1
+TV (English)	6.549618320610687	1	2
+TV (English)	5.0	1	3
+TV (English)	4.0	2	4
+TV (English)	3.857142857142857	1	6
+TV (English)	3.712121212121212	1	7
+TV (English)	3.5715328467153284	1	8
+TV (English)	3.0	9	9
+TV (Non-English)	4.199751861042183	1	1
+TV (Non-English)	4.0	3	2
+TV (Non-English)	3.986166007905138	1	5
+TV (Non-English)	3.8337893296853625	1	6
+TV (Non-English)	3.5955882352941178	1	7
+TV (Non-English)	3.580148619957537	1	8
+TV (Non-English)	3.5164556962025317	1	9
+TV (Non-English)	3.35625	1	10

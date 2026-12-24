@@ -1,0 +1,8 @@
+# query: docs/analysis/staying-power/queries/x06_load_diff.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+direction	category	rows_
+in earlier load only	Films (Non-English)	1
+in earlier load only	TV (English)	21
+in later load only	Films (Non-English)	1
+in later load only	TV (English)	21

@@ -1,0 +1,143 @@
+version: 2
+
+# Dimensional model. Every model
+# states its grain and has a uniqueness test on it; every fact key has a relationship test.
+
+models:
+  - name: dim_title
+    description: >
+      Grain: one row per title_key: a Netflix title, either a Top 10 show title and
+      content type and global language group (unresolved and country-only keys too), or a
+      What We Watched title with no Top 10 attachment. match_status is show-level (matched,
+      mixed, ambiguous, unmatched; split and unresolved for a show in two language groups); IMDb
+      attributes only when matched.
+      History: snapshot dim_title_history.
+    columns:
+      - name: title_key
+        data_tests: [unique, not_null]
+      - name: title_source
+        data_tests: [not_null, {accepted_values: {arguments: {values: ['top10', 'www']}}}]
+      - name: match_status
+        data_tests: [not_null, {accepted_values: {arguments: {values: ['matched', 'mixed', 'ambiguous', 'unmatched', 'split', 'unresolved']}}}]
+
+  - name: dim_season
+    description: >
+      Grain: one row per season_key: each Top 10 (title_key, season title)
+      (G1 B: a global season sits under its language-group key), plus one "not applicable" member per dim_title row.
+    columns:
+      - name: season_key
+        data_tests: [unique, not_null]
+      - name: title_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+
+  - name: dim_country
+    description: "Grain: one row per country_iso2 in the Top 10 country lists."
+    columns:
+      - name: country_iso2
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: >
+      Grain: one row per day, with week_end (the Sunday ending its Monday-to-Sunday
+      Top 10 week), week_start and half_year.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: dim_report_period
+    description: "Grain: one row per What We Watched half-year report period."
+    columns:
+      - name: report_period
+        data_tests: [unique, not_null]
+
+  - name: fct_title_week_global
+    description: "Grain: one row per (week_end, category, weekly_rank)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_end, category, weekly_rank]
+      # A title and season charts once a week (an error, not a warning).
+      - unique_combination:
+          arguments:
+            columns: [week_end, title_key, season_key]
+    columns:
+      - name: week_end
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_date')", field: date_day}}
+      - name: title_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+      - name: season_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+
+  - name: fct_title_week_country_rank
+    description: "Grain: one row per (country_iso2, week_end, category, weekly_rank)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [country_iso2, week_end, category, weekly_rank]
+    columns:
+      - name: country_iso2
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_country')", field: country_iso2}}
+      - name: week_end
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_date')", field: date_day}}
+      - name: title_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+      - name: season_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+
+  - name: fct_title_halfyear
+    description: >
+      Grain: one row per (report_period, sheet_name, sheet_row): What We Watched
+      title rows, without the Other total rows.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_period, sheet_name, sheet_row]
+    columns:
+      - name: report_period
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_report_period')", field: report_period}}
+      - name: title_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+      - name: season_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+
+  - name: rpt_hours_reconciliation
+    description: >
+      Grain: one row per (title_key, season_key, report_period) with a What We Watched row and at
+      least one global Top 10 week wholly inside the half-year. within_tolerance:
+      weekly sum <= WWW hours + tolerance; NULL when WWW has no row (www_rows 0) or two or more.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_key, season_key, report_period]
+    columns:
+      - name: title_key
+        data_tests:
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+      - name: season_key
+        data_tests:
+          - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+      - name: report_period
+        data_tests:
+          - relationships: {arguments: {to: "ref('dim_report_period')", field: report_period}}

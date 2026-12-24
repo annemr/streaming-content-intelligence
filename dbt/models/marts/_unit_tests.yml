@@ -1,0 +1,203 @@
+# Golden tests: written before the model SQL. Each expected row was derived by hand from the
+# given rows and the model rules. None is copied from model output. Status: hand-checked.
+# Format: dbt-core 1.12.7 unit tests (`given` input rows, `expect` output rows; only the columns
+# listed are compared).
+version: 2
+
+unit_tests:
+  - name: dim_date_week_across_30_june
+    description: >
+      Top 10 weeks run Monday to Sunday and `week` is the Sunday. The
+      week ending Sunday 2023-07-02 starts Monday 2023-06-26; its first five days fall in 2023H1 and
+      the last two in 2023H2. The date range runs from the Monday of the first week (or the first
+      report_start, if earlier) to the last week or the last report_end, whichever is later.
+    model: dim_date
+    given:
+      - input: ref('stg_netflix_top10_global')
+        rows:
+          - {week: 2023-07-02}
+      - input: ref('stg_netflix_www_titles')
+        rows:
+          - {report_start: 2023-06-28, report_end: 2023-06-30}
+    expect:
+      rows:
+        - {date_day: 2023-06-26, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H1'}
+        - {date_day: 2023-06-27, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H1'}
+        - {date_day: 2023-06-28, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H1'}
+        - {date_day: 2023-06-29, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H1'}
+        - {date_day: 2023-06-30, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H1'}
+        - {date_day: 2023-07-01, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H2'}
+        - {date_day: 2023-07-02, week_start: 2023-06-26, week_end: 2023-07-02, half_year: '2023H2'}
+
+  - name: dim_title_show_level_match_status
+    description: >
+      Show-level status: matched with a tconst only when every Top 10 string of
+      the (show, content type) is matched to one tconst; mixed when some are matched but not all or
+      not to one tconst; else ambiguous if any is; else unmatched. WWW strings linked to a show do
+      not count. A show with two global language groups is split; its
+      language keys get status split and its unresolved key status unresolved, never a tconst
+      (one matcher row cannot say which work it matched).
+      WWW-only titles take their own strings. IMDb attributes only when matched.
+    model: dim_title
+    given:
+      - input: ref('int_top10_title_keys')
+        rows:
+          - {title_key: k1, show_title: Film A, content_type: film, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+          - {title_key: k2, show_title: Show B, content_type: tv, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+          - {title_key: k3, show_title: Show C, content_type: tv, language_group: Non-English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+          - {title_key: k4, show_title: Show D, content_type: tv, language_group: null, key_kind: country_only, is_resolved_key: true, n_language_groups: 0}
+          - {title_key: k6a, show_title: Split F, content_type: film, language_group: English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+          - {title_key: k6b, show_title: Split F, content_type: film, language_group: Non-English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+          - {title_key: k6u, show_title: Split F, content_type: film, language_group: null, key_kind: unresolved, is_resolved_key: true, n_language_groups: 2}
+      - input: ref('int_title_map')
+        rows:
+          - {string_source: top10, title_source: top10, title_key: k1, string_title_a: Film A, content_type: film, status: matched, tconst: tt1}
+          - {string_source: www, title_source: top10, title_key: k1, string_title_a: Film A, content_type: film, status: unmatched, tconst: null}
+          - {string_source: top10, title_source: top10, title_key: k2, string_title_a: Show B, content_type: tv, status: matched, tconst: tt2}
+          - {string_source: top10, title_source: top10, title_key: k2, string_title_a: Show B, content_type: tv, status: matched, tconst: tt2}
+          - {string_source: top10, title_source: top10, title_key: k3, string_title_a: Show C, content_type: tv, status: matched, tconst: tt3}
+          - {string_source: top10, title_source: top10, title_key: k3, string_title_a: Show C, content_type: tv, status: ambiguous, tconst: null}
+          - {string_source: top10, title_source: top10, title_key: k4, string_title_a: Show D, content_type: tv, status: ambiguous, tconst: null}
+          - {string_source: top10, title_source: top10, title_key: k4, string_title_a: Show D, content_type: tv, status: unmatched, tconst: null}
+          - {string_source: top10, title_source: top10, title_key: k6u, string_title_a: Split F, content_type: film, status: matched, tconst: tt4}
+          - {string_source: www, title_source: www, title_key: k5, string_title_a: Solo W, title: Solo W, content_type: film, status: unmatched, tconst: null}
+      - input: ref('stg_imdb_title_basics')
+        rows:
+          - {tconst: tt1, title_type: movie, primary_title: Film A Imdb, start_year: 2020}
+          - {tconst: tt2, title_type: tvSeries, primary_title: Show B Imdb, start_year: 2019}
+          - {tconst: tt3, title_type: tvSeries, primary_title: Show C Imdb, start_year: 2018}
+          - {tconst: tt4, title_type: movie, primary_title: Split F Imdb, start_year: 2017}
+    expect:
+      rows:
+        - {title_key: k1, title_source: top10, title: Film A, match_status: matched, tconst: tt1, imdb_title_type: movie, imdb_start_year: 2020}
+        - {title_key: k2, title_source: top10, title: Show B, match_status: matched, tconst: tt2, imdb_title_type: tvSeries, imdb_start_year: 2019}
+        - {title_key: k3, title_source: top10, title: Show C, match_status: mixed, tconst: null, imdb_title_type: null, imdb_start_year: null}
+        - {title_key: k4, title_source: top10, title: Show D, match_status: ambiguous, tconst: null, imdb_title_type: null, imdb_start_year: null}
+        - {title_key: k5, title_source: www, title: Solo W, match_status: unmatched, tconst: null, imdb_title_type: null, imdb_start_year: null}
+        - {title_key: k6a, title_source: top10, title: Split F, match_status: split, tconst: null, imdb_title_type: null, imdb_start_year: null}
+        - {title_key: k6b, title_source: top10, title: Split F, match_status: split, tconst: null, imdb_title_type: null, imdb_start_year: null}
+        - {title_key: k6u, title_source: top10, title: Split F, match_status: unresolved, tconst: null, imdb_title_type: null, imdb_start_year: null}
+
+  - name: int_top10_title_keys_g1
+    description: >
+      A global Top 10 title is (show, content type, language group).
+      Solo: one language group, so its key is the resolved key. Inh: English and Non-English, so two
+      global keys (not resolved) and one unresolved key (resolved, used by its country rows). Local:
+      only in country lists, one country_only key with no language group. Both: global English and
+      in countries, one key. n_language_groups counts global language groups.
+    model: int_top10_title_keys
+    given:
+      - input: ref('stg_netflix_top10_global')
+        rows:
+          - {show_title: Solo, content_type: film, language_group: English}
+          - {show_title: Inh, content_type: film, language_group: English}
+          - {show_title: Inh, content_type: film, language_group: Non-English}
+          - {show_title: Inh, content_type: film, language_group: Non-English}
+          - {show_title: Both, content_type: tv, language_group: English}
+      - input: ref('stg_netflix_top10_countries')
+        rows:
+          - {show_title: Inh, content_type: film}
+          - {show_title: Local, content_type: tv}
+          - {show_title: Both, content_type: tv}
+    expect:
+      rows:
+        - {show_title: Solo, content_type: film, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+        - {show_title: Inh, content_type: film, language_group: English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+        - {show_title: Inh, content_type: film, language_group: Non-English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+        - {show_title: Inh, content_type: film, language_group: null, key_kind: unresolved, is_resolved_key: true, n_language_groups: 2}
+        - {show_title: Both, content_type: tv, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+        - {show_title: Local, content_type: tv, language_group: null, key_kind: country_only, is_resolved_key: true, n_language_groups: 0}
+
+  - name: int_title_map_g2_attach_rule
+    description: >
+      A WWW pair attaches to a Top 10 title only when its English title
+      has exactly one original title in WWW and a single-target link comes from one (show, content
+      type). A pair linked to a split show stays WWW-only. Show A's season pair (one original) attaches; the two Twin pairs (two originals) stay
+      WWW-only; the Split pair stays WWW-only; Lone (no link) stays WWW-only. Top 10 strings take
+      their (show, content type)'s resolved key.
+    model: int_title_map
+    given:
+      - input: source('matching', 'title_match')
+        rows:
+          - {netflix_key: t-a, netflix_source: top10, title_a: Show A, title_b: 'Show A: Season 1', content_types: tv, status: matched, tconst: tt1}
+          - {netflix_key: t-twin, netflix_source: top10, title_a: Twin, title_b: null, content_types: film, status: matched, tconst: tt2}
+          - {netflix_key: t-split, netflix_source: top10, title_a: Split, title_b: null, content_types: film, status: matched, tconst: tt3}
+          - {netflix_key: w-a, netflix_source: www, title_a: 'Show A: Season 1', title_b: null, content_types: tv, status: matched, tconst: tt1}
+          - {netflix_key: w-twin-x, netflix_source: www, title_a: Twin, title_b: X, content_types: film, status: unmatched, tconst: null}
+          - {netflix_key: w-twin-y, netflix_source: www, title_a: Twin, title_b: Y, content_types: film, status: unmatched, tconst: null}
+          - {netflix_key: w-split, netflix_source: www, title_a: Split, title_b: null, content_types: film, status: matched, tconst: tt3}
+          - {netflix_key: w-lone, netflix_source: www, title_a: Lone, title_b: null, content_types: film, status: unmatched, tconst: null}
+      - input: source('matching', 'top10_www_link')
+        rows:
+          - {show_title: Show A, season_title: 'Show A: Season 1', content_type: tv, link_kind: exact, www_titles: '["Show A: Season 1"]'}
+          - {show_title: Twin, season_title: null, content_type: film, link_kind: exact, www_titles: '["Twin"]'}
+          - {show_title: Split, season_title: null, content_type: film, link_kind: exact, www_titles: '["Split"]'}
+      - input: ref('int_top10_title_keys')
+        rows:
+          - {title_key: kA, show_title: Show A, content_type: tv, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+          - {title_key: kT, show_title: Twin, content_type: film, language_group: English, key_kind: global, is_resolved_key: true, n_language_groups: 1}
+          - {title_key: kS1, show_title: Split, content_type: film, language_group: English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+          - {title_key: kS2, show_title: Split, content_type: film, language_group: Non-English, key_kind: global, is_resolved_key: false, n_language_groups: 2}
+          - {title_key: kSU, show_title: Split, content_type: film, language_group: null, key_kind: unresolved, is_resolved_key: true, n_language_groups: 2}
+    expect:
+      rows:
+        - {netflix_key: t-a, title_source: top10}
+        - {netflix_key: t-twin, title_source: top10}
+        - {netflix_key: t-split, title_source: top10}
+        - {netflix_key: w-a, title_source: top10}
+        - {netflix_key: w-twin-x, title_source: www}
+        - {netflix_key: w-twin-y, title_source: www}
+        - {netflix_key: w-split, title_source: www}
+        - {netflix_key: w-lone, title_source: www}
+
+  - name: rpt_hours_reconciliation_tolerance
+    description: >
+      Boundary weeks. 2023H1 is 2023-01-01 to 2023-06-30. Pair (t1, s1): weeks ending 2023-06-11
+      (1,230,000; unit 10,000) and 2023-06-18 (2,000,000; unit 100,000) lie inside; weeks ending
+      2023-01-01 (starts 2022-12-26) and 2023-07-02 (ends after 30 June) cross a boundary and are
+      left out. Sum 3,230,000; tolerance 5,000 + 50,000 + 50,000 = 105,000; WWW 3,200,000; 3,230,000
+      <= 3,305,000, within; coverage 3,230,000 / 3,200,000 = 1.009375. Pair (t2, s2): one week ending
+      2023-03-05 (unit 10,000), tolerance 5,000 + 50,000 = 55,000; 3,400,000 > 3,255,000, not
+      within; coverage 1.0625. Pair (t3, s3): one week ending 2023-03-12, tolerance 55,000; two WWW
+      rows in the period, so no WWW hours and no verdict. (Correction 2026-12-12: the first
+      hand derivation gave t2 and t3 a 100,000 unit; their weeks fall before 2023-06-18.) Pair (t4, s4): no charted week, no row.
+      Added 2026-12-12, hand-derived before the model change: pair (t5, s5) has a week
+      ending 2023-04-02 (500,000; unit 10,000) and no WWW row: it is reported with www_rows 0,
+      tolerance 55,000 and no verdict. Pair (t6, s6) in 2024H1 (2024-01-01, a Monday, to 2024-06-30,
+      a Sunday): the week ending 2024-01-07 starts on report_start and the week ending 2024-06-30
+      ends on report_end, so both are inside (1,000,000 + 2,000,000 = 3,000,000; tolerance 50,000 +
+      50,000 + 50,000 = 150,000); the week ending 2023-12-31 ends before report_start and overlaps no
+      given period. WWW 3,000,000: within, coverage 1.0.
+    model: rpt_hours_reconciliation
+    given:
+      - input: ref('fct_title_week_global')
+        rows:
+          - {title_key: t1, season_key: s1, week_end: 2023-01-01, weekly_hours_viewed: 500000}
+          - {title_key: t1, season_key: s1, week_end: 2023-06-11, weekly_hours_viewed: 1230000}
+          - {title_key: t1, season_key: s1, week_end: 2023-06-18, weekly_hours_viewed: 2000000}
+          - {title_key: t1, season_key: s1, week_end: 2023-07-02, weekly_hours_viewed: 3000000}
+          - {title_key: t2, season_key: s2, week_end: 2023-03-05, weekly_hours_viewed: 3400000}
+          - {title_key: t3, season_key: s3, week_end: 2023-03-12, weekly_hours_viewed: 500000}
+          - {title_key: t5, season_key: s5, week_end: 2023-04-02, weekly_hours_viewed: 500000}
+          - {title_key: t6, season_key: s6, week_end: 2023-12-31, weekly_hours_viewed: 700000}
+          - {title_key: t6, season_key: s6, week_end: 2024-01-07, weekly_hours_viewed: 1000000}
+          - {title_key: t6, season_key: s6, week_end: 2024-06-30, weekly_hours_viewed: 2000000}
+      - input: ref('fct_title_halfyear')
+        rows:
+          - {title_key: t1, season_key: s1, report_period: '2023H1', hours_viewed: 3200000}
+          - {title_key: t2, season_key: s2, report_period: '2023H1', hours_viewed: 3200000}
+          - {title_key: t3, season_key: s3, report_period: '2023H1', hours_viewed: 1000000}
+          - {title_key: t3, season_key: s3, report_period: '2023H1', hours_viewed: 2000000}
+          - {title_key: t4, season_key: s4, report_period: '2023H1', hours_viewed: 900000}
+          - {title_key: t6, season_key: s6, report_period: '2024H1', hours_viewed: 3000000}
+      - input: ref('dim_report_period')
+        rows:
+          - {report_period: '2023H1', report_start: 2023-01-01, report_end: 2023-06-30}
+          - {report_period: '2024H1', report_start: 2024-01-01, report_end: 2024-06-30}
+    expect:
+      rows:
+        - {title_key: t1, season_key: s1, report_period: '2023H1', weekly_hours_sum: 3230000, charted_weeks: 2, boundary_weeks: 2, tolerance_hours: 105000, www_rows: 1, www_hours: 3200000, coverage: 1.009375, within_tolerance: true}
+        - {title_key: t2, season_key: s2, report_period: '2023H1', weekly_hours_sum: 3400000, charted_weeks: 1, boundary_weeks: 0, tolerance_hours: 55000, www_rows: 1, www_hours: 3200000, coverage: 1.0625, within_tolerance: false}
+        - {title_key: t3, season_key: s3, report_period: '2023H1', weekly_hours_sum: 500000, charted_weeks: 1, boundary_weeks: 0, tolerance_hours: 55000, www_rows: 2, www_hours: null, coverage: null, within_tolerance: null}
+        - {title_key: t5, season_key: s5, report_period: '2023H1', weekly_hours_sum: 500000, charted_weeks: 1, boundary_weeks: 0, tolerance_hours: 55000, www_rows: 0, www_hours: null, coverage: null, within_tolerance: null}
+        - {title_key: t6, season_key: s6, report_period: '2024H1', weekly_hours_sum: 3000000, charted_weeks: 2, boundary_weeks: 0, tolerance_hours: 150000, www_rows: 1, www_hours: 3000000, coverage: 1.0, within_tolerance: true}

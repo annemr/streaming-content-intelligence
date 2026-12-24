@@ -1,0 +1,298 @@
+version: 2
+
+models:
+  - name: stg_sample_title_weeks
+    description: >
+      Grain: one row per (title_id, week_start). Sample staging model for the plumbing check.
+      title is trimmed; runtime_hours is the number from the raw text, and the text N/A becomes
+      NULL; views = hours_viewed / runtime_hours rounded to 1 decimal place, NULL when
+      runtime_hours is NULL. title_week_key joins title_id and week_start with a pipe, so the
+      built-in unique test can check the two-column grain.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: title_week_key
+        data_type: varchar
+        description: "title_id and week_start joined with a pipe; the uniqueness key of the grain."
+        data_tests: [unique, not_null]
+      - name: title_id
+        data_type: integer
+      - name: title
+        data_type: varchar
+      - name: week_start
+        data_type: date
+      - name: hours_viewed
+        data_type: bigint
+      - name: runtime_hours
+        data_type: double
+      - name: views
+        data_type: double
+
+  - name: stg_netflix_top10_global
+    description: >
+      Grain: one row per (week, category, weekly_rank). The newest load of the global Top 10 (R1),
+      unquoted (R2), N/A and empty values as NULL (R3), typed (R4), with content_type and
+      language_group (R5). Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week, category, weekly_rank]
+    columns:
+      - name: week
+        data_type: date
+        data_tests: [not_null]
+      - name: category
+        data_type: varchar
+        data_tests: [not_null, {accepted_values: {arguments: {values: ['Films (English)', 'Films (Non-English)', 'TV (English)', 'TV (Non-English)']}}}]
+      - name: content_type
+        data_type: varchar
+        data_tests: [not_null]
+      - name: language_group
+        data_type: varchar
+        data_tests: [not_null]
+      - name: weekly_rank
+        data_type: integer
+        data_tests: [not_null]
+      - name: show_title
+        data_type: varchar
+        data_tests: [not_null]
+      - name: season_title
+        data_type: varchar
+      - name: weekly_hours_viewed
+        data_type: bigint
+      - name: runtime_hours
+        data_type: double
+      - name: weekly_views
+        data_type: bigint
+      - name: cumulative_weeks_in_top_10
+        data_type: integer
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_netflix_top10_countries
+    description: >
+      Grain: one row per (country_iso2, week, category, weekly_rank). The newest load of the
+      countries Top 10 (R1), unquoted (R2), N/A as NULL (R3), typed (R4), with content_type (R5).
+      No language_group: the country categories have no language. Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [country_iso2, week, category, weekly_rank]
+    columns:
+      - name: country_name
+        data_type: varchar
+        data_tests: [not_null]
+      - name: country_iso2
+        data_type: varchar
+        data_tests: [not_null]
+      - name: week
+        data_type: date
+        data_tests: [not_null]
+      - name: category
+        data_type: varchar
+        data_tests: [not_null, {accepted_values: {arguments: {values: ['Films', 'TV']}}}]
+      - name: content_type
+        data_type: varchar
+        data_tests: [not_null]
+      - name: weekly_rank
+        data_type: integer
+        data_tests: [not_null]
+      - name: show_title
+        data_type: varchar
+        data_tests: [not_null]
+      - name: season_title
+        data_type: varchar
+      - name: cumulative_weeks_in_top_10
+        data_type: integer
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_netflix_www_titles
+    description: >
+      Grain: one row per (report_period, sheet_name, sheet_row). Title rows of the What We Watched
+      reports, newest load per report period (R1, R6a). is_other_row marks the Other Shows / Other
+      Movies total rows, kept here (R6c): every downstream title count must exclude them. Rules:
+      dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_period, sheet_name, sheet_row]
+    columns:
+      - name: report_period
+        data_type: varchar
+        data_tests: [not_null]
+      - name: report_start
+        data_type: date
+        data_tests: [not_null]
+      - name: report_end
+        data_type: date
+        data_tests: [not_null]
+      - name: sheet_name
+        data_type: varchar
+        data_tests: [not_null]
+      - name: sheet_row
+        data_type: integer
+        data_tests: [not_null]
+      - name: content_type
+        data_type: varchar
+      - name: title
+        data_type: varchar
+        data_tests: [not_null]
+      - name: title_english
+        data_type: varchar
+        data_tests: [not_null]
+      - name: title_original
+        data_type: varchar
+      - name: is_other_row
+        data_type: boolean
+        data_tests: [not_null]
+      - name: available_globally
+        data_type: boolean
+      - name: release_date
+        data_type: date
+      - name: hours_viewed
+        data_type: bigint
+        data_tests: [not_null]
+      - name: runtime_minutes
+        data_type: integer
+      - name: runtime_flagged
+        data_type: boolean
+        data_tests: [not_null]
+      - name: views
+        data_type: bigint
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_imdb_title_basics
+    description: >
+      Grain: one row per tconst. IMDb title.basics from the newest complete IMDb ingest run (R1),
+      typed (R4). Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: tconst
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: title_type
+        data_type: varchar
+      - name: primary_title
+        data_type: varchar
+      - name: original_title
+        data_type: varchar
+      - name: is_adult
+        data_type: boolean
+      - name: start_year
+        data_type: integer
+      - name: end_year
+        data_type: integer
+      - name: runtime_minutes
+        data_type: integer
+      - name: genres
+        data_type: varchar
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_imdb_title_episode
+    description: >
+      Grain: one row per tconst. IMDb title.episode from the newest complete IMDb ingest run (R1),
+      typed (R4). Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: tconst
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: parent_tconst
+        data_type: varchar
+      - name: season_number
+        data_type: integer
+      - name: episode_number
+        data_type: integer
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_imdb_title_ratings
+    description: >
+      Grain: one row per tconst. IMDb title.ratings from the newest complete IMDb ingest run (R1),
+      typed (R4). Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: tconst
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: average_rating
+        data_type: double
+      - name: num_votes
+        data_type: bigint
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone
+
+  - name: stg_imdb_title_akas
+    description: >
+      Grain: one row per (title_id, ordering). IMDb title.akas from the newest complete IMDb ingest
+      run (R1), so it holds exactly one load (tested on _load_id); the grain test therefore groups
+      by (title_id, ordering) alone (grouping by _load_id too exceeded Trino's
+      per-query memory limit). Typed (R4). Rules: dbt/macros/staging.sql.
+    config:
+      contract:
+        enforced: true
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_id, ordering]
+    columns:
+      - name: title_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: ordering
+        data_type: integer
+        data_tests: [not_null]
+      - name: title
+        data_type: varchar
+      - name: region
+        data_type: varchar
+      - name: language
+        data_type: varchar
+      - name: types
+        data_type: varchar
+      - name: attributes
+        data_type: varchar
+      - name: is_original_title
+        data_type: boolean
+      - name: _load_id
+        data_type: varchar
+        data_tests: [not_null, exactly_one_value]
+      - name: _loaded_at
+        data_type: timestamp(6) with time zone

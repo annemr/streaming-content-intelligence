@@ -1,0 +1,9 @@
+title_id,title,week_start,hours_viewed,runtime_hours
+1,Alpha Series,2026-01-05,1000000,8.0
+1,Alpha Series,2026-01-12,600000,8.0
+2,Beta Film,2026-01-05,900000,2.0
+2,Beta Film,2026-01-12,300000,2.0
+3,Gamma Special,2026-01-05,50000,N/A
+4,Delta Show,2026-01-12,100000,1.5
+5," Epsilon Doc ",2026-01-05,20000,0.5
+6,Zeta Movie,2026-01-05,0,1.0

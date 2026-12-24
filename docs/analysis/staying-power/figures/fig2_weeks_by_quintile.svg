@@ -1,0 +1,180 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='936' height='600' viewBox='0 0 936 600' role='img'>
+<title>Figure 2: weeks charted by week-one-hours quintile</title>
+<desc>Median and interquartile range of weeks charted per quintile, per list.</desc>
+<rect width='936' height='600' fill='#ffffff'/>
+<text x='56.0' y='26.0' font-size='16' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Weeks charted by week-one-hours quintile</text>
+<text x='56.0' y='46.0' font-size='12' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Dot: median weeks charted. Bar: interquartile range (25th to 75th percentile). Bin 1 = lowest week-one hours. Included runs.</text>
+<text x='56.0' y='62.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (English)</text>
+<line x1='56.0' y1='270.0' x2='456.0' y2='270.0' stroke='#e3e3e3' />
+<text x='50.0' y='274.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
+<line x1='56.0' y1='241.4' x2='456.0' y2='241.4' stroke='#e3e3e3' />
+<text x='50.0' y='245.4' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >1</text>
+<line x1='56.0' y1='212.9' x2='456.0' y2='212.9' stroke='#e3e3e3' />
+<text x='50.0' y='216.9' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2</text>
+<line x1='56.0' y1='184.3' x2='456.0' y2='184.3' stroke='#e3e3e3' />
+<text x='50.0' y='188.3' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >3</text>
+<line x1='56.0' y1='155.7' x2='456.0' y2='155.7' stroke='#e3e3e3' />
+<text x='50.0' y='159.7' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >4</text>
+<line x1='56.0' y1='127.1' x2='456.0' y2='127.1' stroke='#e3e3e3' />
+<text x='50.0' y='131.1' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5</text>
+<line x1='56.0' y1='98.6' x2='456.0' y2='98.6' stroke='#e3e3e3' />
+<text x='50.0' y='102.6' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6</text>
+<line x1='56.0' y1='70.0' x2='456.0' y2='70.0' stroke='#e3e3e3' />
+<text x='50.0' y='74.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >7</text>
+<g><title>Bin 1: 2.6M to 5.9M week-one hours, n = 224; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='96.0' x2='96.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='96.0' cy='241.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='96.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 1</text>
+<text x='96.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2.6M–5.9M</text>
+<g><title>Bin 2: 5.9M to 7.8M week-one hours, n = 224; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='176.0' x2='176.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='176.0' cy='241.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='176.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 2</text>
+<text x='176.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5.9M–7.8M</text>
+<g><title>Bin 3: 7.8M to 10.6M week-one hours, n = 220; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='256.0' x2='256.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='256.0' cy='241.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='256.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 3</text>
+<text x='256.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >7.8M–10.6M</text>
+<g><title>Bin 4: 10.6M to 18.9M week-one hours, n = 219; weeks charted 25th 1, median 2, 75th 3</title>
+<line x1='336.0' x2='336.0' y1='241.4' y2='184.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='336.0' cy='212.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='336.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 4</text>
+<text x='336.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >10.6M–18.9M</text>
+<g><title>Bin 5: 19.0M to 149M week-one hours, n = 221; weeks charted 25th 3, median 4, 75th 5</title>
+<line x1='416.0' x2='416.0' y1='184.3' y2='127.1' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='416.0' cy='155.7' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='416.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 5</text>
+<text x='416.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >19.0M–149M</text>
+<text x='16.0' y='170.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 16 170.0)'>Weeks charted</text>
+<text x='516.0' y='62.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (Non-English)</text>
+<line x1='516.0' y1='270.0' x2='916.0' y2='270.0' stroke='#e3e3e3' />
+<text x='510.0' y='274.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
+<line x1='516.0' y1='241.4' x2='916.0' y2='241.4' stroke='#e3e3e3' />
+<text x='510.0' y='245.4' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >1</text>
+<line x1='516.0' y1='212.9' x2='916.0' y2='212.9' stroke='#e3e3e3' />
+<text x='510.0' y='216.9' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2</text>
+<line x1='516.0' y1='184.3' x2='916.0' y2='184.3' stroke='#e3e3e3' />
+<text x='510.0' y='188.3' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >3</text>
+<line x1='516.0' y1='155.7' x2='916.0' y2='155.7' stroke='#e3e3e3' />
+<text x='510.0' y='159.7' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >4</text>
+<line x1='516.0' y1='127.1' x2='916.0' y2='127.1' stroke='#e3e3e3' />
+<text x='510.0' y='131.1' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5</text>
+<line x1='516.0' y1='98.6' x2='916.0' y2='98.6' stroke='#e3e3e3' />
+<text x='510.0' y='102.6' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6</text>
+<line x1='516.0' y1='70.0' x2='916.0' y2='70.0' stroke='#e3e3e3' />
+<text x='510.0' y='74.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >7</text>
+<g><title>Bin 1: 0.7M to 2.3M week-one hours, n = 244; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='556.0' x2='556.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='556.0' cy='241.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='556.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 1</text>
+<text x='556.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.7M–2.3M</text>
+<g><title>Bin 2: 2.4M to 3.4M week-one hours, n = 218; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='636.0' x2='636.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='636.0' cy='241.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='636.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 2</text>
+<text x='636.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2.4M–3.4M</text>
+<g><title>Bin 3: 3.4M to 5.5M week-one hours, n = 234; weeks charted 25th 1, median 2, 75th 2</title>
+<line x1='716.0' x2='716.0' y1='241.4' y2='212.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='716.0' cy='212.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='716.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 3</text>
+<text x='716.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >3.4M–5.5M</text>
+<g><title>Bin 4: 5.6M to 10.3M week-one hours, n = 228; weeks charted 25th 2, median 2, 75th 3</title>
+<line x1='796.0' x2='796.0' y1='212.9' y2='184.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='796.0' cy='212.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='796.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 4</text>
+<text x='796.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5.6M–10.3M</text>
+<g><title>Bin 5: 10.3M to 75.9M week-one hours, n = 231; weeks charted 25th 3, median 4, 75th 5</title>
+<line x1='876.0' x2='876.0' y1='184.3' y2='127.1' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='876.0' cy='155.7' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='876.0' y='284.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 5</text>
+<text x='876.0' y='297.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >10.3M–75.9M</text>
+<text x='476.0' y='170.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 476 170.0)'>Weeks charted</text>
+<text x='56.0' y='322.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (English)</text>
+<line x1='56.0' y1='530.0' x2='456.0' y2='530.0' stroke='#e3e3e3' />
+<text x='50.0' y='534.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
+<line x1='56.0' y1='501.4' x2='456.0' y2='501.4' stroke='#e3e3e3' />
+<text x='50.0' y='505.4' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >1</text>
+<line x1='56.0' y1='472.9' x2='456.0' y2='472.9' stroke='#e3e3e3' />
+<text x='50.0' y='476.9' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2</text>
+<line x1='56.0' y1='444.3' x2='456.0' y2='444.3' stroke='#e3e3e3' />
+<text x='50.0' y='448.3' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >3</text>
+<line x1='56.0' y1='415.7' x2='456.0' y2='415.7' stroke='#e3e3e3' />
+<text x='50.0' y='419.7' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >4</text>
+<line x1='56.0' y1='387.1' x2='456.0' y2='387.1' stroke='#e3e3e3' />
+<text x='50.0' y='391.1' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5</text>
+<line x1='56.0' y1='358.6' x2='456.0' y2='358.6' stroke='#e3e3e3' />
+<text x='50.0' y='362.6' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6</text>
+<line x1='56.0' y1='330.0' x2='456.0' y2='330.0' stroke='#e3e3e3' />
+<text x='50.0' y='334.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >7</text>
+<g><title>Bin 1: 0.9M to 6.6M week-one hours, n = 201; weeks charted 25th 1, median 1, 75th 1</title>
+<line x1='96.0' x2='96.0' y1='501.4' y2='501.4' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='96.0' cy='501.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='96.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 1</text>
+<text x='96.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.9M–6.6M</text>
+<g><title>Bin 2: 6.7M to 13.2M week-one hours, n = 186; weeks charted 25th 1, median 1, 75th 2</title>
+<line x1='176.0' x2='176.0' y1='501.4' y2='472.9' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='176.0' cy='501.4' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='176.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 2</text>
+<text x='176.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6.7M–13.2M</text>
+<g><title>Bin 3: 13.2M to 20.2M week-one hours, n = 192; weeks charted 25th 1, median 2, 75th 3</title>
+<line x1='256.0' x2='256.0' y1='501.4' y2='444.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='256.0' cy='472.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='256.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 3</text>
+<text x='256.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >13.2M–20.2M</text>
+<g><title>Bin 4: 20.3M to 35.3M week-one hours, n = 193; weeks charted 25th 2, median 3, 75th 4</title>
+<line x1='336.0' x2='336.0' y1='472.9' y2='415.7' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='336.0' cy='444.3' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='336.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 4</text>
+<text x='336.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >20.3M–35.3M</text>
+<g><title>Bin 5: 35.4M to 341M week-one hours, n = 193; weeks charted 25th 4, median 5, 75th 6</title>
+<line x1='416.0' x2='416.0' y1='415.7' y2='358.6' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='416.0' cy='387.1' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='416.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 5</text>
+<text x='416.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >35.4M–341M</text>
+<text x='16.0' y='430.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 16 430.0)'>Weeks charted</text>
+<text x='516.0' y='322.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (Non-English)</text>
+<line x1='516.0' y1='530.0' x2='916.0' y2='530.0' stroke='#e3e3e3' />
+<text x='510.0' y='534.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
+<line x1='516.0' y1='501.4' x2='916.0' y2='501.4' stroke='#e3e3e3' />
+<text x='510.0' y='505.4' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >1</text>
+<line x1='516.0' y1='472.9' x2='916.0' y2='472.9' stroke='#e3e3e3' />
+<text x='510.0' y='476.9' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >2</text>
+<line x1='516.0' y1='444.3' x2='916.0' y2='444.3' stroke='#e3e3e3' />
+<text x='510.0' y='448.3' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >3</text>
+<line x1='516.0' y1='415.7' x2='916.0' y2='415.7' stroke='#e3e3e3' />
+<text x='510.0' y='419.7' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >4</text>
+<line x1='516.0' y1='387.1' x2='916.0' y2='387.1' stroke='#e3e3e3' />
+<text x='510.0' y='391.1' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5</text>
+<line x1='516.0' y1='358.6' x2='916.0' y2='358.6' stroke='#e3e3e3' />
+<text x='510.0' y='362.6' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6</text>
+<line x1='516.0' y1='330.0' x2='916.0' y2='330.0' stroke='#e3e3e3' />
+<text x='510.0' y='334.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >7</text>
+<g><title>Bin 1: 0.8M to 6.7M week-one hours, n = 171; weeks charted 25th 1, median 2, 75th 3</title>
+<line x1='556.0' x2='556.0' y1='501.4' y2='444.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='556.0' cy='472.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='556.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 1</text>
+<text x='556.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.8M–6.7M</text>
+<g><title>Bin 2: 6.7M to 9.8M week-one hours, n = 161; weeks charted 25th 1, median 2, 75th 3</title>
+<line x1='636.0' x2='636.0' y1='501.4' y2='444.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='636.0' cy='472.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='636.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 2</text>
+<text x='636.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >6.7M–9.8M</text>
+<g><title>Bin 3: 9.8M to 13.8M week-one hours, n = 166; weeks charted 25th 1, median 2, 75th 3</title>
+<line x1='716.0' x2='716.0' y1='501.4' y2='444.3' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='716.0' cy='472.9' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='716.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 3</text>
+<text x='716.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >9.8M–13.8M</text>
+<g><title>Bin 4: 13.9M to 21.9M week-one hours, n = 166; weeks charted 25th 2, median 3, 75th 4</title>
+<line x1='796.0' x2='796.0' y1='472.9' y2='415.7' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='796.0' cy='444.3' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='796.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 4</text>
+<text x='796.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >13.9M–21.9M</text>
+<g><title>Bin 5: 22.1M to 488M week-one hours, n = 164; weeks charted 25th 3, median 4, 75th 5</title>
+<line x1='876.0' x2='876.0' y1='444.3' y2='387.1' stroke='#257de0' stroke-width='6' stroke-linecap='round' stroke-opacity='0.45'/>
+<circle cx='876.0' cy='415.7' r='5' fill='#1757ac' stroke='#ffffff' stroke-width='2'/></g>
+<text x='876.0' y='544.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Bin 5</text>
+<text x='876.0' y='557.0' font-size='9' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >22.1M–488M</text>
+<text x='476.0' y='430.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 476 430.0)'>Weeks charted</text>
+<text x='56.0' y='590.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Source: docs/analysis/staying-power/results/q05_q1_bins.txt (bin = quintile of week-one hours by competition rank).</text>
+</svg>

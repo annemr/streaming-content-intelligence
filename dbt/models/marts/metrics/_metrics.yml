@@ -1,0 +1,102 @@
+version: 2
+# Metric models (definitions in docs/metrics.md).
+# Each states its grain and tests uniqueness on it. Golden rows: tests/integration/golden_metrics.py,
+# run by tests/integration/test_metrics_golden.py.
+models:
+  - name: mtr_title_week_views
+    description: >
+      Metric 1, runtime-normalized views. Grain: one row per (week_end, category, weekly_rank) of
+      the global Top 10 from the week ending 2023-06-18: one (title, season) in one week of one list.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_end, category, weekly_rank]
+    columns:
+      - name: runtime_missing
+        data_tests: [not_null]
+  - name: mtr_title_week_hours
+    description: >
+      Weekly hours viewed. Grain: one row per (week_end, category,
+      weekly_rank) of the global Top 10: one (title, season) in one week of one list. Netflix's
+      published weekly_hours_viewed as is, every week.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_end, category, weekly_rank]
+      - unique_combination:
+          arguments:
+            columns: [week_end, title_key, season_key]
+    columns:
+      - name: weekly_hours_viewed
+        data_tests: [not_null]
+  - name: mtr_title_week_running_weeks
+    description: >
+      Metric 2's running count. Grain: one row per (week_end, category, weekly_rank) of the global
+      Top 10, with the recomputed weeks charted so far and Netflix's own field.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_end, category, weekly_rank]
+  - name: rpt_cumulative_weeks_differences
+    description: >
+      Metric 2's difference listing. Grain: one row per (week_end, title_key, season_key) where
+      Netflix's cumulative_weeks_in_top_10 differs from the recomputed count.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_end, title_key, season_key]
+  - name: mtr_run_weeks_charted
+    description: >
+      Metric 2, weeks charted. Grain: one row per (title_key, season_key) run in the global Top 10
+      (a run is in one list).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_key, season_key]
+    columns:
+      - name: weeks_charted
+        data_tests: [not_null]
+  - name: mtr_run_half_life
+    description: >
+      Metric 3, decay half-life. Grain: one row per (title_key, season_key) run in the global Top 10.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_key, season_key]
+    columns:
+      - name: half_life_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['censored', 'too_few_weeks', 'reached', 'dropout', 'dropout_unknown']
+  - name: mtr_run_country_reach
+    description: >
+      Metric 4, country reach. Grain: one row per (title_key, season_key) in the country lists or
+      the global Top 10.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_key, season_key]
+    columns:
+      - name: country_reach
+        data_tests: [not_null]
+  - name: mtr_title_share_halfyear
+    description: >
+      Metric 5, catalog share by title. Grain: one row per (report_period, title_key) of What We
+      Watched with a title link.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_period, title_key]
+  - name: mtr_content_type_share_halfyear
+    description: >
+      Metric 5, catalog share by content type. Grain: one row per (report_period, content_type);
+      no rows for a period with no content type (2023H1).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_period, content_type]
+    columns:
+      - name: content_type
+        data_tests: [not_null]

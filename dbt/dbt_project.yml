@@ -1,0 +1,39 @@
+name: sip
+version: "0.1.0"
+config-version: 2
+profile: sip
+
+# No usage statistics leave this machine; certificate validation on (the warning dbt-trino
+# printed by dbt recommends opting in; Trino here is plain HTTP on 127.0.0.1).
+flags:
+  send_anonymous_usage_stats: false
+  require_certificate_validation: true
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+# Everything built by this project lands in the single target schema (DBT_SCHEMA, see
+# profiles.yml); no custom schemas, so tests and Dagster can use throwaway schemas.
+# use_fixtures: true (make check-dbt) points the raw source at the target schema, where the made-up
+# fixture seeds land (seeds/fixtures/). false (make transform) reads iceberg.raw.
+# raw_schema: the raw source schema when not in fixture mode; raw_dev is the dev sample
+# (make transform-dev).
+vars:
+  use_fixtures: false
+  raw_schema: raw
+
+# tag sample: the plumbing sample (check-dbt only). tag fixture: the fixture raw tables.
+models:
+  sip:
+    +materialized: table
+    staging:
+      stg_sample_title_weeks:
+        +tags: [sample]
+
+seeds:
+  sip:
+    sample_title_weeks:
+      +tags: [sample]
+    fixtures:
+      +tags: [fixture]

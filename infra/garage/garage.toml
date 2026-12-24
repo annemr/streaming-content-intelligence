@@ -1,0 +1,17 @@
+# Garage v2.5.0, single node. Options read from the v2.5.0
+# doc/book/reference-manual/configuration.md. No secrets live in this file:
+# GARAGE_RPC_SECRET and GARAGE_ADMIN_TOKEN come from the environment (see compose.yaml).
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+db_engine = "lmdb"
+
+replication_factor = 1
+
+rpc_bind_addr = "[::]:3901"
+
+[s3_api]
+s3_region = "garage"
+api_bind_addr = "[::]:3900"
+
+[admin]
+api_bind_addr = "[::]:3903"

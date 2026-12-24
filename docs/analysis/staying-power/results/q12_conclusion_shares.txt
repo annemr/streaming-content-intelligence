@@ -1,0 +1,8 @@
+# query: docs/analysis/staying-power/queries/q12_conclusion_shares.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+list	runs	with_half_life	share_with_half_life	one_week_runs	share_one_week
+Films (English)	1108	469	0.4232851985559567	454	0.40974729241877256
+Films (Non-English)	1155	626	0.541991341991342	387	0.33506493506493507
+TV (English)	965	432	0.44766839378238343	376	0.38963730569948185
+TV (Non-English)	828	433	0.5229468599033816	194	0.23429951690821257

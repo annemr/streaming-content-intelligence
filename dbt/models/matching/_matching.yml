@@ -1,0 +1,132 @@
+version: 2
+
+# Title matching. The matcher (python -m matching run)
+# writes iceberg.matching.title_match and iceberg.matching.top10_www_link on every run.
+# dbt reads them as a source with contract and grain tests, and builds the review queue on top.
+# `make match` builds `source:matching+`; `make transform` excludes it, because on a clean checkout
+# staging runs before the matcher. Fixture mode (`make check-dbt`) reads made-up seeds
+# (seeds/fixtures/title_match.csv, top10_www_link.csv).
+# Contract: column names and types (tests/assert_matching_columns.sql); row count exactly one row
+# per staging title (tests/assert_title_match_covers_every_netflix_title.sql,
+# assert_top10_www_link_covers_every_top10_title.sql). No freshness check: both tables are rebuilt
+# from staging by every `make match`, so their age is staging's, which `make transform` checks.
+
+sources:
+  - name: matching
+    database: iceberg
+    # Tests on the matcher's output carry this tag. Dagster runs them inside the title_matcher
+    # asset, right after the matcher writes (orchestration/definitions.py); the dbt asset excludes
+    # them, so they never run against the previous output.
+    config:
+      tags: [matcher_output]
+    schema: "{{ target.schema if var('use_fixtures', false) else 'matching' }}"
+    tables:
+      - name: title_match
+        description: >
+          Grain: one row per Netflix title (netflix_key): a Top 10 (show_title, season_title,
+          content_type) or a What We Watched (title_english, title_original) pair. Every Netflix
+          title has exactly one row, with status matched, ambiguous or unmatched.
+        columns:
+          - name: netflix_key
+            data_tests: [unique, not_null]
+          - name: netflix_source
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [top10, www]
+          - name: status
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [matched, ambiguous, unmatched]
+          - name: reason
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values:
+                      - no_candidate
+                      - type_or_year_conflict
+                      - tie
+                      - fuzzy_only
+                      - unparsed_season
+                      - imdb_stale
+                      - reviewed_no_match
+                      - old_no_year
+                      - vote_ratio
+      - name: top10_www_link
+        description: >
+          Grain: one row per Top 10 title (netflix_key). The Top 10 title's What We Watched
+          title(s): link_kind exact, year_suffixed, normalized, normalized_multiple or none;
+          www_titles is a JSON list of title_english values.
+        columns:
+          - name: netflix_key
+            data_tests:
+              - unique
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('matching', 'title_match')
+                    field: netflix_key
+          - name: link_kind
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [exact, year_suffixed, normalized, normalized_multiple, none]
+
+models:
+  - name: title_match_review
+    description: >
+      Grain: one row per Netflix title to review (netflix_key): every title not matched, except
+      those already reviewed as no_match (override), plus matched seasons whose season number has
+      no IMDb episodes (reason season_not_in_imdb, a review flag). The review queue:
+      the Netflix fields, the reason code, the top 3 candidates (JSON list of
+      [tconst, stage, matched field, score]), and when the title was first and last seen in
+      Netflix's data: Top 10 weeks (global and countries), or What We Watched report periods.
+      Reviewed decisions go to the git-ignored data/matching-overrides.tsv.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: netflix_key
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: netflix_source
+        data_type: varchar
+      - name: title_a
+        data_type: varchar
+      - name: title_b
+        data_type: varchar
+      - name: content_types
+        data_type: varchar
+      - name: status
+        data_type: varchar
+      - name: reason
+        data_type: varchar
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - no_candidate
+                  - type_or_year_conflict
+                  - tie
+                  - fuzzy_only
+                  - unparsed_season
+                  - imdb_stale
+                  - season_not_in_imdb
+                  - old_no_year
+      - name: season_number
+        data_type: integer
+      - name: candidates
+        data_type: varchar
+      - name: imdb_load_id
+        data_type: varchar
+      - name: first_seen
+        data_type: date
+        data_tests: [not_null]
+      - name: last_seen
+        data_type: date
+        data_tests: [not_null]

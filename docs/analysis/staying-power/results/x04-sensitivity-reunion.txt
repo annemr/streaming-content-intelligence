@@ -1,0 +1,87 @@
+# query: analysis/staying_power_check.py --also-exclude "The Reunion"
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+Sensitivity: 'The Reunion' also excluded as merged work; lists ['TV (English)'].
+Rows that change (main result first, then with the extra exclusion):
+== q01_population: 1 of 1 rows change
+  main ('TV (English)', 985, 20, 0, 0, 965)
+  alt  ('TV (English)', 985, 20, 1, 0, 964)
+== q02_merged_runs: 0 of 0 rows change
+  row count 0 -> 1
+== q03_q1_spearman: 2 of 2 rows change
+  main ('TV (English)', 'half_life_weeks', 432, -0.16045626770539265)
+  alt  ('TV (English)', 'half_life_weeks', 431, -0.16288127726726367)
+  main ('TV (English)', 'weeks_charted', 965, 0.699105728835722)
+  alt  ('TV (English)', 'weeks_charted', 964, 0.6992139892147586)
+== q04_q1_kendall: 2 of 2 rows change
+  main ('TV (English)', 'half_life_weeks', 432, -0.11099047283837425)
+  alt  ('TV (English)', 'half_life_weeks', 431, -0.11255639053993098)
+  main ('TV (English)', 'weeks_charted', 965, 0.5613152432467379)
+  alt  ('TV (English)', 'weeks_charted', 964, 0.561315916339435)
+== q05_q1_bins: 3 of 5 rows change
+  main ('TV (English)', 3, 192, 13220000, 20250000, 1.0, 2.0, 3.0)
+  alt  ('TV (English)', 3, 193, 13220000, 20280000, 1.0, 2.0, 3.0)
+  main ('TV (English)', 4, 193, 20280000, 35300000, 2.0, 3.0, 4.0)
+  alt  ('TV (English)', 4, 192, 20300000, 35370000, 2.0, 3.0, 4.0)
+  main ('TV (English)', 5, 193, 35370000, 341230000, 4.0, 5.0, 6.0)
+  alt  ('TV (English)', 5, 192, 35530000, 341230000, 4.0, 5.0, 6.0)
+== q06_metric_pairs: 21 of 21 rows change
+  main ('TV (English)', 'week_one_hours', 'weeks_charted', 965, 0.699105728835722, 10, 10, 3)
+  alt  ('TV (English)', 'week_one_hours', 'weeks_charted', 964, 0.6992139892147586, 10, 10, 3)
+  main ('TV (English)', 'week_one_hours', 'half_life_weeks', 432, -0.16045626770539265, 10, 17, 0)
+  alt  ('TV (English)', 'week_one_hours', 'half_life_weeks', 431, -0.16288127726726367, 10, 17, 0)
+  main ('TV (English)', 'week_one_hours', 'peak_hours', 965, 0.9612368268576329, 10, 10, 8)
+  alt  ('TV (English)', 'week_one_hours', 'peak_hours', 964, 0.9612176501170241, 10, 10, 8)
+  main ('TV (English)', 'week_one_hours', 'total_hours', 965, 0.9128817482489496, 10, 10, 6)
+  alt  ('TV (English)', 'week_one_hours', 'total_hours', 964, 0.9129151060582597, 10, 10, 6)
+  main ('TV (English)', 'week_one_hours', 'country_reach', 965, 0.7477292860423924, 10, 24, 5)
+  alt  ('TV (English)', 'week_one_hours', 'country_reach', 964, 0.7479452244628991, 10, 24, 5)
+  main ('TV (English)', 'week_one_hours', 'week_one_views', 662, 0.7095045889732206, 10, 10, 6)
+  alt  ('TV (English)', 'week_one_hours', 'week_one_views', 661, 0.7099250178794578, 10, 10, 6)
+  main ('TV (English)', 'weeks_charted', 'half_life_weeks', 432, 0.04011846552296908, 10, 17, 3)
+  alt  ('TV (English)', 'weeks_charted', 'half_life_weeks', 431, 0.03846707798730967, 10, 17, 3)
+  main ('TV (English)', 'weeks_charted', 'peak_hours', 965, 0.7840349452485146, 10, 10, 3)
+  alt  ('TV (English)', 'weeks_charted', 'peak_hours', 964, 0.7842088783605208, 10, 10, 3)
+  main ('TV (English)', 'weeks_charted', 'total_hours', 965, 0.9007557624432962, 10, 10, 5)
+  alt  ('TV (English)', 'weeks_charted', 'total_hours', 964, 0.9008927501685299, 10, 10, 5)
+  main ('TV (English)', 'weeks_charted', 'country_reach', 965, 0.7799525717732252, 10, 24, 5)
+  alt  ('TV (English)', 'weeks_charted', 'country_reach', 964, 0.77991492723015, 10, 24, 5)
+  main ('TV (English)', 'weeks_charted', 'week_one_views', 662, 0.6289924689731038, 11, 10, 5)
+  alt  ('TV (English)', 'weeks_charted', 'week_one_views', 661, 0.6292893654994683, 11, 10, 5)
+  main ('TV (English)', 'half_life_weeks', 'peak_hours', 432, -0.17405024169443306, 17, 10, 0)
+  alt  ('TV (English)', 'half_life_weeks', 'peak_hours', 431, -0.1767499653607445, 17, 10, 0)
+  main ('TV (English)', 'half_life_weeks', 'total_hours', 432, -0.04467239987696415, 17, 10, 0)
+  alt  ('TV (English)', 'half_life_weeks', 'total_hours', 431, -0.04709232660858666, 17, 10, 0)
+  main ('TV (English)', 'half_life_weeks', 'country_reach', 432, -0.17935683299527222, 17, 24, 0)
+  alt  ('TV (English)', 'half_life_weeks', 'country_reach', 431, -0.18109932994421543, 17, 24, 0)
+  main ('TV (English)', 'half_life_weeks', 'week_one_views', 289, -0.27688888227034336, 13, 10, 0)
+  alt  ('TV (English)', 'half_life_weeks', 'week_one_views', 288, -0.2770712333061071, 13, 10, 0)
+  main ('TV (English)', 'peak_hours', 'total_hours', 965, 0.9676097875501598, 10, 10, 8)
+  alt  ('TV (English)', 'peak_hours', 'total_hours', 964, 0.9676472540914711, 10, 10, 8)
+  main ('TV (English)', 'peak_hours', 'country_reach', 965, 0.7986291756665274, 10, 24, 5)
+  alt  ('TV (English)', 'peak_hours', 'country_reach', 964, 0.7989520564783802, 10, 24, 5)
+  main ('TV (English)', 'peak_hours', 'week_one_views', 662, 0.674968377068577, 10, 10, 8)
+  alt  ('TV (English)', 'peak_hours', 'week_one_views', 661, 0.6756269210837632, 10, 10, 8)
+  main ('TV (English)', 'total_hours', 'country_reach', 965, 0.8205836686758132, 10, 24, 7)
+  alt  ('TV (English)', 'total_hours', 'country_reach', 964, 0.8208872472664448, 10, 24, 7)
+  main ('TV (English)', 'total_hours', 'week_one_views', 662, 0.6751360315066441, 10, 10, 7)
+  alt  ('TV (English)', 'total_hours', 'week_one_views', 661, 0.6761836226825174, 10, 10, 7)
+  main ('TV (English)', 'country_reach', 'week_one_views', 662, 0.7131426217854153, 24, 10, 7)
+  alt  ('TV (English)', 'country_reach', 'week_one_views', 661, 0.7129018402015247, 24, 10, 7)
+== q07_half_life_status: 1 of 4 rows change
+  main ('TV (English)', 'dropout', 115)
+  alt  ('TV (English)', 'dropout', 114)
+== q08_sensitivity_censored: 1 of 1 rows change
+  main ('TV (English)', 985, 0.6930235054282222, 0.5548690655934742)
+  alt  ('TV (English)', 984, 0.6931226227964237, 0.5548613729253191)
+== q09_half_life_subset: 1 of 2 rows change
+  main ('TV (English)', True, 432, 19750000.0, 30250000.0, 53005000.0)
+  alt  ('TV (English)', True, 431, 19850000.0, 30300000.0, 53070000.0)
+== q10_weeks_by_list: 1 of 1 rows change
+  main ('TV (English)', 965, 2.849740932642487, 1.0, 2.0, 4.0)
+  alt  ('TV (English)', 964, 2.8506224066390042, 1.0, 2.0, 4.0)
+== q11_half_life_top: 0 of 8 rows change
+== q12_conclusion_shares: 1 of 1 rows change
+  main ('TV (English)', 965, 432, 0.44766839378238343, 376, 0.38963730569948185)
+  alt  ('TV (English)', 964, 431, 0.4470954356846473, 376, 0.3900414937759336)
+summary: max_abs_correlation_change=0.0027 q06_top10_count_changes=0 q01_population=1 q02_merged_runs=1 q03_q1_spearman=2 q04_q1_kendall=2 q05_q1_bins=3 q06_metric_pairs=21 q07_half_life_status=1 q08_sensitivity_censored=1 q09_half_life_subset=1 q10_weeks_by_list=1 q11_half_life_top=0 q12_conclusion_shares=1

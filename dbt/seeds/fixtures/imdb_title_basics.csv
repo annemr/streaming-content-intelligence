@@ -1,0 +1,6 @@
+tconst,titletype,primarytitle,originaltitle,isadult,startyear,endyear,runtimeminutes,genres,_load_id,_source_file,_loaded_at
+tt9000001,tvSeries,Quiet Coast,Quiet Coast,0,2023,,55,"Drama,Thriller",I2,title.basics.tsv,2026-12-01 10:00:00 UTC
+tt9000002,movie,Harbor Lights,Luces del Puerto,0,2025,,114,Drama,I2,title.basics.tsv,2026-12-01 10:00:00 UTC
+tt9000003,tvEpisode,Arrival,Arrival,0,2023,,,,I2,title.basics.tsv,2026-12-01 10:00:00 UTC
+tt9000004,movie,Late Show,Late Show,1,,,88,Comedy,I2,title.basics.tsv,2026-12-01 10:00:00 UTC
+tt9000002,movie,Harbor Lights,Luces del Puerto,0,2025,,120,Drama,I1,title.basics.tsv,2026-11-01 10:00:00 UTC

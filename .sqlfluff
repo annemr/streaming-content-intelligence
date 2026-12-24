@@ -1,0 +1,11 @@
+[sqlfluff]
+dialect = trino
+# Plain jinja templater, not the dbt templater. With apply_dbt_builtins on
+# (sqlfluff 4.5.0 default), ref(), source() and config() in dbt models are understood.
+templater = jinja
+max_line_length = 100
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+# The project's own macros, so models that call them render for linting.
+load_macros_from_path = dbt/macros

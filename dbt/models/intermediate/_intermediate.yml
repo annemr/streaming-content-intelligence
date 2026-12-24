@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_top10_title_keys
+    description: >
+      Grain: one row per Top 10 title_key: global (show, content type,
+      language group), unresolved (a show in two global language groups) or country_only.
+      is_resolved_key marks the one key per (show_title, content_type) that country rows and
+      matcher strings use.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [show_title, content_type]
+          config:
+            where: "is_resolved_key"
+    columns:
+      - name: title_key
+        data_tests: [unique, not_null]
+      - name: key_kind
+        data_tests: [not_null, {accepted_values: {arguments: {values: ['global', 'unresolved', 'country_only']}}}]
+
+  - name: int_title_map
+    description: >
+      Grain: one row per Netflix title string (netflix_key from iceberg.matching.title_match): a
+      Top 10 (show, season, content type) or a What We Watched (title_english, title_original)
+      pair, with its dim_title and dim_season keys.
+    columns:
+      - name: netflix_key
+        data_tests: [unique, not_null]
+      - name: title_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_title')", field: title_key}}
+      - name: season_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}

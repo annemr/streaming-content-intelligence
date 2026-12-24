@@ -1,0 +1,76 @@
+[project]
+name = "streaming-content-intelligence"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyiceberg[pyarrow,sql-postgres]==0.12.0",
+]
+
+[dependency-groups]
+dagster = [
+    "dagster==1.13.30",
+    "dagster-dbt==0.29.30",
+    "dagster-postgres==0.29.30",
+    "dagster-webserver==1.13.30",
+]
+dashboard = [
+    "altair==6.3.0",
+    "pandas==3.1.1",
+    "streamlit==1.67.0",
+]
+dbt = [
+    "dbt-core==1.12.7",
+    "dbt-trino==1.12.0",
+]
+dev = [
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "ruff==0.17.5",
+    "sqlfluff==4.5.0",
+]
+# Ingestion. openpyxl reads the What We Watched .xlsx files; with defusedxml installed it
+# parses their XML through defusedxml (openpyxl/xml/__init__.py, DEFUSEDXML). trino was already
+# locked through dbt-trino; it is direct now because ingestion imports it.
+ingest = [
+    "defusedxml==0.7.1",
+    "openpyxl==3.1.5",
+    "trino==0.340.0",
+]
+# Title matching: fuzzy scores for the review queue. Was locked already
+# through metricflow; direct and pinned now because matching imports it.
+matching = [
+    "rapidfuzz==3.14.6",
+]
+
+[tool.uv]
+# All groups install by default, so `make setup` / `uv sync --locked` give the full toolchain.
+default-groups = ["dev", "dbt", "dagster", "ingest", "matching", "dashboard"]
+# Two-week version age rule, applied to the whole lockfile: no artifact
+# uploaded after this cutoff can be locked. Fixed date, not a rolling window:
+# reproducible installs, deliberate upgrades. Cutoff = upgrade day - 14 days.
+exclude-newer = "2026-11-16T00:00:00Z"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# ruff 0.17 also formats Python code blocks in Markdown; docs/catches.md is hand-written, never touched.
+extend-exclude = ["docs/catches.md"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: import order, B: bugbear, UP: pyupgrade
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest]
+testpaths = ["tests"]
+addopts = ["-ra", "-m", "not integration and not local_data"]
+markers = [
+    "integration: needs the running local lakehouse (make up); selected by make smoke",
+    "large: slow, memory-heavy integration test; selected by make smoke-large",
+    "dbt: needs the stack up and `dbt build` already run; selected by make check-dbt, not smoke",
+    "dagster: needs the stack up and Postgres published on 127.0.0.1:55432; selected by make check-dagster",
+    "local_data: needs git-ignored local files (data/matching-golden-imdb.tsv); not in CI",
+]
+# strict = strict_config, strict_markers, strict_xfail, strict_parametrization_ids
+strict = true
+# Any warning fails the run, e.g. PytestCollectionWarning for a test class pytest cannot collect.
+filterwarnings = ["error"]

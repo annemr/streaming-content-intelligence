@@ -1,0 +1,11 @@
+# query: docs/analysis/staying-power/queries/x02_merged_names.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+show_title	list	difference_rows
+Aftermath	Films (English)	1
+Dhamaka	Films (Non-English)	1
+Dragon	Films (Non-English)	3
+Kingdom	Films (Non-English)	3
+Noise	Films (Non-English)	2
+The Mummy	Films (English)	1
+The Reunion	TV (English)	1

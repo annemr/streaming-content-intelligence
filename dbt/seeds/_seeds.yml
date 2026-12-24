@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: sample_title_weeks
+    description: >
+      Synthetic sample data for the plumbing check: 8 made-up title-weeks (nothing from
+      Netflix or IMDb). Grain: one row per (title_id, week_start). runtime_hours is kept as text
+      because one row holds the string N/A, as in the real reports (handled in staging).
+    config:
+      column_types:
+        title_id: integer
+        title: varchar
+        week_start: date
+        hours_viewed: bigint
+        runtime_hours: varchar
+    columns:
+      - name: title_id
+        data_tests: [not_null]
+      - name: week_start
+        data_tests: [not_null]
+      - name: hours_viewed
+        data_tests: [not_null]

@@ -1,0 +1,16 @@
+# Dagster instance config for runs on the host (`DAGSTER_HOME=orchestration/dagster_home`).
+# Same `dagster` database on the shared Postgres as the container, reached through the port that
+# compose publishes on localhost only: 127.0.0.1:55432 (5432 is taken by
+# PostgreSQL 16 on Windows). Credentials come from the environment, never from this file.
+storage:
+  postgres:
+    postgres_db:
+      username:
+        env: POSTGRES_USER
+      password:
+        env: POSTGRES_PASSWORD
+      hostname: 127.0.0.1
+      db_name: dagster
+      port: 55432
+telemetry:
+  enabled: false

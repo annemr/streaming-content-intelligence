@@ -1,0 +1,10 @@
+load_id,source,kind,derived_from,loaded_at
+I1,imdb_title_basics,loaded,"{""filter_set"": ""fixture-set-1""}",2026-11-01 10:00:00 UTC
+I1,imdb_title_episode,loaded,"{""filter_set"": ""fixture-set-1""}",2026-11-01 10:00:00 UTC
+I1,imdb_title_ratings,loaded,"{""filter_set"": ""fixture-set-1""}",2026-11-01 10:00:00 UTC
+I1,imdb_title_akas,loaded,"{""filter_set"": ""fixture-set-1""}",2026-11-01 10:00:00 UTC
+I2,imdb_title_basics,loaded,"{""filter_set"": ""fixture-set-2""}",2026-12-01 10:00:00 UTC
+I2,imdb_title_episode,loaded,"{""filter_set"": ""fixture-set-2""}",2026-12-01 10:00:00 UTC
+I2,imdb_title_ratings,loaded,"{""filter_set"": ""fixture-set-2""}",2026-12-01 10:00:00 UTC
+I2,imdb_title_akas,loaded,"{""filter_set"": ""fixture-set-2""}",2026-12-01 10:00:00 UTC
+raw-download-3,imdb_title_basics,landed_only,"{""filter_set"": ""fixture-set-3""}",2026-12-03 10:00:00 UTC

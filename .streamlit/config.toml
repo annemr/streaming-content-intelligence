@@ -1,0 +1,7 @@
+# Streamlit 1.67.0 options (names and values read from streamlit.config in the installed version).
+[client]
+# "minimal": only options set externally; no developer menu, rerun or Deploy button.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

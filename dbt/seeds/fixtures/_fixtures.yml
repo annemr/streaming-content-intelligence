@@ -1,0 +1,156 @@
+version: 2
+
+# Made-up fixture raw tables for `make check-dbt`. In fixture mode
+# (var use_fixtures) the raw source points at the target schema, where these seeds land under the
+# raw table names. Every column is text, as in iceberg.raw, except the load timestamps.
+
+seeds:
+  - name: imdb_title_akas
+    description: "Fixture: IMDb akas, run I2. Made-up data."
+    config:
+      column_types:
+        titleid: varchar
+        ordering: varchar
+        title: varchar
+        region: varchar
+        language: varchar
+        types: varchar
+        attributes: varchar
+        isoriginaltitle: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: imdb_title_basics
+    description: "Fixture: IMDb basics, runs I1 (older) and I2. Made-up data."
+    config:
+      column_types:
+        tconst: varchar
+        titletype: varchar
+        primarytitle: varchar
+        originaltitle: varchar
+        isadult: varchar
+        startyear: varchar
+        endyear: varchar
+        runtimeminutes: varchar
+        genres: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: imdb_title_episode
+    description: "Fixture: IMDb episode, run I2. Made-up data."
+    config:
+      column_types:
+        tconst: varchar
+        parenttconst: varchar
+        seasonnumber: varchar
+        episodenumber: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: imdb_title_ratings
+    description: "Fixture: IMDb ratings, run I2. Made-up data."
+    config:
+      column_types:
+        tconst: varchar
+        averagerating: varchar
+        numvotes: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: load_manifest
+    description: "Fixture: load manifest rows for IMDb runs I1 and I2, plus a newer landed_only row that run selection must ignore. Made-up data."
+    config:
+      column_types:
+        load_id: varchar
+        source: varchar
+        kind: varchar
+        derived_from: varchar
+        loaded_at: timestamp(6) with time zone
+  - name: load_retired
+    description: "Fixture: retired loads, empty in the normal fixtures (tests append rows to copies)."
+    config:
+      column_types:
+        load_id: varchar
+        retired_at: timestamp(6) with time zone
+        reason: varchar
+  - name: netflix_top10_countries
+    description: "Fixture: countries Top 10, load L1, with CSV-quoted titles holding doubled quotes. Made-up data."
+    config:
+      column_types:
+        country_name: varchar
+        country_iso2: varchar
+        week: varchar
+        category: varchar
+        weekly_rank: varchar
+        show_title: varchar
+        season_title: varchar
+        cumulative_weeks_in_top_10: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: netflix_top10_global
+    description: "Fixture: global Top 10, loads L1 (older) and L2. Made-up data."
+    config:
+      column_types:
+        week: varchar
+        category: varchar
+        weekly_rank: varchar
+        show_title: varchar
+        season_title: varchar
+        weekly_hours_viewed: varchar
+        runtime: varchar
+        weekly_views: varchar
+        cumulative_weeks_in_top_10: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: netflix_www
+    description: "Fixture: What We Watched rows: two loads of the 2025H2 report (W1 older, W2 with a __6_ re-download suffix) and the 2023H1 report (W3). Made-up data."
+    config:
+      column_types:
+        sheet_name: varchar
+        sheet_row: varchar
+        col_a: varchar
+        col_b: varchar
+        col_c: varchar
+        col_d: varchar
+        col_e: varchar
+        col_f: varchar
+        col_g: varchar
+        col_h: varchar
+        _load_id: varchar
+        _source_file: varchar
+        _loaded_at: timestamp(6) with time zone
+  - name: title_match
+    description: "Fixture: the matcher's output table. One row per fixture staging title; made-up IDs (tt80000xx, not in the IMDb fixtures). Keys built with matching.run.netflix_key."
+    config:
+      column_types:
+        netflix_key: varchar
+        netflix_source: varchar
+        title_a: varchar
+        title_b: varchar
+        content_types: varchar
+        in_global: boolean
+        in_countries: boolean
+        first_week: date
+        status: varchar
+        reason: varchar
+        tconst: varchar
+        stage: integer
+        matched_field: varchar
+        score: double
+        season_number: integer
+        season_in_imdb: boolean
+        candidates: varchar
+        imdb_load_id: varchar
+        matched_at: timestamp(6) with time zone
+  - name: top10_www_link
+    description: "Fixture: the matcher's Top 10 to What We Watched link table. Made-up."
+    config:
+      column_types:
+        netflix_key: varchar
+        show_title: varchar
+        season_title: varchar
+        content_type: varchar
+        link_kind: varchar
+        www_titles: varchar

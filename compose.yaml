@@ -1,0 +1,151 @@
+# Local lakehouse: Garage (S3), shared Postgres, Trino.
+# Images are pinned by tag AND digest. Dagster and DataJunction are added
+# later under Compose profiles; the three core services below have no profile.
+name: sip
+
+services:
+  garage:
+    image: dxflrs/garage:v2.5.0@sha256:677e5b758e4425a325b811c425c026bf35a4bf42f7ddbaa773de3f4fd779a5a5
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?run make env}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?run make env}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?run make env}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?run make env}
+      GARAGE_DEFAULT_BUCKET: warehouse
+    mem_limit: 512m
+    volumes:
+      - ./infra/garage/garage.toml:/etc/garage.toml:ro
+      - garage-meta:/var/lib/garage/meta
+      - garage-data:/var/lib/garage/data
+    ports:
+      - "127.0.0.1:3900:3900"
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run make env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      POSTGRES_DB: iceberg_catalog
+    mem_limit: 512m
+    volumes:
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql
+    # Published for Dagster runs on the host. 55432, not 5432: the host may run PostgreSQL 16 on
+    # Windows on 5432 and WSL shares localhost. Localhost only.
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d iceberg_catalog"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  trino:
+    image: trinodb/trino:483@sha256:db58cc93e593a2706553745f276bb119c9810e69918be56ecde088ba7ccb0534
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run make env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY:?run make env}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY:?run make env}
+      # glibc malloc arena cap (with -XX:TrimNativeHeapInterval=10000
+      # in jvm.config): 4 arenas instead of 96 keep the memory outside the heap flat. Changing it
+      # needs `docker compose up -d trino` (recreate), not a restart.
+      MALLOC_ARENA_MAX: "4"
+    # Hard container limit (value set from a memory measurement): an out-of-memory kill
+    # hits only this container, not the whole 5 GB WSL VM.
+    mem_limit: 2560m
+    volumes:
+      - ./infra/trino/etc:/etc/trino:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      garage:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  # Dagster UI. Only with `make up PROFILES="dagster"`. Run history is stored in the
+  # `dagster` database on the shared Postgres (infra/dagster/dagster.yaml). The CLI
+  # materialization used by `make check-dagster` runs on the host and does not need this service.
+  dagster:
+    profiles: ["dagster"]
+    build:
+      context: .
+      dockerfile: infra/dagster/Dockerfile
+    image: sip-dagster:1.13.30
+    command: ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-f", "/app/orchestration/definitions.py"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run make env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      DBT_TRINO_HOST: trino
+      DBT_TRINO_PORT: "8080"
+      # dbt/ is mounted read-only, so everything dbt writes goes to /tmp.
+      DBT_TARGET_PATH: /tmp/dbt_target
+      DBT_LOG_PATH: /tmp/dbt_logs
+    # Set from a memory measurement: with the UI up and a materialization
+    # running inside the container it peaked at 846 MiB (first run, 1 GiB limit) and 856 MiB
+    # (final run), so 1 GiB left too little margin.
+    mem_limit: 1280m
+    volumes:
+      - ./dbt:/app/dbt:ro
+      - ./orchestration:/app/orchestration:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      trino:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/server_info')"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  # DataJunction core server. Only with `make up PROFILES="datajunction"`.
+  # Metadata lives in the `datajunction` database on the shared Postgres. Core only: no
+  # query service, so DJ generates SQL and Trino runs it.
+  datajunction:
+    profiles: ["datajunction"]
+    build:
+      context: .
+      dockerfile: infra/datajunction/Dockerfile
+    image: sip-datajunction:0.0.287
+    environment:
+      WRITER_DB__URI: postgresql+psycopg://${POSTGRES_USER:?run make env}:${POSTGRES_PASSWORD:?run make env}@postgres:5432/datajunction
+      READER_DB__URI: postgresql+psycopg://${POSTGRES_USER:?run make env}:${POSTGRES_PASSWORD:?run make env}@postgres:5432/datajunction
+      SECRET: ${DJ_SECRET:?run make env (or add DJ_SECRET, 16 characters, to .env)}
+      URL: http://localhost:8000/
+    mem_limit: 768m
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/')"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  garage-meta:
+  garage-data:
+  postgres-data:

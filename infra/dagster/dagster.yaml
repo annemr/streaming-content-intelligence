@@ -1,0 +1,16 @@
+# Dagster instance config for the container (compose network: Postgres is the `postgres` service).
+# Run history, event log and schedules live in the `dagster` database on the shared Postgres.
+# Keys from dagster/_core/storage/config.py (pg_config) in dagster 1.13.30. Credentials come from
+# the environment, never from this file. Postgres storage, not SQLite.
+storage:
+  postgres:
+    postgres_db:
+      username:
+        env: POSTGRES_USER
+      password:
+        env: POSTGRES_PASSWORD
+      hostname: postgres
+      db_name: dagster
+      port: 5432
+telemetry:
+  enabled: false

@@ -1,0 +1,37 @@
+# query: docs/analysis/staying-power/results/x03-reunion-queries.txt
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-14
+-- select count(*) from analytics.rpt_cumulative_weeks_differences
+[12]
+-- select _load_id, min(week), max(week), count(*) from raw.netflix_top10_global group by _load_id order by _load_id
+['netflix_top10_global-37fbd92dcf9b8c43', '2021-07-04', '2026-11-29', 11320]
+['netflix_top10_global-678d351229928c6f', '2021-07-04', '2026-12-06', 11360]
+-- select _load_id, week, category, weekly_rank, show_title, season_title, cumulative_weeks_in_top_10, runtime from raw.netflix_top10_global where show_title = 'The Reunion' order by _load_id, week
+['netflix_top10_global-37fbd92dcf9b8c43', '2026-03-15', 'TV (English)', '3', 'The Reunion', 'N/A', '1', '1.5333']
+['netflix_top10_global-678d351229928c6f', '2026-03-15', 'TV (English)', '3', 'The Reunion', 'N/A', '1', '1.5333']
+['netflix_top10_global-678d351229928c6f', '2026-08-30', 'TV (English)', '8', 'The Reunion', 'N/A', '1', '1.3833']
+-- select count(*) from (select week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, runtime, weekly_views, cumulative_weeks_in_top_10 from raw.netflix_top10_global where _load_id = 'netflix_top10_global-678d351229928c6f' and week <= '2026-11-29' except select week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, runtime, weekly_views, cumulative_weeks_in_top_10 from raw.netflix_top10_global where _load_id = 'netflix_top10_global-37fbd92dcf9b8c43')
+[22]
+-- select week, category, count(*) from (select week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, runtime, weekly_views, cumulative_weeks_in_top_10 from raw.netflix_top10_global where _load_id = 'netflix_top10_global-678d351229928c6f' and week <= '2026-11-29' except select week, category, weekly_rank, show_title, season_title, weekly_hours_viewed, runtime, weekly_views, cumulative_weeks_in_top_10 from raw.netflix_top10_global where _load_id = 'netflix_top10_global-37fbd92dcf9b8c43') group by week, category order by week, category
+['2021-07-04', 'TV (English)', 1]
+['2021-08-22', 'TV (English)', 1]
+['2021-08-29', 'TV (English)', 1]
+['2021-09-05', 'TV (English)', 2]
+['2021-10-03', 'TV (English)', 1]
+['2021-10-24', 'TV (English)', 1]
+['2021-10-31', 'TV (English)', 1]
+['2021-11-28', 'TV (English)', 1]
+['2021-12-19', 'TV (English)', 1]
+['2021-12-26', 'TV (English)', 1]
+['2022-04-10', 'TV (English)', 1]
+['2023-07-30', 'TV (English)', 1]
+['2023-08-06', 'TV (English)', 1]
+['2023-09-03', 'TV (English)', 1]
+['2023-10-15', 'TV (English)', 1]
+['2023-10-22', 'TV (English)', 2]
+['2023-10-29', 'TV (English)', 1]
+['2024-09-22', 'TV (English)', 1]
+['2026-08-30', 'TV (English)', 1]
+['2026-11-29', 'Films (Non-English)', 1]
+-- select w.category, w.weeks_charted, w.first_week_charted, w.last_week_charted, w.charting_in_first_week, w.charting_in_last_week, h.half_life_status from analytics.mtr_run_weeks_charted as w join analytics.mtr_run_half_life as h on w.title_key = h.title_key and w.season_key = h.season_key where w.title_key in (select title_key from analytics.fct_title_week_global where show_title = 'The Reunion')
+['TV (English)', 2, datetime.date(2026, 3, 15), datetime.date(2026, 8, 30), False, False, 'dropout']

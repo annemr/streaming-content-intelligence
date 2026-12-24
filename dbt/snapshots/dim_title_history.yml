@@ -1,0 +1,29 @@
+version: 2
+
+# SCD type 2 history of dim_title, check strategy (dbt-core 1.12.7 YAML snapshots,
+# `relation:`; checked on dbt-trino 1.12.0 and Iceberg).
+snapshots:
+  - name: dim_title_history
+    relation: ref('dim_title')
+    description: >
+      Grain: one row per (title_key, dbt_valid_from): each version of a dim_title row. The current
+      version has dbt_valid_to NULL. A change in the match or IMDb columns closes the old version.
+    config:
+      unique_key: title_key
+      strategy: check
+      # A key that leaves dim_title is closed (dbt_valid_to set), not left current (dbt-core
+      # 1.12.7 strategies.sql: hard_deletes 'invalidate'). Needed since G1 B changed every Top 10 key.
+      hard_deletes: invalidate
+      check_cols:
+        - title
+        - title_original
+        - content_type
+        - match_status
+        - tconst
+        - imdb_title_type
+        - imdb_primary_title
+        - imdb_start_year
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [title_key, dbt_valid_from]

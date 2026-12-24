@@ -1,0 +1,8 @@
+.venv/
+target/
+dbt_packages/
+logs/
+# Jinja-only definitions: macros and generic tests ({% test %} is a dbt tag plain jinja lacks).
+# They are linted where they are used, rendered into the models and tests that call them.
+dbt/macros/
+dbt/tests/generic/

@@ -1,0 +1,13 @@
+# Keep secrets and bulk out of every image build context.
+.env
+.git
+.venv
+**/__pycache__
+.ruff_cache
+.pytest_cache
+docs
+tests
+dbt/target
+dbt/logs
+orchestration/dagster_home/storage
+orchestration/dagster_home/logs

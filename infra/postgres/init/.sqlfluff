@@ -1,0 +1,6 @@
+[sqlfluff]
+# These files run on PostgreSQL, not Trino (SQL is linted with sqlfluff; the repo
+# default is trino for project SQL). Still linted, in the right dialect.
+dialect = postgres
+templater = jinja
+max_line_length = 100

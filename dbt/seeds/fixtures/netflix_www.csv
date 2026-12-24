@@ -1,0 +1,15 @@
+sheet_name,sheet_row,col_a,col_b,col_c,col_d,col_e,col_f,col_g,col_h,_load_id,_source_file,_loaded_at
+Shows,2,,What We Watched: July to December 2025,,,,,,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,6,,Title,Available Globally?,Release Date,Hours Viewed,Runtime,Views,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,7,,Quiet Coast: Season 2 // Costa Silenciosa: Temporada 2,Yes,2025-08-14,91200000,7:36,12000000,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,8,,Paper Kites: Limited Series,No,,3500000,*,700000,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,9,,Tidewater: Season 1,Yes,2025-10-02,2900000,1:52*,1500000,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,10,,Other Shows,*,*,50000000,*,*,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,12,,*Other rows capture viewing from titles with few views.,,,,,,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Movies,6,,Title,Available Globally?,Release Date,Hours Viewed,Runtime,Views,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Movies,7,,Harbor Lights,Yes,2025-11-20,12345600,1:54,6497700,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Movies,8,,Other Movies,*,*,30000000,*,*,,W2,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec__6_.tsv,2026-12-01 10:00:00 UTC
+Shows,7,,Quiet Coast: Season 2 // Costa Silenciosa: Temporada 2,Yes,2025-08-14,80000000,7:36,10500000,,W1,What_We_Watched_A_Netflix_Engagement_Report_2025Jul-Dec.tsv,2026-11-01 10:00:00 UTC
+Engagement,6,,Title,Available Globally?,Release Date,Hours Viewed,,,,W3,What_We_Watched_A_Netflix_Engagement_Report_2023Jan-Jun.tsv,2026-11-01 10:00:00 UTC
+Engagement,7,,The Night Owls // Los Búhos,Yes,2023-03-10,812100000,,,,W3,What_We_Watched_A_Netflix_Engagement_Report_2023Jan-Jun.tsv,2026-11-01 10:00:00 UTC
+Engagement,8,,Solo Climb,No,,1000000,,,,W3,What_We_Watched_A_Netflix_Engagement_Report_2023Jan-Jun.tsv,2026-11-01 10:00:00 UTC

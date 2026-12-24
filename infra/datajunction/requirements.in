@@ -1,0 +1,10 @@
+# DataJunction core server. Version age rule: the project's fixed cutoff
+# (exclude-newer 2026-11-16T00:00:00Z in pyproject.toml) gives v0.0.287.
+# constraints.txt holds the versions from upstream's own lockfile at v0.0.287, so the image runs the
+# set upstream tested. psycopg-binary is added because the slim base image has no libpq (upstream
+# builds on the full python image). Compiled with hashes, from the repo root:
+#   uv pip compile infra/datajunction/requirements.in -c infra/datajunction/constraints.txt \
+#     --generate-hashes --python-version 3.12 --python-platform x86_64-unknown-linux-gnu \
+#     -o infra/datajunction/requirements.txt
+datajunction-server[uvicorn]==0.0.287
+psycopg[binary]

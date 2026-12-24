@@ -1,0 +1,23 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Raw and filtered source data (IMDb, Netflix Top 10, What We Watched). Licenses forbid
+# republishing: never commit it. tests/test_ingestion_static.py enforces this.
+data/
+
+# Secrets: only .env.example is committed
+.env
+
+# dbt / tool output
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Dagster instance state written under DAGSTER_HOME on the host; only dagster.yaml is committed
+orchestration/dagster_home/*
+!orchestration/dagster_home/dagster.yaml
