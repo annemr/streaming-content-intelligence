@@ -22,10 +22,10 @@ def _steps(wf: dict) -> list[dict]:
     return wf["jobs"]["ci"]["steps"]
 
 
-def test_workflow_triggers_on_pull_requests_to_main_only():
+def test_workflow_triggers_on_pull_requests_and_pushes_to_main_only():
     wf = _load()
     on = wf[True] if True in wf else wf["on"]  # PyYAML reads the key `on` as boolean True
-    assert on == {"pull_request": {"branches": ["main"]}}
+    assert on == {"pull_request": {"branches": ["main"]}, "push": {"branches": ["main"]}}
 
 
 def test_workflow_is_one_job_with_read_only_token_and_a_timeout():
@@ -62,6 +62,17 @@ def test_the_dbt_change_step_diffs_only_dbt_files_against_the_pr_base():
     assert 'git diff --name-only "$BASE_SHA...$HEAD_SHA" -- dbt/' in steps["dbt"]["run"]
     assert steps["dbt"]["env"]["BASE_SHA"] == "${{ github.event.pull_request.base.sha }}"
     assert steps["dbt"]["env"]["HEAD_SHA"] == "${{ github.event.pull_request.head.sha }}"
+
+
+def test_on_a_push_the_dbt_step_diffs_against_the_commit_before_and_fails_safe():
+    step = {s.get("id"): s for s in _steps(_load())}["dbt"]
+    assert step["env"]["EVENT"] == "${{ github.event_name }}"
+    assert step["env"]["PUSH_BEFORE"] == "${{ github.event.before }}"
+    run = step["run"]
+    assert 'if [ "$EVENT" = push ]; then BASE_SHA=$PUSH_BEFORE; HEAD_SHA=$GITHUB_SHA; fi' in run
+    # An unknown base (for example the first push) runs the dbt checks rather than skipping them.
+    unknown = run.index('git cat-file -e "$BASE_SHA^{commit}"')
+    assert run.index('echo "changed=true" >> "$GITHUB_OUTPUT"', unknown) < run.index("git diff")
 
 
 def test_every_action_is_pinned_to_a_full_commit_sha():

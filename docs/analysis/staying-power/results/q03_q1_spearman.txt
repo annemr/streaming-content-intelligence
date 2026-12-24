@@ -1,12 +1,12 @@
 # query: docs/analysis/staying-power/queries/q03_q1_spearman.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 list	staying	n	spearman_rho
-Films (English)	half_life_weeks	469	-0.17035653851302443
-Films (English)	weeks_charted	1108	0.560974113977329
-Films (Non-English)	half_life_weeks	626	-0.18802471105368224
-Films (Non-English)	weeks_charted	1155	0.7055497617709889
-TV (English)	half_life_weeks	432	-0.16045626770539295
-TV (English)	weeks_charted	965	0.6991057288357224
-TV (Non-English)	half_life_weeks	433	-0.10800875001290329
-TV (Non-English)	weeks_charted	828	0.4050966303280051
+Films (English)	half_life_weeks	467	-0.18252273876996097
+Films (English)	weeks_charted	1108	0.5609741139773293
+Films (Non-English)	half_life_weeks	617	-0.1819030392613188
+Films (Non-English)	weeks_charted	1155	0.7055497617709902
+TV (English)	half_life_weeks	414	-0.15868852116213372
+TV (English)	weeks_charted	965	0.6991057288357215
+TV (Non-English)	half_life_weeks	435	-0.1779320753616013
+TV (Non-English)	weeks_charted	828	0.4050966303280042

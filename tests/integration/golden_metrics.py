@@ -63,11 +63,12 @@ VIEWS = {
             g("2023-06-11", TV_EN, 1, "B", "B|na", 5 * M, runtime=5.0, views=1 * M),
             # E: the first week counted (boundary, 2023-06-18 >= 2023-06-18).
             g("2023-06-18", TV_NON, 1, "E", "E|na", 1_800_000, runtime=1.5, views=1_200_000),
-            # Week W1, list TV (English), ranked by hours (Netflix's rank): A, F, G have views;
-            # C zero runtime; D no runtime.
+            # Week W1, list TV (English), ranked by views (Netflix's rank from 2023-06-18; A and G
+            # tie on views, and Netflix still gives distinct ranks): A, F, G have views;
+            # C zero runtime; D no runtime. A has the most hours but ranks below F.
             # F: published views 6,200,000 although 10,000,000 / 1.6 = 6,250,000 -> published wins.
-            g(W1, TV_EN, 2, "F", "F|s1", 10 * M, runtime=1.6, views=6_200_000),
-            g(W1, TV_EN, 1, "A", "A|s1", 12 * M, runtime=2.0, views=6 * M),
+            g(W1, TV_EN, 1, "F", "F|s1", 10 * M, runtime=1.6, views=6_200_000),
+            g(W1, TV_EN, 2, "A", "A|s1", 12 * M, runtime=2.0, views=6 * M),
             g(W1, TV_EN, 3, "G", "G|na", 9 * M, runtime=1.5, views=6 * M),
             g(W1, TV_EN, 4, "C", "C|s2", 3 * M, runtime=0.0, views=3_400_000),
             g(W1, TV_EN, 5, "D", "D|na", 2 * M, runtime=None, views=2 * M),
@@ -244,6 +245,146 @@ HALF_LIFE = {
     ],
 }
 
+
+# The case above is the hours regime: Netflix ranked the global lists by hours up to the week
+# ending 2023-06-11 and by views from the week ending 2023-06-18 (docs/metrics.md, metric 3). Its
+# rows are placed in 2022, before the switch, by moving W1..W10 to the ten Sundays from 2022-01-02.
+_HOURS_WEEKS = dict(
+    zip(
+        (W1, W2, W3, W4, W5, W6, W7, W8, W9, W10),
+        ("2022-01-02", "2022-01-09", "2022-01-16", "2022-01-23", "2022-01-30",
+         "2022-02-06", "2022-02-13", "2022-02-20", "2022-02-27", "2022-03-06"),
+        strict=True,
+    )
+)  # fmt: skip
+for _row in HALF_LIFE["given"]["fct_title_week_global"]:
+    _row["week_end"] = _HOURS_WEEKS[_row["week_end"]]
+
+# ---------------------------------------------------------------------------------------------
+# 3b. Decay half-life across the switch to views. Data window V1..V10; V1..V4 are ranked by hours
+#     (no weekly_views), V5..V10 by views. "Reached" still compares hours; only the drop-out test
+#     changes: by views when the exit week is V5 or later, against half the run's highest weekly
+#     views (null when any of the run's weeks has no views).
+#     Z (TV (English)) and Y (Films (English)) hold rank 10 in every week; X holds rank 10 in
+#     TV (Non-English) in V8 only. Rows are rank-ordered by hours in V1..V4 and by views from V5.
+# ---------------------------------------------------------------------------------------------
+V1, V2, V3, V4 = "2023-05-21", "2023-05-28", "2023-06-04", "2023-06-11"
+V5, V6, V7, V8 = "2023-06-18", "2023-06-25", "2023-07-02", "2023-07-09"
+V9, V10 = "2023-07-16", "2023-07-23"
+
+
+def _z(week, hours, views):
+    return g(week, TV_EN, 10, "Z", "Z|na", hours, views=views)
+
+
+def _y(week, hours, views):
+    return g(week, FILM_EN, 10, "Y", "Y|na", hours, views=views)
+
+
+HALF_LIFE_VIEWS = {
+    "given": {
+        "fct_title_week_global": [
+            # Z: 1M hours in every week; 500k views from V5; in V4 3.5M hours; in V5 3M hours and
+            # 1M views; in V8 3M hours and 2.5M views.
+            _z(V1, 1 * M, None),
+            _z(V2, 1 * M, None),
+            _z(V3, 1 * M, None),
+            _z(V4, 3_500_000, None),
+            _z(V5, 3 * M, 1 * M),
+            _z(V6, 1 * M, 500_000),
+            _z(V7, 1 * M, 500_000),
+            _z(V8, 3 * M, 2_500_000),
+            _z(V9, 1 * M, 500_000),
+            _z(V10, 1 * M, 500_000),
+            # Y: 1M hours in every week, 500k views from V5; in V8 5M hours and 1.75M views.
+            _y(V1, 1 * M, None),
+            _y(V2, 1 * M, None),
+            _y(V3, 1 * M, None),
+            _y(V4, 1 * M, None),
+            _y(V5, 1 * M, 500_000),
+            _y(V6, 1 * M, 500_000),
+            _y(V7, 1 * M, 500_000),
+            _y(V8, 5 * M, 1_750_000),
+            _y(V9, 1 * M, 500_000),
+            _y(V10, 1 * M, 500_000),
+            # T (TV): V2 8M (peak), V3 5M; out in V4, the last week ranked by hours (Z 3.5M).
+            g(V2, TV_EN, 1, "T", "T|na", 8 * M),
+            g(V3, TV_EN, 2, "T", "T|na", 5 * M),
+            # S (TV): V3 8M (peak), V4 6M; out in V5, the first week ranked by views (Z: 3M hours,
+            # 1M views). S has no views: both its weeks are before the switch.
+            g(V3, TV_EN, 1, "S", "S|na", 8 * M),
+            g(V4, TV_EN, 1, "S", "S|na", 6 * M),
+            # R (TV), a longer title leaving a views-ranked list: V6 8M hours, 4M views (peak);
+            # V7 6M hours, 3M views;
+            # out in V8, where Z has 3M hours but 2.5M views. Out of a views-ranked list, R had
+            # fewer views than Z in V8, but its hours may still be above Z's 3M: 2.4M views of a
+            # 2-hour title are 4.8M hours, more than half R's peak (4M).
+            g(V6, TV_EN, 1, "R", "R|na", 8 * M, views=4 * M),
+            g(V7, TV_EN, 1, "R", "R|na", 6 * M, views=3 * M),
+            # Q (Films): V6 9M hours, 3M views (the hours peak); V7 7M hours, 3.5M views (the views
+            # peak); out in V8, where Y has 5M hours and 1.75M views.
+            g(V6, FILM_EN, 1, "Q", "Q|na", 9 * M, views=3 * M),
+            g(V7, FILM_EN, 1, "Q", "Q|na", 7 * M, views=3_500_000),
+            # U (TV, Non-English): V6 8M hours, 4M views (peak); V7 6M hours, 3M views; out in V8,
+            # where X (rank 10) has 1M hours and no views.
+            g(V6, TV_NON, 1, "U", "U|na", 8 * M, views=4 * M),
+            g(V7, TV_NON, 1, "U", "U|na", 6 * M, views=3 * M),
+            g(V8, TV_NON, 10, "X", "X|na", 1 * M),
+            # W (Films), a run across the switch: V4 8M (peak, no views); V5 6M hours, 2M views;
+            # out in V6, where Y has 1M hours and 500k views.
+            g(V4, FILM_EN, 1, "W", "W|na", 8 * M),
+            g(V5, FILM_EN, 1, "W", "W|na", 6 * M, views=2 * M),
+            # K (Films, Non-English): V5 6M hours, 4M views (the views peak, before the hours
+            # peak); V6 8M hours, 2M views (the hours peak); V7 5M hours, 1.5M views; out in V8,
+            # where L (rank 10) has 1M hours and 1.8M views.
+            g(V5, FILM_NON, 1, "K", "K|na", 6 * M, views=4 * M),
+            g(V6, FILM_NON, 1, "K", "K|na", 8 * M, views=2 * M),
+            g(V7, FILM_NON, 1, "K", "K|na", 5 * M, views=1_500_000),
+            g(V8, FILM_NON, 10, "L", "L|na", 1 * M, views=1_800_000),
+        ],
+    },
+    "expect": [
+        # (title_key, season_key, half_life_weeks, status)
+        # T: P = 8M (V2), H = 4M. V3 5M > H; exit week V4 (e = 2), ranked by hours.
+        #    Z 3.5M hours <= 4M -> dropout 2.0. (Judging V4 by views would give dropout_unknown:
+        #    no views exist before the switch.)
+        ("T", "T|na", 2.0, "dropout"),
+        # S: P = 8M (V3), H = 4M. V4 6M > H; exit week V5 (e = 2), ranked by views. S's weeks have
+        #    no views, so its peak views are missing -> dropout_unknown. (The hours test would
+        #    wrongly give dropout 2.0: Z 3M <= 4M.)
+        ("S", "S|na", None, "dropout_unknown"),
+        # R: P = 8M (V6), H = 4M. V7 6M > H; exit week V8 (e = 2), ranked by views. Peak views
+        #    4M, half 2M; Z 2.5M views > 2M -> dropout_unknown. (The hours test would wrongly give
+        #    dropout 2.0: Z 3M hours <= 4M.)
+        ("R", "R|na", None, "dropout_unknown"),
+        # Q: P = 9M (V6), H = 4.5M. V7 7M > H; exit week V8 (e = 2), ranked by views. Peak views
+        #    3.5M (V7), half 1.75M; Y 1.75M, exactly half, <= 1.75M -> dropout 2.0. (The hours
+        #    test would give dropout_unknown: Y 5M > 4.5M. Taking the views of the hours-peak
+        #    week, 3M, half 1.5M, would also give dropout_unknown: 1.75M > 1.5M; and so would a
+        #    strict "below half": 1.75M is not < 1.75M.)
+        ("Q", "Q|na", 2.0, "dropout"),
+        # U: P = 8M (V6), H = 4M. V7 6M > H; exit week V8 (e = 2), ranked by views. X has no
+        #    views -> dropout_unknown. (The hours test would give dropout 2.0: X 1M <= 4M.)
+        ("U", "U|na", None, "dropout_unknown"),
+        # W: P = 8M (V4), H = 4M. V5 6M > H; exit week V6 (e = 2), ranked by views. W's V4 has no
+        #    views, so its peak views are missing -> dropout_unknown. (The highest views W has, 2M
+        #    in V5, half 1M, would wrongly give dropout 2.0: Y 500k <= 1M; so would the hours
+        #    test: Y 1M <= 4M.)
+        ("W", "W|na", None, "dropout_unknown"),
+        # K: P = 8M (V6), H = 4M. V7 5M > H; exit week V8 (e = 2), ranked by views. Peak views
+        #    over the whole run: 4M (V5, before the hours peak), half 2M; L 1.8M <= 2M -> dropout
+        #    2.0. (The highest views from the hours peak on, 2M, half 1M, would wrongly give
+        #    dropout_unknown: 1.8M > 1M.)
+        ("K", "K|na", 2.0, "dropout"),
+        # L: one week only -> too_few_weeks.
+        ("L", "L|na", None, "too_few_weeks"),
+        # X: one week only -> too_few_weeks. Z and Y: in the list in V1 and V10 -> censored.
+        ("X", "X|na", None, "too_few_weeks"),
+        ("Z", "Z|na", None, "censored"),
+        ("Y", "Y|na", None, "censored"),
+    ],
+}
+
 # ---------------------------------------------------------------------------------------------
 # 4. Country reach: per (title, season); distinct countries over the whole run, any rank 1-10,
 #    country-only runs included; shown "n of <dim_country rows>" (94 on real data; 4 here).
@@ -368,6 +509,7 @@ CASES = {
     "runtime_normalized_views": VIEWS,
     "weeks_charted": WEEKS,
     "decay_half_life": HALF_LIFE,
+    "decay_half_life_views": HALF_LIFE_VIEWS,
     "country_reach": REACH,
     "catalog_share": SHARE,
     "weekly_hours": WEEKLY_HOURS,

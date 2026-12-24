@@ -1,6 +1,6 @@
 # query: docs/analysis/staying-power/queries/q01_population.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 list	runs	censored	merged_work	censored_and_merged	included
 Films (English)	1130	20	2	0	1108
 Films (Non-English)	1179	20	4	0	1155

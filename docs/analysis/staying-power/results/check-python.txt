@@ -1,6 +1,6 @@
 # query: analysis/staying_power_check.py
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 runs exported: 4142; merged-work titles flagged: ['Aftermath', 'Dhamaka', 'Dragon', 'Kingdom', 'Noise', 'The Mummy']
 merged-work names outside the list: []; listed names never flagged: []
 q01_population: 4 rows, MATCH
@@ -13,7 +13,7 @@ q07_half_life_status: 16 rows, MATCH
 q08_sensitivity_censored: 4 rows, MATCH
 q09_half_life_subset: 8 rows, MATCH
 q10_weeks_by_list: 4 rows, MATCH
-q11_half_life_top: 30 rows, MATCH
+q11_half_life_top: 28 rows, MATCH
 q12_conclusion_shares: 4 rows, MATCH
 x01_independent_base: MATCH
 x02_merged_names: ['Aftermath', 'Dhamaka', 'Dragon', 'Kingdom', 'Noise', 'The Mummy', 'The Reunion']; not in the excluded list: ['The Reunion']; listed but without a difference: [] (FINDING, reported, not a failure)

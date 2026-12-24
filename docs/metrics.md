@@ -87,7 +87,7 @@
 | Quantity that decays | `weekly_hours_viewed` |
 | Start point | the peak week |
 | Method | linear interpolation between the two weeks around half |
-| Drop-out | If the 10th-place hours in the exit week are at most half the peak, the half-life is the exit week. Otherwise it is null. |
+| Drop-out | Judged the way the exit week's list was ranked. By hours up to the week ending 2023-06-11: the 10th-place hours are at most half the peak hours. By views from the week ending 2023-06-18: the 10th-place views are at most half the run's peak views. If so, the half-life is the exit week; otherwise, or if a value is missing, it is null. |
 | Gaps | stop at the first exit |
 | Minimum weeks to report | 2 |
 | Censored runs | excluded |
@@ -102,9 +102,12 @@
 5. **Reached.** If a week in the window has hours ≤ H:
    - let k be the first such week, counted in weeks after the peak, with hours h_k, and h_(k-1) the week before;
    - `half_life_weeks` = (k − 1) + (h_(k-1) − H) / (h_(k-1) − h_k), with status `reached`.
-6. **Drop-out.** Otherwise, let R10 be the hours of the run's list's rank-10 row in the exit week, and e the exit week counted in weeks after the peak.
-   - If R10 ≤ H: `half_life_weeks` = e, status `dropout`.
-   - Otherwise: null, status `dropout_unknown`.
+6. **Drop-out.** Otherwise, let e be the exit week counted in weeks after the peak. A title that leaves the list had less of the ranking quantity than the rank-10 row, so the test uses that quantity:
+   - **Exit week ending on or before 2023-06-11 (ranked by hours):** let R10 be the hours of the list's rank-10 row in the exit week. If R10 ≤ H: `half_life_weeks` = e, status `dropout`.
+   - **Exit week ending on or after 2023-06-18 (ranked by views):** let V be the run's highest `weekly_views` (missing if any of the run's weeks has no views, as every week before 2023-06-18 does) and R10v the views of the rank-10 row in the exit week. If R10v ≤ V / 2: `half_life_weeks` = e, status `dropout`.
+   - Otherwise, or if R10, R10v or V is missing: null, status `dropout_unknown`.
+   - **Why:** the drop-out test infers that the run's own value fell to half or below from the rank-10 value. That holds only in the quantity the list was ranked by. In a views-ranked week, a title with fewer views than rank 10 can still have more hours than rank 10, if its runtime is longer.
+   - **The switch:** Netflix's lists are "ranked by views" from the lists published 2023-06-20, for the week ending 2023-06-18 (https://about.netflix.com/en/news/top-10-week-of-june-12-chris-hemsworths-extraction-2-is-the-weeks-most). In the data every list is ordered by hours through the week ending 2023-06-11, and by views from 2023-06-18.
 
 ## 4. Country reach
 | Choice | Rule |
@@ -165,5 +168,5 @@
 
 ## Edge cases
 1. **Metric 5, "no title link":** kept as defined (`title_key IS NULL`). It is a guard that never fires today; its golden row and test stay.
-2. **Metric 3, no rank-10 row in the exit week:** null, status `dropout_unknown`.
+2. **Metric 3, no rank-10 row in the exit week, or no views where views are needed:** null, status `dropout_unknown`.
 3. **Golden additions:** added to `tests/integration/golden_metrics.py`: J (drop-out with e = 1), N (missing rank-10 row) and 2023H1 in SHARE (a period with no content type). Each has a mutant that fails.
