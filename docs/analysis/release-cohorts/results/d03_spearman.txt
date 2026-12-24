@@ -1,0 +1,12 @@
+# query: docs/analysis/release-cohorts/queries/d03_spearman.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-24
+list	cohort	n	spearman_rho
+Films (English)	catalog	459	0.22794792419935062
+Films (English)	new_release	501	0.7173854392121132
+Films (Non-English)	catalog	96	0.44238501603549624
+Films (Non-English)	new_release	926	0.7133677765244092
+TV (English)	catalog	67	0.3356382179248853
+TV (English)	new_release	434	0.6798650914084874
+TV (Non-English)	catalog	47	0.06367668315375132
+TV (Non-English)	new_release	570	0.3910868723414183

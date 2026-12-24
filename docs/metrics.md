@@ -146,6 +146,23 @@
   - `content_type_share` = sum of `hours_viewed` of all rows with that content type / D. Rows with no title link count too, so a period's shares sum to 1.
   - 2023H1 has no content type on any row, so there is no content-type share for that period. Title share still applies (`docs/limitations.md`).
 
+## Analysis grouping: release cohort (new release or catalog)
+Not a semantic-layer metric: a grouping of staying-power runs used only by
+`analysis/release_cohorts.py` (results: `docs/analysis/release-cohorts-results.md`). "Catalog"
+here means an old title by its IMDb start year; it is unrelated to metric 5, catalog share.
+
+| Choice | Rule |
+|---|---|
+| Population | the staying-power included runs: not charting in the first or last week of the window, not one of the 6 merged-work titles |
+| Unit | one run (title_key, season_key) in its list |
+| Year compared | year of the run's first charted week against the matched title's IMDb start year |
+| Groups, in order | unmatched (no IMDb match or no start year); later TV season; before start (first charted week in an earlier year); new release (same year or the next); catalog (2 or more years later) |
+| Later TV season | a TV run whose Netflix season title, after the show title (the whole season title when it does not start with the show title), holds "Season N", "Part N", "Volume N" or "Chapter N" with N of 2 or more, or is the show title followed by a number N of 2 or more (alone or before a colon). A number inside the show title itself does not count; N = 1 stays a first season. Films are never later seasons. |
+| Compared | new release against catalog, per list; IMDb values stay inside the queries, only aggregates are saved |
+
+Known gap: later seasons named in other forms (Collection N, Class N, Roman numerals, named arcs)
+count as first seasons (`docs/limitations.md`).
+
 ## Where each metric lives
 | Metric | dbt model (`analytics`) | DataJunction metric (`streaming.`) | Grain it is defined at |
 |---|---|---|---|
