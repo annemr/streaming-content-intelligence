@@ -8,7 +8,7 @@
 - **Decay picks different winners.** Half-life's top set shares at most one run with any volume metric, in every list.
 
 ## How I tested it
-I used Netflix's public global Top 10, weeks ending 2021-07-04 to 2026-12-06, in its four lists (films and TV, English and non-English). A run is one season in one list. I used 4,056 of 4,142 runs, excluding runs cut off by the start or end of the data and 6 titles where two different works share a name. I wrote three predictions on 2026-12-14, before running the analysis (`docs/analysis/staying-power-predictions.md`). Two did not hold up. Before running it I changed prediction 1 from "yes" to "no clear link".
+I used Netflix's public global Top 10, weeks ending 2021-07-04 to 2026-12-06, in its four lists (films and TV, English and non-English). A run is one season in one list. I used 4,056 of 4,142 runs, excluding runs cut off by the start or end of the data and 6 titles where two different works share a name. I wrote three predictions on 2026-12-14, before running the analysis, and revised prediction 1 from "yes" to "no clear link" before the first query. Two did not hold up.
 
 ## What I found
 - **Prediction 1 was wrong.** I expected opening size to say nothing about staying power. It says a lot: bigger launches stay longer in every list.
