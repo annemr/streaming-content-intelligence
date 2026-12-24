@@ -17,9 +17,9 @@ A run's first charted week is its first week in the global Top 10, which may com
 ## The problem
 
 Netflix publishes two kinds of viewing data. Every week there is a Top 10 per list (films and TV, English and non-English), globally and for each country. Twice a year there is a What We Watched report with hours for every title. Neither has an identifier that other datasets use, and Netflix revises the weekly files after publication. I wanted to know whether a strong first week predicts a long run. To answer that honestly I needed:
-- a weekly history loaded so that a bad file can't reach it;
-- a title model that treats each season as its own run;
-- a link to IMDb for release years and title types;
+- a weekly history loaded so that a bad file can't reach it,
+- a title model that treats each season as its own run,
+- a link to IMDb for release years and title types,
 - metric definitions fixed before I looked at the answer.
 
 All of it had to fit in the 4,918 MB the WSL VM gets on my laptop.
