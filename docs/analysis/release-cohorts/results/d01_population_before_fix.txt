@@ -1,0 +1,9 @@
+# before the later-season classification fix: later TV seasons were only titles ending in ": Season N" (N >= 2)
+# query: docs/analysis/release-cohorts/queries/d01_population.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-24
+list	included	unmatched_runs	later_season	before_start	new_release	catalog_titles	usable
+Films (English)	1108	148	0	0	501	459	960
+Films (Non-English)	1155	133	0	0	926	96	1022
+TV (English)	965	236	213	0	436	80	516
+TV (Non-English)	828	48	153	0	571	56	627

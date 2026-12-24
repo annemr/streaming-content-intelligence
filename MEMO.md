@@ -5,6 +5,7 @@
 ## In short
 - **Big launches last longer.** In all four lists, the top fifth of runs by hours in their first charted week stayed in the Top 10 for a median of 4 to 5 weeks; the bottom fifth stayed 1 to 2.
 - **But they fade slightly faster.** Half-life falls as hours in the first charted week rise (Spearman ρ −0.16 to −0.18).
+- **New releases and catalog titles differ.** A first charted week predicts weeks charted much less for catalog films (ρ 0.23 and 0.44) than for new-release films (0.72 and 0.71). Even the biggest catalog films stayed a median of 2 weeks, against 4 for the biggest new releases.
 - **Decay picks different winners.** Half-life's top set shares at most one run with any volume metric, in every list.
 
 ## How I tested it
@@ -22,6 +23,6 @@ I used Netflix's public global Top 10, weeks ending 2021-07-04 to 2026-12-06, in
 
 **Limits:** only titles that reached a global Top 10; a series with several seasons counts once per season; about half the runs have a half-life (42% to 53% per list), and those had higher median hours in their first charted week in every list; these are correlations, not causes.
 
-**Sources:** full results and figures in `docs/analysis/staying-power-results.md`; every number traces to a saved query output in `docs/analysis/staying-power/results/`; the dashboard runs with `make dashboard`.
+**Sources:** full results and figures in `docs/analysis/staying-power-results.md`, and new releases against catalog titles in `docs/analysis/release-cohorts-results.md`; every number traces to a saved query output in `docs/analysis/staying-power/results/`; the dashboard runs with `make dashboard`.
 
 This project uses Netflix's publicly published data and is not affiliated with Netflix.

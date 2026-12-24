@@ -1,0 +1,12 @@
+# query: docs/analysis/release-cohorts/queries/d02_weeks_by_cohort.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-24
+list	cohort	n	weeks_mean	weeks_q1	weeks_median	weeks_q3	share_one_week
+Films (English)	catalog	459	2.1721132897603486	1.0	1.0	2.0	0.5446623093681917
+Films (English)	new_release	501	2.9860279441117763	2.0	2.0	4.0	0.24550898203592814
+Films (Non-English)	catalog	96	1.6145833333333333	1.0	1.0	2.0	0.6354166666666666
+Films (Non-English)	new_release	926	2.5421166306695464	1.0	2.0	3.0	0.2840172786177106
+TV (English)	catalog	67	3.3134328358208953	1.0	2.0	4.0	0.3880597014925373
+TV (English)	new_release	434	2.834101382488479	1.0	2.0	3.75	0.3294930875576037
+TV (Non-English)	catalog	47	4.23404255319149	2.0	2.0	5.0	0.2127659574468085
+TV (Non-English)	new_release	570	3.42280701754386	2.0	2.0	4.0	0.21754385964912282
