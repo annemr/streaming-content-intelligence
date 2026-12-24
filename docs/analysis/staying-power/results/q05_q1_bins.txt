@@ -1,6 +1,6 @@
 # query: docs/analysis/staying-power/queries/q05_q1_bins.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 list	bin	n	week_one_hours_min	week_one_hours_max	weeks_q1	weeks_median	weeks_q3
 Films (English)	1	224	2600000	5900000	1.0	1.0	2.0
 Films (English)	2	224	5910000	7800000	1.0	1.0	2.0

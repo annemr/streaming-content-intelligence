@@ -60,6 +60,7 @@ MODELS = {
         "rpt_cumulative_weeks_differences",
     ],
     "decay_half_life": ["mtr_run_half_life"],
+    "decay_half_life_views": ["mtr_run_half_life"],
     "country_reach": ["mtr_run_country_reach"],
     "catalog_share": ["mtr_title_share_halfyear", "mtr_content_type_share_halfyear"],
     "weekly_hours": ["mtr_title_week_hours"],
@@ -93,6 +94,9 @@ CHECKS = {
         ),
     ],
     "decay_half_life": [
+        ("mtr_run_half_life", "title_key, season_key, half_life_weeks, half_life_status", "expect"),
+    ],
+    "decay_half_life_views": [
         ("mtr_run_half_life", "title_key, season_key, half_life_weeks, half_life_status", "expect"),
     ],
     "country_reach": [

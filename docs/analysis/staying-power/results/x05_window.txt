@@ -1,5 +1,5 @@
 # query: docs/analysis/staying-power/queries/x05_window.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 first_week	last_week	weeks	rows_
 2021-07-04	2026-12-06	284	11360

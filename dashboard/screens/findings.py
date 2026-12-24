@@ -13,19 +13,21 @@ from dashboard import data
 WINDOW = "From the saved analysis, weeks ending 2021-07-04 to 2026-12-06."
 
 st.title("Findings")
-st.markdown("Does a big opening week mean a title stays in the Top 10 longer?")
+st.markdown("Does a big first charted week mean a title stays in the Top 10 longer?")
 
-st.subheader("A big opening week lasts longer")
+st.subheader("A big first charted week lasts longer")
 st.markdown(
-    "The fifth of runs with the most week-one hours stayed in the Top 10 for a median of 4 to 5 "
-    "weeks; the bottom fifth stayed 1 to 2. This holds in all four lists."
+    "The fifth of runs with the most hours in their first charted week stayed in the Top 10 for "
+    "a median of 4 to 5 weeks; the bottom fifth stayed 1 to 2. This holds in all four lists. "
+    "A run's first charted week is its first week in the global Top 10, which may come long "
+    "after the title's release."
 )
 st.image(data.findings_figure("fig2_weeks_by_quintile"))
 
 st.subheader("Launch size and staying power are different kinds of success")
 st.markdown(
-    "Week-one, peak and total hours mostly agree on which runs are biggest. Half-life ranks runs "
-    "differently: its top set shares at most one run with any volume metric."
+    "First-charted-week, peak and total hours mostly agree on which runs are biggest. Half-life "
+    "ranks runs differently: its top set shares at most one run with any volume metric."
 )
 st.image(data.findings_figure("fig3_spearman_matrix"))
 
@@ -40,7 +42,7 @@ with st.expander("Numbers", expanded=False):
     cols, rows = data.findings_tsv("q03_q1_spearman")
     q3 = pd.DataFrame(rows, columns=cols)
     q3["spearman_rho"] = q3["spearman_rho"].astype(float).round(3)
-    st.markdown("**Spearman ρ of week-one hours against each staying-power measure**")
+    st.markdown("**Spearman ρ of first-charted-week hours against each staying-power measure**")
     st.dataframe(
         q3.pivot(index="list", columns="staying", values="spearman_rho").reset_index(),
         hide_index=True,
@@ -49,7 +51,7 @@ with st.expander("Numbers", expanded=False):
     cols, rows = data.findings_tsv("q05_q1_bins")
     q5 = pd.DataFrame(rows, columns=cols)
     q5 = q5[q5["bin"].isin(["1", "5"])]
-    st.markdown("**Median weeks charted, bottom and top fifth by week-one hours**")
+    st.markdown("**Median weeks charted, bottom and top fifth by first-charted-week hours**")
     st.dataframe(
         q5.pivot(index="list", columns="bin", values="weeks_median")
         .rename(columns={"1": "Bottom fifth", "5": "Top fifth"})

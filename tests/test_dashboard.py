@@ -131,7 +131,7 @@ def test_findings_page_reads_only_saved_analysis_outputs(fake, monkeypatch):
     # Three figures, each under its takeaway heading.
     assert kinds.count("Image") == 3
     assert [h.value for h in at.subheader] == [
-        "A big opening week lasts longer",
+        "A big first charted week lasts longer",
         "Launch size and staying power are different kinds of success",
         "The lists can't be compared directly",
     ]

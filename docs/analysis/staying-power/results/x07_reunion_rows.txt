@@ -1,6 +1,6 @@
 # query: docs/analysis/staying-power/queries/x07_reunion_rows.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-14
+# run: 2026-12-24
 week_end	category	weekly_rank	runtime_hours	netflix_running_count	recomputed_running_count	weeks_charted	half_life_status
 2026-03-15	TV (English)	3	1.5333	1	1	2	dropout
 2026-08-30	TV (English)	8	1.3833	1	2	2	dropout

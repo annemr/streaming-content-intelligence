@@ -26,13 +26,13 @@ BLUE, BLUE_DARK, RED, MID = "#257de0", "#1757ac", "#ec4647", "#efefef"
 FONT = "font-family='system-ui, -apple-system, Segoe UI, sans-serif'"
 
 METRIC_LABEL = {
-    "week_one_hours": "Week-one hours",
+    "week_one_hours": "First-charted-week hours",
     "weeks_charted": "Weeks charted",
     "half_life_weeks": "Half-life",
     "peak_hours": "Peak hours",
     "total_hours": "Total hours",
     "country_reach": "Country reach",
-    "week_one_views": "Week-one views",
+    "week_one_views": "First-charted-week views",
 }
 
 
@@ -71,7 +71,7 @@ def millions(v: float) -> str:
 # --- Figure 1: per-run scatter --------------------------------------------------------------
 def fig_scatter() -> str:
     runs = [r for r in load_runs() if not r["censored"] and not r["merged_work"]]
-    # Label rule (plan): the 5 included runs with the most weeks charted; ties by week-one
+    # Label rule (plan): the 5 included runs with the most weeks charted; ties by first-charted-week
     # hours (descending), then title.
     labelled = sorted(
         runs, key=lambda r: (-r["weeks_charted"], -r["week_one_hours"], r["show_title"])
@@ -83,12 +83,14 @@ def fig_scatter() -> str:
     pw, ph, ml, mt, gap = 400, 260, 56, 84, 50
     W, H = ml + 2 * pw + gap + 20, mt + 2 * ph + gap + 50
     body = [
-        text(ml, 26, "Week-one hours vs weeks charted, one dot per run", 16, weight="600"),
+        text(
+            ml, 26, "First-charted-week hours vs weeks charted, one dot per run", 16, weight="600"
+        ),
         text(
             ml,
             46,
             "Included runs (not censored, not merged-work titles). "
-            "Week-one hours on a log scale. Dots are 35% opaque: darker = overlapping runs.",
+            "First-charted-week hours, log scale. Dots 35% opaque: darker = overlap.",
             12,
             INK2,
         ),
@@ -149,7 +151,14 @@ def fig_scatter() -> str:
                 )
             )
         body.append(
-            text(ox + pw / 2, oy + ph + 30, "Week-one hours (log scale)", 11, INK2, "middle")
+            text(
+                ox + pw / 2,
+                oy + ph + 30,
+                "First-charted-week hours (log scale)",
+                11,
+                INK2,
+                "middle",
+            )
         )
         body.append(
             text(
@@ -166,10 +175,9 @@ def fig_scatter() -> str:
         text(
             ml,
             H - 10,
-            "Labels: the 5 included runs with the most weeks charted (ties: week-one hours, "
-            "descending, then title) "
-            "(number of weeks in brackets). Source: data/staying-power/runs.tsv from"
-            " analysis.staying_power.",
+            "Labels: the 5 included runs with the most weeks charted (ties: more "
+            "first-charted-week hours, then title), weeks in brackets. "
+            "Source: data/staying-power/runs.tsv.",
             10,
             INK2,
         )
@@ -178,7 +186,7 @@ def fig_scatter() -> str:
         W,
         H,
         body,
-        "Figure 1: week-one hours vs weeks charted",
+        "Figure 1: first-charted-week hours vs weeks charted",
         "Scatter per Netflix list of every included run.",
     )
 
@@ -190,12 +198,12 @@ def fig_bins() -> str:
     W, H = ml + 2 * pw + gap + 20, mt + 2 * ph + gap + 70
     y1 = max(r["weeks_q3"] for r in rows) + 1
     body = [
-        text(ml, 26, "Weeks charted by week-one-hours quintile", 16, weight="600"),
+        text(ml, 26, "Weeks charted by quintile of first-charted-week hours", 16, weight="600"),
         text(
             ml,
             46,
-            "Dot: median weeks charted. Bar: interquartile range (25th to 75th "
-            "percentile). Bin 1 = lowest week-one hours. Included runs.",
+            "Dot: median weeks charted. Bar: 25th to 75th percentile. "
+            "Bin 1 = lowest first-charted-week hours. Included runs.",
             12,
             INK2,
         ),
@@ -216,7 +224,7 @@ def fig_bins() -> str:
             cx = ox + (r["bin"] - 0.5) / 5 * pw
             tip = (
                 f"Bin {r['bin']}: {millions(r['week_one_hours_min'])} to "
-                f"{millions(r['week_one_hours_max'])} week-one hours, n = {r['n']}; "
+                f"{millions(r['week_one_hours_max'])} first-charted-week hours, n = {r['n']}; "
                 f"weeks charted 25th {r['weeks_q1']:g}, median {r['weeks_median']:g}, "
                 f"75th {r['weeks_q3']:g}"
             )
@@ -257,7 +265,7 @@ def fig_bins() -> str:
             ml,
             H - 10,
             "Source: docs/analysis/staying-power/results/q05_q1_bins.txt "
-            "(bin = quintile of week-one hours by competition rank).",
+            "(bin = quintile of first-charted-week hours by competition rank).",
             10,
             INK2,
         )
@@ -266,7 +274,7 @@ def fig_bins() -> str:
         W,
         H,
         body,
-        "Figure 2: weeks charted by week-one-hours quintile",
+        "Figure 2: weeks charted by quintile of first-charted-week hours",
         "Median and interquartile range of weeks charted per quintile, per list.",
     )
 
@@ -352,8 +360,8 @@ def fig_matrix() -> str:
             ml,
             H - 10,
             "Source: docs/analysis/staying-power/results/q06_metric_pairs.txt. "
-            "Half-life: runs with status reached or dropout. Week-one views: runs "
-            "starting from 2023-06-18.",
+            "Half-life: runs with status reached or dropout. First-charted-week views: from "
+            "2023-06-18.",
             10,
             INK2,
         )

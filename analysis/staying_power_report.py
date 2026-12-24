@@ -107,7 +107,8 @@ def main() -> int:
         "(`docs/analysis/staying-power-predictions.md`).\n"
         f"- **Population:** {tot['included']:,} runs included, of {tot['runs']:,}. "
         f"{tot['censored']} censored and {tot['merged_work']} merged-work runs are excluded.\n"
-        "- **Sections:** Q1 staying power vs week-one hours; Q2 how the metric changes the "
+        "- **Sections:** Q1 staying power vs first-charted-week hours; Q2 how the metric changes "
+        "the "
         "ranking; survivor-bias handling; weeks charted per list (prediction 3); runs with a "
         "half-life and one-week runs; checks; "
         "open items; conclusion.\n"
@@ -155,7 +156,7 @@ def main() -> int:
         + ". None of them is censored.\n"
     )
 
-    s.append("## Q1. Staying power vs week-one hours\n")
+    s.append("## Q1. Staying power vs first-charted-week hours\n")
     s.append(
         f"Source: `{Q}/q03_q1_spearman.sql`, `q04_q1_kendall.sql`. Included runs. Half-life: "
         "runs with status reached or dropout.\n"
@@ -190,12 +191,21 @@ def main() -> int:
         + "\n"
     )
     s.append(
-        f"### Weeks charted by week-one-hours quintile\n\nSource: `{Q}/q05_q1_bins.sql`. "
-        "Bin 1 = lowest week-one hours; tied hours share a bin. Figure 2.\n"
+        "### Weeks charted by quintile of first-charted-week hours\n\nSource: "
+        f"`{Q}/q05_q1_bins.sql`. "
+        "Bin 1 = lowest first-charted-week hours; tied hours share a bin. Figure 2.\n"
     )
     s.append(
         table(
-            ["List", "Bin", "n", "Week-one hours", "Weeks 25th", "Weeks median", "Weeks 75th"],
+            [
+                "List",
+                "Bin",
+                "n",
+                "First-charted-week hours",
+                "Weeks 25th",
+                "Weeks median",
+                "Weeks 75th",
+            ],
             [
                 [
                     r["list"],
@@ -220,7 +230,8 @@ def main() -> int:
     s.append("## Q2. How the choice of metric changes the ranking\n")
     s.append(
         f"Source: `{Q}/q06_metric_pairs.sql`. Over the included runs that have both metrics. "
-        "Week-one views exist only for runs whose first week is from 2023-06-18 (metric 1). "
+        "First-charted-week views exist only for runs whose first week is from 2023-06-18 (metric "
+        "1). "
         "Figure 3: `docs/analysis/staying-power/figures/fig3_spearman_matrix.svg`.\n"
     )
     s.append("### Spearman ρ between metrics\n")
@@ -310,7 +321,7 @@ def main() -> int:
         + "\n"
     )
     s.append(
-        f"### Week-one hours of runs with and without a half-life\n\nSource: "
+        f"### First-charted-week hours of runs with and without a half-life\n\nSource: "
         f"`{Q}/q09_half_life_subset.sql`. With = reached or dropout; without = too_few_weeks "
         "or dropout_unknown.\n"
     )
@@ -389,8 +400,10 @@ def main() -> int:
         f"plain Python from the per-run export. All match to 1e-9 (`{M}/check-python.txt`).\n"
         f"- **Population:** checked by a separate query straight from the fact table "
         f"(`{Q}/x01_independent_base.sql`): runs, censored, merged-work and included counts; "
-        "over the included runs, the sums of week-one hours, weeks charted, peak hours, total "
-        "hours and country reach, the count of week-one views, the half-life status counts and "
+        "over the included runs, the sums of first-charted-week hours, weeks charted, peak hours, "
+        "total "
+        "hours and country reach, the count of first-charted-week views, the half-life status "
+        "counts and "
         "the half-life sum. They match.\n"
     )
 

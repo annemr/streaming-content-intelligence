@@ -1,12 +1,12 @@
 # Streaming Content Intelligence Platform
 
-A lakehouse I built on an 8 GB laptop to answer one question: does a Netflix title's opening week tell you how long it will last?
+A lakehouse I built on an 8 GB laptop to answer one question: does a Netflix title's first charted week tell you how long it will last?
 
 Built with Apache Iceberg, Trino, dbt, Dagster, DataJunction, Streamlit, Garage and Postgres, on Docker.
 
-**Result:** don't judge a title by its opening week alone. Across 4,056 runs in Netflix's global Top 10 from 2021-07-04 to 2026-12-06, the top fifth by week-one hours stayed for a median of 4 to 5 weeks, and the bottom fifth for 1 to 2. But big launches also lose a slightly larger share of their viewing each week: among the runs with a half-life (42% to 54% per list), half-life against week-one hours has Spearman ρ −0.11 to −0.19. Full results and method: [MEMO.md](MEMO.md).
+**Result:** don't judge a title by its first charted week alone. A run's first charted week is its first week in the global Top 10, which may come long after the title's release. Across 4,056 runs in Netflix's global Top 10 from 2021-07-04 to 2026-12-06, the top fifth by hours in the first charted week stayed for a median of 4 to 5 weeks, and the bottom fifth for 1 to 2. But big launches also lose a slightly larger share of their viewing each week: among the runs with a half-life (42% to 53% per list), half-life against hours in the first charted week has Spearman ρ −0.16 to −0.18. Full results and method: [MEMO.md](MEMO.md).
 
-![Median weeks in the Top 10 by week-one-hours quintile, per list](docs/analysis/staying-power/figures/fig2_weeks_by_quintile.svg)
+![Median weeks in the Top 10 by quintile of hours in the first charted week, per list](docs/analysis/staying-power/figures/fig2_weeks_by_quintile.svg)
 
 ## The problem
 
@@ -51,7 +51,7 @@ There is also [a short tour of every page](docs/assets/dashboard-tour.gif). The 
 
 ## How I verified it
 
-- **Title matching held up on a holdout set.** I tuned the matching rules on a first golden set, then locked them and scored a holdout set of 50 titles they had never seen. The rules auto-matched 38 of the 49 scored titles, and 37 of those matches were correct (97.4%). The rest went to a review queue.
+- **Title matching held up on a holdout set.** I tuned the matching rules on a first golden set, then locked them and scored a holdout set of 50 titles they had never seen. The rules auto-matched 38 of the 49 scored titles, and 37 of those matches were correct (97.4% precision, with 38 of 49 auto-matched). The rest went to a review queue.
 - **Every load goes through write-audit-publish.** Each file is written to its own Iceberg branch, audited in Trino, and published only if every audit passes. A seeded bad file was blocked and `main` did not move.
 - **A backfill reproduces the same tables.** Reloading 17 loads into 7 raw tables left the digests of all 8 raw tables, the load manifest included, identical before and after.
 - **Golden tests on hand-built inputs.** Staging, the metrics and the analysis queries each have small made-up inputs with expected values worked out by hand. All 10 deliberately broken versions of the analysis queries fail them.

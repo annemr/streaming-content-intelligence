@@ -1,5 +1,6 @@
-# CI. One job runs `make check`: lint, pytest, `dbt parse`, offline, with no dependency cache.
-# When a PR changes files under dbt/, the same job also
+# CI, on pull requests to main and on pushes to main. One job runs `make check`: lint, pytest,
+# `dbt parse`, offline, with no dependency cache. When the change (a PR against its base, or a push
+# against the commit before it) touches files under dbt/, the same job also
 # starts the Compose stack and runs `make check-dbt` (dbt build on the sample data and the golden
 # fixtures, then the golden tests) with timeout-minutes: 20, and generates the dbt docs as an
 # artifact. It is a step of the existing job `ci`, so a broken dbt test fails the same check.
@@ -9,6 +10,8 @@ name: CI
 
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 
 permissions:
@@ -23,7 +26,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The full history, so the dbt step can diff the PR against its base.
+          # The full history, so the dbt step can diff the change against its base.
           fetch-depth: 0
 
       - name: Install uv (pinned version, cache off)
@@ -35,12 +38,21 @@ jobs:
       - name: make check
         run: make check
 
-      - name: Does this PR change dbt files?
+      - name: Does this change touch dbt files?
         id: dbt
         env:
+          EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Push payload: "The SHA of the most recent commit on ref before the push."
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
+          if [ "$EVENT" = push ]; then BASE_SHA=$PUSH_BEFORE; HEAD_SHA=$GITHUB_SHA; fi
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "base $BASE_SHA not found: running the dbt checks"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- dbt/ | wc -l)
           echo "dbt files changed: $changed"
           echo "changed=$([ "$changed" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"

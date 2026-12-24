@@ -1,8 +1,11 @@
 -- Metric 3, decay half-life (docs/metrics.md). Grain: one row per (title_key, season_key) run in
 -- the global Top 10, within its list (a run is in one list). Quantity: weekly_hours_viewed.
 -- Status, in this order: censored (charting in the data window's first or last week), too_few_weeks
--- (weeks_charted < 2), reached (linear interpolation), dropout (rank-10 hours in the exit week at
--- most half the peak: the exit week), dropout_unknown (otherwise; null).
+-- (weeks_charted < 2), reached (linear interpolation), dropout (the exit week), dropout_unknown
+-- (otherwise; null). The drop-out test follows how the exit week's list was ranked: by hours up to
+-- the week ending 2023-06-11 (rank-10 hours at most half the peak hours), by views from the week
+-- ending 2023-06-18 (rank-10 views at most half the run's peak views). A missing value on either
+-- side, including a run with any week before 2023-06-18 (no views), gives dropout_unknown.
 with
 fact as (
     select * from {{ metric_input('fct_title_week_global') }}
@@ -22,7 +25,9 @@ runs as (
         min(category) as category,
         count(distinct week_end) as weeks_charted,
         min(week_end) as first_week_charted,
-        max(week_end) as last_week_charted
+        max(week_end) as last_week_charted,
+        -- The run's highest weekly views; null when any of its weeks has no views.
+        case when count(weekly_views) = count(*) then max(weekly_views) end as peak_views
     from fact
     group by title_key, season_key
 ),
@@ -97,13 +102,16 @@ measured as (
         r.weeks_charted,
         p.peak_week,
         p.peak_hours,
+        r.peak_views,
         s.exit_k,
         s.first_half_k,
         hk.hours as hours_at_k,
         hp.hours as hours_before_k,
         r10.weekly_hours_viewed as rank10_hours_exit_week,
+        r10.weekly_views as rank10_views_exit_week,
         p.peak_hours / 2.0 as half_hours,
         date_add('day', 7 * s.exit_k, p.peak_week) as exit_week,
+        date_add('day', 7 * s.exit_k, p.peak_week) >= date '2023-06-18' as ranked_by_views,
         r.first_week_charted = w.first_week or r.last_week_charted = w.last_week as censored
     from runs as r
     cross join data_window as w
@@ -123,6 +131,16 @@ measured as (
         on
             r.category = r10.category and r10.weekly_rank = 10
             and r10.week_end = date_add('day', 7 * s.exit_k, p.peak_week)
+),
+
+judged as (
+    select
+        *,
+        case
+            when ranked_by_views then rank10_views_exit_week <= peak_views / 2.0
+            else rank10_hours_exit_week <= half_hours
+        end as dropped_below_half
+    from measured
 )
 
 select
@@ -134,6 +152,9 @@ select
     peak_hours,
     exit_week,
     rank10_hours_exit_week,
+    peak_views,
+    rank10_views_exit_week,
+    case when ranked_by_views then 'views' else 'hours' end as exit_week_ranked_by,
     case
         when censored then null
         when weeks_charted < 2 then null
@@ -141,13 +162,13 @@ select
             then
                 (first_half_k - 1)
                 + (hours_before_k - half_hours) / cast(hours_before_k - hours_at_k as double)
-        when rank10_hours_exit_week <= half_hours then cast(exit_k as double)
+        when dropped_below_half then cast(exit_k as double)
     end as half_life_weeks,
     case
         when censored then 'censored'
         when weeks_charted < 2 then 'too_few_weeks'
         when first_half_k is not null then 'reached'
-        when rank10_hours_exit_week <= half_hours then 'dropout'
+        when dropped_below_half then 'dropout'
         else 'dropout_unknown'
     end as half_life_status
-from measured
+from judged

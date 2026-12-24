@@ -1,7 +1,7 @@
 """The result header the query run writes is the one the saved results carry.
 
-The saved files were written by an earlier version of the writer and given this header by hand,
-so a rerun must produce the same three lines (query file, data window, run date).
+The writer's three lines (query file, data window, run date) must be what every saved query
+result carries.
 """
 
 from pathlib import Path
@@ -10,6 +10,9 @@ from analysis.staying_power import header_common
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "docs" / "analysis" / "staying-power" / "results"
+# The run date (UTC) of the saved results: the half-life correction rerun, on the window
+# of the first run.
+RUN_DATE = "2026-12-24"
 
 
 def header(path: Path) -> list[str]:
@@ -24,11 +27,11 @@ def test_every_query_result_has_the_writers_header():
         got = header(RESULTS / f"{name}.txt")
         assert got == [
             f"query: docs/analysis/staying-power/queries/{name}.sql",
-            *header_common("2021-07-04", "2026-12-06", "2026-12-14"),
+            *header_common("2021-07-04", "2026-12-06", RUN_DATE),
         ], name
 
 
 def test_the_window_in_the_header_is_the_window_query_result():
     rows = [ln for ln in (RESULTS / "x05_window.txt").read_text().splitlines() if ln[:1] != "#"]
     first, last = rows[1].split("\t")[:2]
-    assert header_common(first, last, "2026-12-14")[0] == header(RESULTS / "x05_window.txt")[1]
+    assert header_common(first, last, RUN_DATE)[0] == header(RESULTS / "x05_window.txt")[1]

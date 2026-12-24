@@ -2,7 +2,8 @@
 
 The golden rows are hand-derived; these checks only guard the made-up inputs, so that a golden case
 cannot rest on an input the real fact tables could never hold (fact grains: one row per
-(week, list, rank) and one row per (week, title, season)), and that Netflix's rank follows hours.
+(week, list, rank) and one row per (week, title, season)),
+and that Netflix's rank follows hours (views from the week ending 2023-06-18).
 """
 
 import sys
@@ -19,6 +20,7 @@ GLOBAL_CASES = [
     for name, case in golden_metrics.CASES.items()
     if "fct_title_week_global" in case["given"]
 ]
+RANKED_BY_VIEWS_FROM = "2023-06-18"
 
 
 def _duplicates(rows, cols):
@@ -26,14 +28,22 @@ def _duplicates(rows, cols):
     return [k for k, n in counts.items() if n > 1]
 
 
-def _rank_order_breaks(rows):
+def _rank_order_breaks(rows, by_views_from=RANKED_BY_VIEWS_FROM):
     groups = {}
     for r in rows:
         groups.setdefault((r["week_end"], r["category"]), []).append(r)
     breaks = []
     for key, rs in groups.items():
-        hours = [r["weekly_hours_viewed"] for r in sorted(rs, key=lambda r: r["weekly_rank"])]
-        if hours != sorted(hours, reverse=True):
+        # Netflix ranked by hours up to the week ending 2023-06-11 and by views from 2023-06-18.
+        # In a views week the published views must be in rank order (a row with no views is the
+        # missing-value case); a list-week with no views at all is checked on hours.
+        ranked = sorted(rs, key=lambda r: r["weekly_rank"])
+        views = [r["weekly_views"] for r in ranked if r["weekly_views"] is not None]
+        if by_views_from is not None and key[0] >= by_views_from and views:
+            values = views
+        else:
+            values = [r["weekly_hours_viewed"] for r in ranked]
+        if values != sorted(values, reverse=True):
             breaks.append(key)
     return breaks
 
@@ -50,6 +60,11 @@ def test_the_checks_can_fail():
     low_first = golden_metrics.g("2024-01-07", "TV (English)", 2, "Y", "Y|na", 9)
     assert _duplicates([row, row], ["week_end", "category", "weekly_rank"]) != []
     assert _rank_order_breaks([row, low_first]) == [("2024-01-07", "TV (English)")]
+    by_views = golden_metrics.g("2024-01-07", "TV (English)", 1, "X", "X|na", 9, views=2)
+    more_views = golden_metrics.g("2024-01-07", "TV (English)", 2, "Y", "Y|na", 5, views=3)
+    assert _rank_order_breaks([by_views, more_views]) == [("2024-01-07", "TV (English)")]
+    before = [{**r, "week_end": "2023-06-11"} for r in (by_views, more_views)]
+    assert _rank_order_breaks(before) == []
 
 
 def test_every_metric_has_a_case():
@@ -57,6 +72,7 @@ def test_every_metric_has_a_case():
         "runtime_normalized_views",
         "weeks_charted",
         "decay_half_life",
+        "decay_half_life_views",
         "country_reach",
         "catalog_share",
         "weekly_hours",
