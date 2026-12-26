@@ -117,10 +117,27 @@ D_RHO_H = -sqrt(3) / 2
 D_TAU_H = -2 / sqrt(6)
 
 
+# title_key -> first charted week, for the sensitivity split at the week ending 2023-06-18 (q13,
+# q14). Every other run: 2024-01-07 (from 2023-06-18). c1 and c2 sit on either side of the switch:
+# c1 2023-06-11 (the last hours-ranked week) is before; c2 2023-06-18 (the first views-ranked
+# week) is from. Added with q13 and q14 (2026-12-24).
+FIRST_WEEK = {
+    "c1": "2023-06-11",
+    "c2": "2023-06-18",
+    "c3": "2022-01-02",
+    "c4": "2024-01-07",
+}
+DEFAULT_FIRST_WEEK = "2024-01-07"
+
+
 def full_row(r: tuple) -> tuple:
-    """A RUNS row plus its 4 EXTRA metrics, in analysis.staying_power.RUNS_COLUMNS-compatible order
-    used by the tests: the 10 RUNS fields, then peak, total, reach, views."""
-    return (*r, *EXTRA.get(r[1], (None, None, None, None)))
+    """A RUNS row plus its 4 EXTRA metrics and its first charted week, in the order the tests use:
+    the 10 RUNS fields, then peak, total, reach, views, first_week_charted."""
+    return (
+        *r,
+        *EXTRA.get(r[1], (None, None, None, None)),
+        FIRST_WEEK.get(r[1], DEFAULT_FIRST_WEEK),
+    )
 
 
 # --- List A, included (a1..a5): x = week-one hours, y = weeks charted ----------------------
@@ -302,3 +319,32 @@ EXPECTED = {
         ("D", 1.0, 1, 3),
     ],
 }
+
+# --- Sensitivity split by first charted week (q13, q14), added 2026-12-24 ----------------------
+# Lists A, B and D chart from 2024-01-07 only: their "from 2023-06-18" rows are their q03 and q05
+# rows (q05 without the quartiles). List C splits: before = c1 (x 100, y 3, h 4.0) and
+# c3 (300, 6, 2.0); from = c2 (200, 2, 3.0) and c4 (400, 5, 1.0).
+# q13, C before: x ranks 1, 2; y ranks 1, 2 -> rho 1; h ranks 2, 1 -> rho -1.
+#      C from: x ranks 1, 2; y 2, 5 -> ranks 1, 2 -> 1; h 3, 1 -> ranks 2, 1 -> -1.
+#      (Moving c2 to before, as "<=" would: x 100, 200, 300 and y 3, 2, 6, ranks 2, 1, 3:
+#      rho = 1 - 6 (1 + 1 + 0) / 24 = 0.5.)
+# q14, C before n 2: competition ranks 1, 2 -> bins floor(0) + 1 = 1, floor(5/2) + 1 = 3.
+#      C from n 2: the same bins, c2 in 1 and c4 in 3. One run per bin: median = its weeks.
+BEFORE, FROM = "before 2023-06-18", "from 2023-06-18"
+EXPECTED["q13_sensitivity_period_spearman"] = [
+    (BEFORE, "C", "half_life_weeks", 2, -1.0),
+    (BEFORE, "C", "weeks_charted", 2, 1.0),
+    *[(FROM, *r) for r in EXPECTED["q03_q1_spearman"] if r[0] in ("A", "B")],
+    (FROM, "C", "half_life_weeks", 2, -1.0),
+    (FROM, "C", "weeks_charted", 2, 1.0),
+    *[(FROM, *r) for r in EXPECTED["q03_q1_spearman"] if r[0] == "D"],
+]
+EXPECTED["q14_sensitivity_period_bins"] = [
+    # first_charted, list, bin, n, week_one_hours_min, week_one_hours_max, weeks_median
+    (BEFORE, "C", 1, 1, 100, 100, 3.0),
+    (BEFORE, "C", 3, 1, 300, 300, 6.0),
+    *[(FROM, *r[:5], r[6]) for r in EXPECTED["q05_q1_bins"] if r[0] in ("A", "B")],
+    (FROM, "C", 1, 1, 200, 200, 2.0),
+    (FROM, "C", 3, 1, 400, 400, 5.0),
+    *[(FROM, *r[:5], r[6]) for r in EXPECTED["q05_q1_bins"] if r[0] == "D"],
+]

@@ -15,7 +15,10 @@ Rules:
 - Results use weeks charted, per (list, cohort), for new_release and catalog only.
 
 Each RUNS row: (list, title_key, season_key, show_title, week_one_hours, weeks_charted, censored,
-merged_work).
+merged_work, first_week_charted). The first charted week is in the year of first_charted_year;
+it matters only to the sensitivity split d06 (added 2026-12-24): a3 charts from 2023-06-18, the
+first views-ranked week, so it is "from"; t9 from 2023-06-11, the last hours-ranked week, so it is
+"before"; every other run is before 2023.
 Each COHORT_INPUT row: (title_key, season_key, first_charted_year, match_status, imdb_start_year,
 season_title).
 """
@@ -25,32 +28,32 @@ from math import sqrt
 FE, TE = "Films (English)", "TV (English)"
 
 RUNS = (
-    (FE, "a1", "a1|na", "A1", 10, 1, False, False),
-    (FE, "a2", "a2|na", "A2", 20, 3, False, False),
-    (FE, "a3", "a3|na", "A3", 20, 6, False, False),
-    (FE, "a4", "a4|na", "A4", 50, 3, False, False),
-    (FE, "b1", "b1|na", "B1", 30, 1, False, False),
-    (FE, "b2", "b2|na", "B2", 40, 1, False, False),
-    (FE, "b3", "b3|p2", "B3", 60, 2, False, False),
-    (FE, "u1", "u1|na", "U1", 70, 4, False, False),
-    (FE, "u2", "u2|na", "U2", 80, 5, False, False),
-    (FE, "p1", "p1|na", "P1", 90, 2, False, False),
-    (FE, "c1", "c1|na", "C1", 15, 7, True, False),
-    (TE, "t1", "t1|s1", "Alpha", 100, 4, False, False),
-    (TE, "t2", "t2|s12", "Beta", 110, 5, False, False),
-    (TE, "t3", "t3|p3", "Gamma", 120, 2, False, False),
-    (TE, "t4", "t4|v2", "Delta", 130, 3, False, False),
-    (TE, "t5", "t5|c4", "Epsilon", 140, 6, False, False),
-    (TE, "t6", "t6|4", "Stranger", 150, 7, False, False),
-    (TE, "t7", "t7|na", "The 100", 50, 2, False, False),
-    (TE, "t8", "t8|p1", "Zeta", 70, 1, False, False),
-    (TE, "t9", "t9|v1", "Eta", 80, 6, False, False),
-    (TE, "t10", "t10|s3", "The 100", 160, 4, False, False),
-    (TE, "t11", "t11|1", "Theta", 90, 3, False, False),
-    (TE, "t12", "t12|s4", "Iota", 170, 8, False, False),
-    (TE, "t13", "t13|s1", "Kingdom", 180, 2, False, True),
-    (TE, "t14", "t14|2", "Kappa", 60, 5, False, False),
-    (TE, "t15", "t15|c", "Omicron", 95, 2, False, False),
+    (FE, "a1", "a1|na", "A1", 10, 1, False, False, "2022-03-06"),
+    (FE, "a2", "a2|na", "A2", 20, 3, False, False, "2022-03-06"),
+    (FE, "a3", "a3|na", "A3", 20, 6, False, False, "2023-06-18"),
+    (FE, "a4", "a4|na", "A4", 50, 3, False, False, "2022-03-06"),
+    (FE, "b1", "b1|na", "B1", 30, 1, False, False, "2022-03-06"),
+    (FE, "b2", "b2|na", "B2", 40, 1, False, False, "2022-03-06"),
+    (FE, "b3", "b3|p2", "B3", 60, 2, False, False, "2022-03-06"),
+    (FE, "u1", "u1|na", "U1", 70, 4, False, False, "2022-03-06"),
+    (FE, "u2", "u2|na", "U2", 80, 5, False, False, "2022-03-06"),
+    (FE, "p1", "p1|na", "P1", 90, 2, False, False, "2022-03-06"),
+    (FE, "c1", "c1|na", "C1", 15, 7, True, False, "2022-03-06"),
+    (TE, "t1", "t1|s1", "Alpha", 100, 4, False, False, "2021-08-01"),
+    (TE, "t2", "t2|s12", "Beta", 110, 5, False, False, "2022-03-06"),
+    (TE, "t3", "t3|p3", "Gamma", 120, 2, False, False, "2022-03-06"),
+    (TE, "t4", "t4|v2", "Delta", 130, 3, False, False, "2022-03-06"),
+    (TE, "t5", "t5|c4", "Epsilon", 140, 6, False, False, "2022-03-06"),
+    (TE, "t6", "t6|4", "Stranger", 150, 7, False, False, "2022-03-06"),
+    (TE, "t7", "t7|na", "The 100", 50, 2, False, False, "2022-03-06"),
+    (TE, "t8", "t8|p1", "Zeta", 70, 1, False, False, "2022-03-06"),
+    (TE, "t9", "t9|v1", "Eta", 80, 6, False, False, "2023-06-11"),
+    (TE, "t10", "t10|s3", "The 100", 160, 4, False, False, "2022-03-06"),
+    (TE, "t11", "t11|1", "Theta", 90, 3, False, False, "2022-03-06"),
+    (TE, "t12", "t12|s4", "Iota", 170, 8, False, False, "2022-03-06"),
+    (TE, "t13", "t13|s1", "Kingdom", 180, 2, False, True, "2022-03-06"),
+    (TE, "t14", "t14|2", "Kappa", 60, 5, False, False, "2022-03-06"),
+    (TE, "t15", "t15|c", "Omicron", 95, 2, False, False, "2022-03-06"),
 )
 
 COHORT_INPUT = (
@@ -137,5 +140,49 @@ EXPECTED = {
         (TE, "new_release", 2, 1, 90, 90, 3.0, 3.0, 3.0, 0.0),
         (TE, "new_release", 3, 1, 95, 95, 2.0, 2.0, 2.0, 0.0),
         (TE, "new_release", 4, 1, 100, 100, 4.0, 4.0, 4.0, 0.0),
+    ],
+    # --- Sensitivity (added 2026-12-24) ---------------------------------------------------
+    # d05: new_release_rule, list, cohort, n, spearman_rho, weeks_mean, share_one_week.
+    # The runs D compares, with gap: Films new a1 (gap 0, hours 10, weeks 1), a2 (1, 20, 3),
+    # a3 (0, 20, 6), a4 (0, 50, 3); Films catalog b1 (2, 30, 1), b2 (7, 40, 1), b3 (3, 60, 2).
+    # TV new t1, t8, t11, t15 (all gap 0); TV catalog t7 (gap 8), t9 (gap 4).
+    # 1 same year: Films new a1, a3, a4: hours ranks 1, 2, 3; weeks 1, 6, 3 -> 1, 3, 2;
+    #   d 0, -1, 1, sum d^2 = 2: rho = 1 - 6 * 2 / 24 = 0.5; mean 10/3; 1 of 3 at 1 week.
+    #   Films catalog a2 (20, 3), b1 (30, 1), b2 (40, 1), b3 (60, 2): hours ranks 1-4; weeks
+    #   ranks 4, 1.5, 1.5, 3; deviations (-1.5, -.5, .5, 1.5) and (1.5, -1, -1, .5):
+    #   sum -2.25 + .5 - .5 + .75 = -1.5; 5 and 4.5: rho = -1.5 / sqrt(22.5) = -sqrt(0.1);
+    #   mean 7/4; 2 of 4. TV: every new release has gap 0 and no catalog run gap 1: as d02, d03.
+    # 2 main: as d02 and d03.
+    # 3 up to 2 years: Films new a1, a2, a3, a4, b1: hours 10, 20, 20, 50, 30 -> ranks 1, 2.5,
+    #   2.5, 5, 4; weeks 1, 3, 6, 3, 1 -> 1.5, 3.5, 5, 3.5, 1.5; deviations (-2, -.5, -.5, 2, 1)
+    #   and (-1.5, .5, 2, .5, -1.5): sum 3 - .25 - 1 + 1 - 1.5 = 1.25; 9.5 and 9:
+    #   rho = 1.25 / sqrt(85.5); mean 14/5; 2 of 5. Films catalog b2 (40, 1), b3 (60, 2): rho 1;
+    #   mean 1.5; 1 of 2. TV: no gap of 1 or 2: as d02, d03.
+    "d05_sensitivity_definition": [
+        ("1 same year", FE, "catalog", 4, -sqrt(0.1), 7 / 4, 0.5),
+        ("1 same year", FE, "new_release", 3, 0.5, 10 / 3, 1 / 3),
+        ("1 same year", TE, "catalog", 2, 1.0, 4.0, 0.0),
+        ("1 same year", TE, "new_release", 4, 0.8, 2.5, 0.25),
+        ("2 main: gap 0 or 1", FE, "catalog", 3, sqrt(3) / 2, 4 / 3, 2 / 3),
+        ("2 main: gap 0 or 1", FE, "new_release", 4, 0.5, 3.25, 0.25),
+        ("2 main: gap 0 or 1", TE, "catalog", 2, 1.0, 4.0, 0.0),
+        ("2 main: gap 0 or 1", TE, "new_release", 4, 0.8, 2.5, 0.25),
+        ("3 up to 2 years", FE, "catalog", 2, 1.0, 1.5, 0.5),
+        ("3 up to 2 years", FE, "new_release", 5, 1.25 / sqrt(85.5), 14 / 5, 0.4),
+        ("3 up to 2 years", TE, "catalog", 2, 1.0, 4.0, 0.0),
+        ("3 up to 2 years", TE, "new_release", 4, 0.8, 2.5, 0.25),
+    ],
+    # d06: first_charted, list, cohort, n, spearman_rho, weeks_mean, share_one_week.
+    # Before 2023-06-18: Films new a1 (10, 1), a2 (20, 3), a4 (50, 3): hours ranks 1, 2, 3;
+    #   weeks 1, 2.5, 2.5; deviations (-1, 0, 1) and (-1, .5, .5): sum 1.5; 2 and 1.5:
+    #   rho = 1.5 / sqrt(3) = sqrt(3)/2; mean 7/3; 1 of 3. Films catalog, TV new, TV catalog
+    #   (t9, from 2023-06-11, is before): as d02 and d03.
+    # From 2023-06-18: Films new a3 only (20, 6): n 1, rho null; mean 6; none at 1 week.
+    "d06_sensitivity_period": [
+        ("before 2023-06-18", FE, "catalog", 3, sqrt(3) / 2, 4 / 3, 2 / 3),
+        ("before 2023-06-18", FE, "new_release", 3, sqrt(3) / 2, 7 / 3, 1 / 3),
+        ("before 2023-06-18", TE, "catalog", 2, 1.0, 4.0, 0.0),
+        ("before 2023-06-18", TE, "new_release", 4, 0.8, 2.5, 0.25),
+        ("from 2023-06-18", FE, "new_release", 1, None, 6.0, 0.0),
     ],
 }

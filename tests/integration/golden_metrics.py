@@ -264,7 +264,10 @@ for _row in HALF_LIFE["given"]["fct_title_week_global"]:
 # 3b. Decay half-life across the switch to views. Data window V1..V10; V1..V4 are ranked by hours
 #     (no weekly_views), V5..V10 by views. "Reached" still compares hours; only the drop-out test
 #     changes: by views when the exit week is V5 or later, against half the run's highest weekly
-#     views (null when any of the run's weeks has no views).
+#     views (null when any of the run's weeks has no views). A views drop-out also needs the run's
+#     runtime to be one nonzero value in every week: views falling to half shows hours falling to
+#     half only then; otherwise dropout_unknown (QA, QZ, QN). The runtime check does not touch
+#     hours-ranked drop-outs (HV) or "reached" (RV).
 #     Z (TV (English)) and Y (Films (English)) hold rank 10 in every week; X holds rank 10 in
 #     TV (Non-English) in V8 only. Rows are rank-ordered by hours in V1..V4 and by views from V5.
 # ---------------------------------------------------------------------------------------------
@@ -319,27 +322,53 @@ HALF_LIFE_VIEWS = {
             # out in V8, where Z has 3M hours but 2.5M views. Out of a views-ranked list, R had
             # fewer views than Z in V8, but its hours may still be above Z's 3M: 2.4M views of a
             # 2-hour title are 4.8M hours, more than half R's peak (4M).
-            g(V6, TV_EN, 1, "R", "R|na", 8 * M, views=4 * M),
-            g(V7, TV_EN, 1, "R", "R|na", 6 * M, views=3 * M),
+            # Runtime 2.0 in both weeks. (R, U and W got a runtime when the runtime check was
+            # added: without one the check alone makes them dropout_unknown, and the mutants
+            # they were written for survived.)
+            g(V6, TV_EN, 1, "R", "R|na", 8 * M, runtime=2.0, views=4 * M),
+            g(V7, TV_EN, 1, "R", "R|na", 6 * M, runtime=2.0, views=3 * M),
             # Q (Films): V6 9M hours, 3M views (the hours peak); V7 7M hours, 3.5M views (the views
             # peak); out in V8, where Y has 5M hours and 1.75M views.
-            g(V6, FILM_EN, 1, "Q", "Q|na", 9 * M, views=3 * M),
-            g(V7, FILM_EN, 1, "Q", "Q|na", 7 * M, views=3_500_000),
+            # Runtime 2.5 in both weeks (the same in every week, so the runtime check passes).
+            g(V6, FILM_EN, 5, "Q", "Q|na", 9 * M, runtime=2.5, views=3 * M),
+            g(V7, FILM_EN, 1, "Q", "Q|na", 7 * M, runtime=2.5, views=3_500_000),
+            # QA, QZ, QN (Films): each V6 9M hours, 3.5M views (both peaks); V7 7M hours, 3M
+            # views; out in V8, where Y has 1.75M views. Runtime: QA 2.5 then 2.3 (varies); QZ 0
+            # in both weeks; QN 2.5 then missing.
+            g(V6, FILM_EN, 2, "QA", "QA|na", 9 * M, runtime=2.5, views=3_500_000),
+            g(V7, FILM_EN, 2, "QA", "QA|na", 7 * M, runtime=2.3, views=3 * M),
+            g(V6, FILM_EN, 3, "QZ", "QZ|na", 9 * M, runtime=0.0, views=3_500_000),
+            g(V7, FILM_EN, 3, "QZ", "QZ|na", 7 * M, runtime=0.0, views=3 * M),
+            g(V6, FILM_EN, 4, "QN", "QN|na", 9 * M, runtime=2.5, views=3_500_000),
+            g(V7, FILM_EN, 4, "QN", "QN|na", 7 * M, runtime=None, views=3 * M),
+            # RV (Films): V6 8M hours, 4M views, runtime 2.0; V7 3M hours, 2M views, runtime 1.5.
+            # (V6 ranks by views: RV 4M, QA, QZ, QN 3.5M, Q 3M; V7: Q 3.5M, QA, QZ, QN 3M, RV 2M.)
+            g(V6, FILM_EN, 1, "RV", "RV|na", 8 * M, runtime=2.0, views=4 * M),
+            g(V7, FILM_EN, 5, "RV", "RV|na", 3 * M, runtime=1.5, views=2 * M),
+            # HV (Films), before the switch: V2 8M hours, runtime 2.0; V3 5M hours, runtime 2.5;
+            # out in V4, ranked by hours (Y 1M).
+            g(V2, FILM_EN, 1, "HV", "HV|na", 8 * M, runtime=2.0),
+            g(V3, FILM_EN, 1, "HV", "HV|na", 5 * M, runtime=2.5),
             # U (TV, Non-English): V6 8M hours, 4M views (peak); V7 6M hours, 3M views; out in V8,
             # where X (rank 10) has 1M hours and no views.
-            g(V6, TV_NON, 1, "U", "U|na", 8 * M, views=4 * M),
-            g(V7, TV_NON, 1, "U", "U|na", 6 * M, views=3 * M),
+            # Runtime 2.0 in both weeks.
+            g(V6, TV_NON, 1, "U", "U|na", 8 * M, runtime=2.0, views=4 * M),
+            g(V7, TV_NON, 1, "U", "U|na", 6 * M, runtime=2.0, views=3 * M),
             g(V8, TV_NON, 10, "X", "X|na", 1 * M),
             # W (Films), a run across the switch: V4 8M (peak, no views); V5 6M hours, 2M views;
             # out in V6, where Y has 1M hours and 500k views.
-            g(V4, FILM_EN, 1, "W", "W|na", 8 * M),
-            g(V5, FILM_EN, 1, "W", "W|na", 6 * M, views=2 * M),
+            # Runtime 3.0 in both weeks. Real data has no runtime before 2023-06-18 (a week has
+            # views exactly when it has a runtime), so there the runtime check alone already
+            # makes W dropout_unknown; the V4 runtime keeps the missing-peak-views rule tested.
+            g(V4, FILM_EN, 1, "W", "W|na", 8 * M, runtime=3.0),
+            g(V5, FILM_EN, 1, "W", "W|na", 6 * M, runtime=3.0, views=2 * M),
             # K (Films, Non-English): V5 6M hours, 4M views (the views peak, before the hours
             # peak); V6 8M hours, 2M views (the hours peak); V7 5M hours, 1.5M views; out in V8,
             # where L (rank 10) has 1M hours and 1.8M views.
-            g(V5, FILM_NON, 1, "K", "K|na", 6 * M, views=4 * M),
-            g(V6, FILM_NON, 1, "K", "K|na", 8 * M, views=2 * M),
-            g(V7, FILM_NON, 1, "K", "K|na", 5 * M, views=1_500_000),
+            # Runtime 1.5 in all three weeks.
+            g(V5, FILM_NON, 1, "K", "K|na", 6 * M, runtime=1.5, views=4 * M),
+            g(V6, FILM_NON, 1, "K", "K|na", 8 * M, runtime=1.5, views=2 * M),
+            g(V7, FILM_NON, 1, "K", "K|na", 5 * M, runtime=1.5, views=1_500_000),
             g(V8, FILM_NON, 10, "L", "L|na", 1 * M, views=1_800_000),
         ],
     },
@@ -355,26 +384,47 @@ HALF_LIFE_VIEWS = {
         ("S", "S|na", None, "dropout_unknown"),
         # R: P = 8M (V6), H = 4M. V7 6M > H; exit week V8 (e = 2), ranked by views. Peak views
         #    4M, half 2M; Z 2.5M views > 2M -> dropout_unknown. (The hours test would wrongly give
-        #    dropout 2.0: Z 3M hours <= 4M.)
+        #    dropout 2.0: Z 3M hours <= 4M.) Runtime 2.0 in both weeks: the check passes.
         ("R", "R|na", None, "dropout_unknown"),
         # Q: P = 9M (V6), H = 4.5M. V7 7M > H; exit week V8 (e = 2), ranked by views. Peak views
         #    3.5M (V7), half 1.75M; Y 1.75M, exactly half, <= 1.75M -> dropout 2.0. (The hours
         #    test would give dropout_unknown: Y 5M > 4.5M. Taking the views of the hours-peak
         #    week, 3M, half 1.5M, would also give dropout_unknown: 1.75M > 1.5M; and so would a
         #    strict "below half": 1.75M is not < 1.75M.)
+        #    Runtime 2.5 in both weeks -> the runtime check passes.
         ("Q", "Q|na", 2.0, "dropout"),
+        # QA: P = 9M (V6), H = 4.5M. V7 7M > H; exit week V8 (e = 2), ranked by views. Peak views
+        #    3.5M, half 1.75M; Y 1.75M <= 1.75M, so the views test alone gives dropout 2.0. But
+        #    the runtime is 2.5 in V6 and 2.3 in V7 -> dropout_unknown.
+        ("QA", "QA|na", None, "dropout_unknown"),
+        # QZ: as QA, with runtime 0 in both weeks: one value, but 0 -> dropout_unknown. (A test
+        #    of "distinct runtimes = 1" alone would wrongly give dropout 2.0.)
+        ("QZ", "QZ|na", None, "dropout_unknown"),
+        # QN: as QA, with runtime 2.5 in V6 and missing in V7 -> dropout_unknown. (A count of
+        #    distinct non-null runtimes alone sees one value and would wrongly give dropout 2.0.)
+        ("QN", "QN|na", None, "dropout_unknown"),
+        # RV: P = 8M (V6), H = 4M. V7 3M <= H at k = 1 -> reached:
+        #    (1 - 1) + (8M - 4M) / (8M - 3M) = 0.8. The runtime varies (2.0, 1.5), but "reached"
+        #    compares hours, so the runtime check does not apply.
+        ("RV", "RV|na", 0.8, "reached"),
+        # HV: P = 8M (V2), H = 4M. V3 5M > H; exit week V4 (e = 2), ranked by hours; Y 1M <= 4M
+        #    -> dropout 2.0. The runtime varies (2.0, 2.5), but the exit week is ranked by hours,
+        #    so the runtime check does not apply.
+        ("HV", "HV|na", 2.0, "dropout"),
         # U: P = 8M (V6), H = 4M. V7 6M > H; exit week V8 (e = 2), ranked by views. X has no
-        #    views -> dropout_unknown. (The hours test would give dropout 2.0: X 1M <= 4M.)
+        #    views -> dropout_unknown. (The hours test would give dropout 2.0: X 1M <= 4M; counting
+        #    X's missing views as 0 would too, since U's runtime, 2.0 in both weeks, passes.)
         ("U", "U|na", None, "dropout_unknown"),
         # W: P = 8M (V4), H = 4M. V5 6M > H; exit week V6 (e = 2), ranked by views. W's V4 has no
         #    views, so its peak views are missing -> dropout_unknown. (The highest views W has, 2M
         #    in V5, half 1M, would wrongly give dropout 2.0: Y 500k <= 1M; so would the hours
-        #    test: Y 1M <= 4M.)
+        #    test: Y 1M <= 4M. W's runtime, 3.0 in both weeks, passes the check, so only the
+        #    missing peak views decide.)
         ("W", "W|na", None, "dropout_unknown"),
         # K: P = 8M (V6), H = 4M. V7 5M > H; exit week V8 (e = 2), ranked by views. Peak views
         #    over the whole run: 4M (V5, before the hours peak), half 2M; L 1.8M <= 2M -> dropout
         #    2.0. (The highest views from the hours peak on, 2M, half 1M, would wrongly give
-        #    dropout_unknown: 1.8M > 1M.)
+        #    dropout_unknown: 1.8M > 1M.) Runtime 1.5 in all three weeks -> the check passes.
         ("K", "K|na", 2.0, "dropout"),
         # L: one week only -> too_few_weeks.
         ("L", "L|na", None, "too_few_weeks"),

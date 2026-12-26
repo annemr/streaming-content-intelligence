@@ -43,12 +43,12 @@ def golden_runs_sql() -> str:
         "show_title": "varchar", "language_group": "varchar", "content_type": "varchar",
         "week_one_hours": "bigint", "peak_hours": "bigint", "total_hours": "bigint",
         "weeks_charted": "bigint", "half_life_weeks": "double", "half_life_status": "varchar",
-        "country_reach": "bigint", "week_one_views": "bigint", "censored": "boolean",
-        "merged_work": "boolean",
+        "country_reach": "bigint", "week_one_views": "bigint",
+        "first_week_charted": "date", "censored": "boolean", "merged_work": "boolean",
     }  # fmt: skip
     assert list(cols) == staying_power.RUNS_COLUMNS
     given = ("list", "title_key", "season_key", "show_title", "week_one_hours", "weeks_charted",
-             "censored", "merged_work")  # fmt: skip
+             "censored", "merged_work", "first_week_charted")  # fmt: skip
     select = ",\n    ".join(
         f"cast({c if c in given else 'null'} as {t}) as {c}" for c, t in cols.items()
     )

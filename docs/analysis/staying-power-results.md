@@ -4,7 +4,7 @@
 - **Status:** computed results, then the conclusion in the last section. Every section before it is numbers only.
 - **Predictions:** written on 2026-12-14, before the analysis ran (`docs/analysis/staying-power-predictions.md`).
 - **Population:** 4,056 runs included, of 4,142. 80 censored and 6 merged-work runs are excluded.
-- **Sections:** Q1 staying power vs first-charted-week hours; Q2 how the metric changes the ranking; survivor-bias handling; weeks charted per list (prediction 3); runs with a half-life and one-week runs; checks; open items; conclusion.
+- **Sections:** Q1 staying power vs first-charted-week hours; Q2 how the metric changes the ranking; survivor-bias handling; weeks charted per list (prediction 3); runs with a half-life and one-week runs; sensitivity; checks; open items; conclusion.
 - **Reproduce:** `uv run python -m analysis.staying_power` (queries), `uv run python -m analysis.staying_power_check` (independent recomputation: all numbers match, `check-python.txt`), `uv run python -m analysis.staying_power_figures`, `uv run python -m analysis.staying_power_report` (this file).
 
 ## Provenance
@@ -42,8 +42,8 @@ Source: `docs/analysis/staying-power/queries/q03_q1_spearman.sql`, `q04_q1_kenda
 |---|---|---|---|---|---|---|
 | Films (English) | 1108 | 0.561 | 0.438 | 467 | -0.183 | -0.125 |
 | Films (Non-English) | 1155 | 0.706 | 0.568 | 617 | -0.182 | -0.126 |
-| TV (English) | 965 | 0.699 | 0.561 | 414 | -0.159 | -0.109 |
-| TV (Non-English) | 828 | 0.405 | 0.310 | 435 | -0.178 | -0.119 |
+| TV (English) | 965 | 0.699 | 0.561 | 397 | -0.137 | -0.094 |
+| TV (Non-English) | 828 | 0.405 | 0.310 | 398 | -0.117 | -0.076 |
 
 ### Weeks charted by quintile of first-charted-week hours
 
@@ -85,20 +85,20 @@ Source: `docs/analysis/staying-power/queries/q06_metric_pairs.sql`. Over the inc
 | Metric A | Metric B | Films (English) | Films (Non-English) | TV (English) | TV (Non-English) |
 |---|---|---|---|---|---|
 | First-charted-week hours | Weeks charted | 0.561 (n 1108) | 0.706 (n 1155) | 0.699 (n 965) | 0.405 (n 828) |
-| First-charted-week hours | Half-life | -0.183 (n 467) | -0.182 (n 617) | -0.159 (n 414) | -0.178 (n 435) |
+| First-charted-week hours | Half-life | -0.183 (n 467) | -0.182 (n 617) | -0.137 (n 397) | -0.117 (n 398) |
 | First-charted-week hours | Peak hours | 0.920 (n 1108) | 0.950 (n 1155) | 0.961 (n 965) | 0.846 (n 828) |
 | First-charted-week hours | Total hours | 0.810 (n 1108) | 0.912 (n 1155) | 0.913 (n 965) | 0.707 (n 828) |
 | First-charted-week hours | Country reach | 0.653 (n 1108) | 0.802 (n 1155) | 0.748 (n 965) | 0.615 (n 828) |
 | First-charted-week hours | First-charted-week views | 0.940 (n 666) | 0.961 (n 753) | 0.710 (n 662) | 0.710 (n 573) |
-| Weeks charted | Half-life | -0.115 (n 467) | -0.365 (n 617) | 0.030 (n 414) | 0.132 (n 435) |
+| Weeks charted | Half-life | -0.115 (n 467) | -0.365 (n 617) | 0.023 (n 397) | 0.045 (n 398) |
 | Weeks charted | Peak hours | 0.723 (n 1108) | 0.812 (n 1155) | 0.784 (n 965) | 0.684 (n 828) |
 | Weeks charted | Total hours | 0.912 (n 1108) | 0.909 (n 1155) | 0.901 (n 965) | 0.881 (n 828) |
 | Weeks charted | Country reach | 0.644 (n 1108) | 0.730 (n 1155) | 0.780 (n 965) | 0.648 (n 828) |
 | Weeks charted | First-charted-week views | 0.612 (n 666) | 0.707 (n 753) | 0.629 (n 662) | 0.593 (n 573) |
-| Half-life | Peak hours | -0.303 (n 467) | -0.371 (n 617) | -0.171 (n 414) | -0.121 (n 435) |
-| Half-life | Total hours | -0.195 (n 467) | -0.334 (n 617) | -0.054 (n 414) | 0.073 (n 435) |
-| Half-life | Country reach | -0.237 (n 467) | -0.328 (n 617) | -0.176 (n 414) | -0.239 (n 435) |
-| Half-life | First-charted-week views | -0.239 (n 261) | -0.172 (n 382) | -0.222 (n 273) | -0.094 (n 313) |
+| Half-life | Peak hours | -0.303 (n 467) | -0.371 (n 617) | -0.167 (n 397) | -0.140 (n 398) |
+| Half-life | Total hours | -0.195 (n 467) | -0.334 (n 617) | -0.062 (n 397) | 0.007 (n 398) |
+| Half-life | Country reach | -0.237 (n 467) | -0.328 (n 617) | -0.152 (n 397) | -0.263 (n 398) |
+| Half-life | First-charted-week views | -0.239 (n 261) | -0.172 (n 382) | -0.182 (n 256) | -0.092 (n 276) |
 | Peak hours | Total hours | 0.930 (n 1108) | 0.974 (n 1155) | 0.968 (n 965) | 0.927 (n 828) |
 | Peak hours | Country reach | 0.730 (n 1108) | 0.850 (n 1155) | 0.799 (n 965) | 0.729 (n 828) |
 | Peak hours | First-charted-week views | 0.878 (n 666) | 0.918 (n 753) | 0.675 (n 662) | 0.639 (n 573) |
@@ -108,25 +108,25 @@ Source: `docs/analysis/staying-power/queries/q06_metric_pairs.sql`. Over the inc
 
 ### Top-10 overlap
 
-Each cell: runs in both top-10 sets / size of A's set / size of B's set. A set is larger than 10 when runs tie at rank 10. The half-life values in each top-10 set are listed by `docs/analysis/staying-power/queries/q11_half_life_top.sql`. In Films (Non-English), 122 runs share a half-life of 2 at rank 4, so its half-life top-10 set has 125 runs. In TV (English), 5 runs share a half-life of 3 at rank 8, so its half-life top-10 set has 12 runs.
+Each cell: runs in both top-10 sets / size of A's set / size of B's set. A set is larger than 10 when runs tie at rank 10. The half-life values in each top-10 set are listed by `docs/analysis/staying-power/queries/q11_half_life_top.sql`. In Films (Non-English), 122 runs share a half-life of 2 at rank 4, so its half-life top-10 set has 125 runs.
 
 | Metric A | Metric B | Films (English) | Films (Non-English) | TV (English) | TV (Non-English) |
 |---|---|---|---|---|---|
 | First-charted-week hours | Weeks charted | 1 / 10 / 10 | 6 / 10 / 10 | 3 / 10 / 10 | 0 / 10 / 10 |
-| First-charted-week hours | Half-life | 0 / 10 / 10 | 0 / 10 / 125 | 0 / 10 / 12 | 0 / 10 / 10 |
+| First-charted-week hours | Half-life | 0 / 10 / 10 | 0 / 10 / 125 | 0 / 10 / 10 | 0 / 10 / 10 |
 | First-charted-week hours | Peak hours | 5 / 10 / 10 | 8 / 10 / 10 | 8 / 10 / 10 | 6 / 10 / 10 |
 | First-charted-week hours | Total hours | 7 / 10 / 10 | 7 / 10 / 10 | 6 / 10 / 10 | 5 / 10 / 10 |
 | First-charted-week hours | Country reach | 4 / 10 / 17 | 8 / 10 / 18 | 5 / 10 / 24 | 6 / 10 / 15 |
 | First-charted-week hours | First-charted-week views | 8 / 10 / 10 | 9 / 10 / 10 | 6 / 10 / 10 | 6 / 10 / 10 |
-| Weeks charted | Half-life | 4 / 12 / 10 | 0 / 10 / 125 | 2 / 11 / 12 | 3 / 11 / 10 |
+| Weeks charted | Half-life | 4 / 12 / 10 | 0 / 10 / 125 | 2 / 11 / 10 | 2 / 10 / 10 |
 | Weeks charted | Peak hours | 1 / 10 / 10 | 6 / 10 / 10 | 3 / 10 / 10 | 1 / 10 / 10 |
 | Weeks charted | Total hours | 2 / 10 / 10 | 8 / 10 / 10 | 5 / 10 / 10 | 4 / 10 / 10 |
 | Weeks charted | Country reach | 1 / 10 / 17 | 7 / 10 / 18 | 5 / 10 / 24 | 1 / 10 / 15 |
 | Weeks charted | First-charted-week views | 5 / 16 / 10 | 5 / 10 / 10 | 5 / 11 / 10 | 1 / 12 / 10 |
-| Half-life | Peak hours | 0 / 10 / 10 | 0 / 125 / 10 | 0 / 12 / 10 | 0 / 10 / 10 |
-| Half-life | Total hours | 1 / 10 / 10 | 0 / 125 / 10 | 0 / 12 / 10 | 1 / 10 / 10 |
-| Half-life | Country reach | 0 / 10 / 17 | 0 / 125 / 18 | 0 / 12 / 23 | 0 / 10 / 15 |
-| Half-life | First-charted-week views | 0 / 61 / 10 | 0 / 74 / 10 | 0 / 10 / 10 | 0 / 10 / 10 |
+| Half-life | Peak hours | 0 / 10 / 10 | 0 / 125 / 10 | 0 / 10 / 10 | 0 / 10 / 10 |
+| Half-life | Total hours | 1 / 10 / 10 | 0 / 125 / 10 | 0 / 10 / 10 | 1 / 10 / 10 |
+| Half-life | Country reach | 0 / 10 / 17 | 0 / 125 / 18 | 0 / 10 / 23 | 0 / 10 / 15 |
+| Half-life | First-charted-week views | 0 / 61 / 10 | 0 / 74 / 10 | 0 / 10 / 10 | 0 / 62 / 10 |
 | Peak hours | Total hours | 7 / 10 / 10 | 8 / 10 / 10 | 8 / 10 / 10 | 7 / 10 / 10 |
 | Peak hours | Country reach | 2 / 10 / 17 | 10 / 10 / 18 | 5 / 10 / 24 | 8 / 10 / 15 |
 | Peak hours | First-charted-week views | 6 / 10 / 10 | 6 / 10 / 10 | 8 / 10 / 10 | 4 / 10 / 10 |
@@ -159,8 +159,8 @@ Source: `docs/analysis/staying-power/queries/q07_half_life_status.sql`.
 |---|---|---|---|---|---|
 | Films (English) | 311 | 156 | 187 | 454 | 1108 |
 | Films (Non-English) | 410 | 207 | 151 | 387 | 1155 |
-| TV (English) | 317 | 97 | 175 | 376 | 965 |
-| TV (Non-English) | 290 | 145 | 199 | 194 | 828 |
+| TV (English) | 317 | 80 | 192 | 376 | 965 |
+| TV (Non-English) | 290 | 108 | 236 | 194 | 828 |
 
 ### First-charted-week hours of runs with and without a half-life
 
@@ -172,10 +172,10 @@ Source: `docs/analysis/staying-power/queries/q09_half_life_subset.sql`. With = r
 | Films (English) | yes | 467 | 11.20M | 17.80M | 30.90M |
 | Films (Non-English) | no | 538 | 2.00M | 2.50M | 3.40M |
 | Films (Non-English) | yes | 617 | 4.90M | 7.80M | 12.70M |
-| TV (English) | no | 551 | 5.60M | 10.80M | 16.68M |
-| TV (English) | yes | 414 | 19.65M | 32.00M | 54.59M |
-| TV (Non-English) | no | 393 | 5.50M | 8.37M | 11.50M |
-| TV (Non-English) | yes | 435 | 10.95M | 17.03M | 26.55M |
+| TV (English) | no | 568 | 5.60M | 11.04M | 17.00M |
+| TV (English) | yes | 397 | 20.50M | 32.30M | 55.90M |
+| TV (Non-English) | no | 430 | 5.03M | 8.20M | 11.49M |
+| TV (Non-English) | yes | 398 | 12.02M | 17.72M | 28.00M |
 
 ## Weeks charted per list (prediction 3)
 
@@ -196,12 +196,27 @@ Source: `docs/analysis/staying-power/queries/q12_conclusion_shares.sql` (added f
 |---|---|---|---|---|---|
 | Films (English) | 1108 | 467 | 42.1% | 454 | 41.0% |
 | Films (Non-English) | 1155 | 617 | 53.4% | 387 | 33.5% |
-| TV (English) | 965 | 414 | 42.9% | 376 | 39.0% |
-| TV (Non-English) | 828 | 435 | 52.5% | 194 | 23.4% |
+| TV (English) | 965 | 397 | 41.1% | 376 | 39.0% |
+| TV (Non-English) | 828 | 398 | 48.1% | 194 | 23.4% |
+
+## Sensitivity
+
+Report only. Q1 split by when the run first charted: before the week ending 2023-06-18, when the lists were ranked by hours, or from it, when they were ranked by views. A run that started before the switch and charted past it counts as before. Sources: `docs/analysis/staying-power/queries/q13_sensitivity_period_spearman.sql`, `docs/analysis/staying-power/queries/q14_sensitivity_period_bins.sql` (fifths within each side and list, as in Q1).
+
+| First charted | List | Runs | ρ weeks charted | Runs with a half-life | ρ half-life | Median weeks, bottom fifth | Median weeks, top fifth |
+|---|---|---|---|---|---|---|---|
+| before 2023-06-18 | Films (English) | 442 | 0.467 | 206 | -0.137 | 1 | 4 |
+| before 2023-06-18 | Films (Non-English) | 402 | 0.682 | 235 | -0.223 | 1 | 4 |
+| before 2023-06-18 | TV (English) | 303 | 0.665 | 141 | -0.197 | 1 | 5 |
+| before 2023-06-18 | TV (Non-English) | 255 | 0.345 | 122 | -0.157 | 2 | 5 |
+| from 2023-06-18 | Films (English) | 666 | 0.604 | 261 | -0.228 | 1 | 4 |
+| from 2023-06-18 | Films (Non-English) | 753 | 0.718 | 382 | -0.153 | 1 | 4 |
+| from 2023-06-18 | TV (English) | 662 | 0.704 | 256 | -0.124 | 1 | 5 |
+| from 2023-06-18 | TV (Non-English) | 573 | 0.419 | 276 | -0.118 | 2 | 4 |
 
 ## Checks
 
-- **Golden test:** every query reproduces hand-derived values on a hand-built table (`tests/integration/golden_staying_power.py`). 10 of 10 broken variants fail it (`docs/analysis/staying-power/results/golden_mutants.txt`). The golden cases were hand-checked, with an independent check of every expected value.
+- **Golden test:** every query reproduces hand-derived values on a hand-built table (`tests/integration/golden_staying_power.py`). 15 of 15 broken variants fail it (`docs/analysis/staying-power/results/golden_mutants.txt`). The golden cases were hand-checked, with an independent check of every expected value.
 - **Independent recomputation:** every number in the tables above was recomputed in plain Python from the per-run export. All match to 1e-9 (`docs/analysis/staying-power/results/check-python.txt`).
 - **Population:** checked by a separate query straight from the fact table (`docs/analysis/staying-power/queries/x01_independent_base.sql`): runs, censored, merged-work and included counts; over the included runs, the sums of first-charted-week hours, weeks charted, peak hours, total hours and country reach, the count of first-charted-week views, the half-life status counts and the half-life sum. They match.
 
@@ -210,8 +225,8 @@ Source: `docs/analysis/staying-power/queries/q12_conclusion_shares.sql` (added f
 1. **A 7th merged-work candidate, "The Reunion" (TV English).**
    - Titles whose running count differs from the recomputed one: 7 (12 rows); not in the excluded list: The Reunion (`docs/analysis/staying-power/queries/x02_merged_names.sql`).
    - "The Reunion" charted in the weeks 2026-03-15, 2026-08-30, with runtimes 1.5333 and 1.3833. Netflix's running count: 1 (`docs/analysis/staying-power/queries/x07_reunion_rows.sql`).
-   - It is one included run (2 weeks charted, half-life status dropout).
-   - With it also excluded: the largest change in any correlation is 0.0026; top-10 counts that change: 0; rows that change per output: q01_population 1, q02_merged_runs 1, q03_q1_spearman 2, q04_q1_kendall 2, q05_q1_bins 3, q06_metric_pairs 21, q07_half_life_status 1, q08_sensitivity_censored 1, q09_half_life_subset 1, q10_weeks_by_list 1, q12_conclusion_shares 1 (`docs/analysis/staying-power/results/x04-sensitivity-reunion.txt`).
+   - It is one included run (2 weeks charted, half-life status dropout_unknown).
+   - With it also excluded: the largest change in any correlation is 0.0010; top-10 counts that change: 0; rows that change per output: q01_population 1, q02_merged_runs 1, q03_q1_spearman 1, q04_q1_kendall 1, q05_q1_bins 3, q06_metric_pairs 15, q07_half_life_status 1, q08_sensitivity_censored 1, q09_half_life_subset 1, q10_weeks_by_list 1, q12_conclusion_shares 1, q13_sensitivity_period_spearman 1, q14_sensitivity_period_bins 1 (`docs/analysis/staying-power/results/x04-sensitivity-reunion.txt`).
    - The results above follow choice c (the 6 titles).
    - **Kept:** the 6-title exclusion chosen before the analysis; the sensitivity result is reported beside it.
 2. **Past weeks differ between two downloads of Netflix's Top 10 file.**
@@ -221,7 +236,7 @@ Source: `docs/analysis/staying-power/queries/q12_conclusion_shares.sql` (added f
 
 ## Conclusion
 
-I predicted that a big first charted week tells you nothing about how long a title lasts. I was wrong. In all four Netflix lists, the runs with the biggest first charted week stay in the Top 10 far longer: a median of 4 to 5 weeks for the top fifth by hours in that week, against 1 to 2 weeks for the bottom fifth. Part of my reasoning holds, though. Half-life falls slightly as hours in the first charted week rise (Spearman ρ −0.16 to −0.18), so big launches lose a slightly larger share of their viewing each week, yet they still last longer. "Burn hot, fade fast" describes the shape of the curve, not its length. A likely reason, not tested here, is that big launches start far enough above the rest of the chart to stay on it while they fade.
+I predicted that a big first charted week tells you nothing about how long a title lasts. I was wrong. In all four Netflix lists, the runs with the biggest first charted week stay in the Top 10 far longer: a median of 4 to 5 weeks for the top fifth by hours in that week, against 1 to 2 weeks for the bottom fifth. Part of my reasoning holds, though. Half-life falls slightly as hours in the first charted week rise (Spearman ρ −0.12 to −0.18), so big launches lose a slightly larger share of their viewing each week, yet they still last longer. "Burn hot, fade fast" describes the shape of the curve, not its length. A likely reason, not tested here, is that big launches start far enough above the rest of the chart to stay on it while they fade.
 
 My second prediction, that the choice of metric changes the top 10 a lot, holds for staying power but not for size. Hours in the first charted week, peak hours and total hours mostly agree on which runs are biggest. Half-life does not: its top set (10 runs, or more where values tie) shares at most one run with any volume metric, in every list. A big launch and a durable title are different kinds of success.
 
@@ -229,4 +244,4 @@ My third prediction, that English titles stay longer, is not supported, but this
 
 What I would tell a content team: don't judge a title by its first charted week alone. Report launch size and decay together, because they measure different things.
 
-Limits: this covers only titles that reached a global Top 10. A run is one season in one list, so a series with several seasons counts more than once. About half the runs have a half-life (42% to 53% per list), and in every list those runs had higher median hours in their first charted week than the rest. A run's first charted week is its first week in the global Top 10, which may come long after the title's release. These are correlations, not causes.
+Limits: this covers only titles that reached a global Top 10. A run is one season in one list, so a series with several seasons counts more than once. About half the runs have a half-life (41% to 53% per list), and in every list those runs had higher median hours in their first charted week than the rest. A run's first charted week is its first week in the global Top 10, which may come long after the title's release. These are correlations, not causes.

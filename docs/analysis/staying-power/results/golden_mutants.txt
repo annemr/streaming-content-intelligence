@@ -1,20 +1,30 @@
 == m1-merged-kept (analysis/staying_power.py: 'where not censored and not merged_work' -> 'where not censored')
-9 failed, 5 passed in 2.90s
+11 failed, 5 passed in 3.59s
 == m2-kendall-tau-a (docs/analysis/staying-power/queries/q04_q1_kendall.sql: '(p.n0 - p.tied_x) as double) * (p.n0 - p.tied_y)' -> 'p.n0 as double) * p.n0')
-1 failed, 13 passed in 2.32s
+1 failed, 15 passed in 1.80s
 == m3-spearman-no-ties (docs/analysis/staying-power/queries/q03_q1_spearman.sql: 'staying, x) - 1) / 2e0' -> 'staying, x) - 1) * 0e0')
-1 failed, 13 passed in 1.36s
+1 failed, 15 passed in 1.13s
 == m4-top10-row-number (docs/analysis/staying-power/queries/q06_metric_pairs.sql: 'rank() over (partition by list, idx_a, idx_b order by va desc)' -> 'row_number() over (partition by list, idx_a, idx_b order by va desc, list)')
-1 failed, 13 passed in 1.33s
+1 failed, 15 passed in 1.09s
 == m5-no-interpolation (docs/analysis/staying-power/queries/q10_weeks_by_list.sql: '+ (1 + 0.25e0' -> '+ 0 * (1 + 0.25e0')
-1 failed, 13 passed in 1.50s
+1 failed, 15 passed in 1.01s
 == m6-bins-row-number (docs/analysis/staying-power/queries/q05_q1_bins.sql: '5 * (rank() over (partition by list order by week_one_hours)' -> '5 * (row_number() over (partition by list order by week_one_hours)')
-1 failed, 13 passed in 1.62s
+1 failed, 15 passed in 1.13s
 == m7-no-status-filter (docs/analysis/staying-power/queries/q03_q1_spearman.sql: '    where half_life_status in ('reached', 'dropout')' -> '    where true')
-1 failed, 13 passed in 1.41s
+1 failed, 15 passed in 1.02s
 == m8-peak-is-total (docs/analysis/staying-power/queries/q06_metric_pairs.sql: 'cast(peak_hours as double) as v' -> 'cast(total_hours as double) as v')
-1 failed, 13 passed in 1.09s
+1 failed, 15 passed in 1.19s
 == m9-ties-not-counted (docs/analysis/staying-power/queries/q11_half_life_top.sql: 'count(*) as runs' -> 'count(distinct list) as runs')
-1 failed, 13 passed in 1.40s
+1 failed, 15 passed in 1.42s
 == m10-shares-no-status-filter (docs/analysis/staying-power/queries/q12_conclusion_shares.sql: 'count_if(half_life_status in ('reached', 'dropout')) as with_half_life' -> 'count(half_life_weeks) as with_half_life')
-1 failed, 13 passed in 1.33s
+1 failed, 15 passed in 1.43s
+== m11-q13-switch-week-before (docs/analysis/staying-power/queries/q13_sensitivity_period_spearman.sql: 'i.first_week_charted < date '2023-06-18'' -> 'i.first_week_charted <= date '2023-06-18'')
+1 failed, 15 passed in 2.68s
+== m12-q13-split-one-week-early (docs/analysis/staying-power/queries/q13_sensitivity_period_spearman.sql: 'i.first_week_charted < date '2023-06-18'' -> 'i.first_week_charted < date '2023-06-11'')
+1 failed, 15 passed in 1.38s
+== m13-q13-no-status-filter (docs/analysis/staying-power/queries/q13_sensitivity_period_spearman.sql: '    where half_life_status in ('reached', 'dropout')' -> '    where true')
+1 failed, 15 passed in 1.26s
+== m14-q14-switch-week-before (docs/analysis/staying-power/queries/q14_sensitivity_period_bins.sql: 'i.first_week_charted < date '2023-06-18'' -> 'i.first_week_charted <= date '2023-06-18'')
+1 failed, 15 passed in 1.10s
+== m15-q14-bins-whole-list (docs/analysis/staying-power/queries/q14_sensitivity_period_bins.sql: 'partition by first_charted, list order by week_one_hours' -> 'partition by list order by week_one_hours')
+1 failed, 15 passed in 1.37s

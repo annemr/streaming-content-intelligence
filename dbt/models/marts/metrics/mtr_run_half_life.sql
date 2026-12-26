@@ -6,6 +6,8 @@
 -- the week ending 2023-06-11 (rank-10 hours at most half the peak hours), by views from the week
 -- ending 2023-06-18 (rank-10 views at most half the run's peak views). A missing value on either
 -- side, including a run with any week before 2023-06-18 (no views), gives dropout_unknown.
+-- A views drop-out also needs the run's runtime to be one nonzero value in every week (views
+-- falling to half shows hours falling to half only then); otherwise dropout_unknown.
 with
 fact as (
     select * from {{ metric_input('fct_title_week_global') }}
@@ -27,7 +29,11 @@ runs as (
         min(week_end) as first_week_charted,
         max(week_end) as last_week_charted,
         -- The run's highest weekly views; null when any of its weeks has no views.
-        case when count(weekly_views) = count(*) then max(weekly_views) end as peak_views
+        case when count(weekly_views) = count(*) then max(weekly_views) end as peak_views,
+        -- True when every week has a runtime, all the same and above 0.
+        count(runtime_hours) = count(*)
+        and count(distinct runtime_hours) = 1
+        and min(runtime_hours) > 0 as runtime_same_every_week
     from fact
     group by title_key, season_key
 ),
@@ -103,6 +109,7 @@ measured as (
         p.peak_week,
         p.peak_hours,
         r.peak_views,
+        r.runtime_same_every_week,
         s.exit_k,
         s.first_half_k,
         hk.hours as hours_at_k,
@@ -137,7 +144,8 @@ judged as (
     select
         *,
         case
-            when ranked_by_views then rank10_views_exit_week <= peak_views / 2.0
+            when ranked_by_views
+                then rank10_views_exit_week <= peak_views / 2.0 and runtime_same_every_week
             else rank10_hours_exit_week <= half_hours
         end as dropped_below_half
     from measured

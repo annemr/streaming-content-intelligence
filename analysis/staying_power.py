@@ -40,6 +40,8 @@ QUERIES = [
     "q10_weeks_by_list",
     "q11_half_life_top",
     "q12_conclusion_shares",
+    "q13_sensitivity_period_spearman",
+    "q14_sensitivity_period_bins",
 ]
 
 # Independent checks, run as written (not composed with runs.sql); compared by staying_power_check.
@@ -69,6 +71,7 @@ RUNS_COLUMNS = [
     "half_life_status",
     "country_reach",
     "week_one_views",
+    "first_week_charted",
     "censored",
     "merged_work",
 ]

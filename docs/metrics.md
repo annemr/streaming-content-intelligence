@@ -87,7 +87,7 @@
 | Quantity that decays | `weekly_hours_viewed` |
 | Start point | the peak week |
 | Method | linear interpolation between the two weeks around half |
-| Drop-out | Judged the way the exit week's list was ranked. By hours up to the week ending 2023-06-11: the 10th-place hours are at most half the peak hours. By views from the week ending 2023-06-18: the 10th-place views are at most half the run's peak views. If so, the half-life is the exit week; otherwise, or if a value is missing, it is null. |
+| Drop-out | Judged the way the exit week's list was ranked. By hours up to the week ending 2023-06-11: the 10th-place hours are at most half the peak hours. By views from the week ending 2023-06-18: the 10th-place views are at most half the run's peak views, and the run's runtime is one nonzero value in every week. If so, the half-life is the exit week; otherwise, or if a value is missing, it is null. |
 | Gaps | stop at the first exit |
 | Minimum weeks to report | 2 |
 | Censored runs | excluded |
@@ -104,9 +104,10 @@
    - `half_life_weeks` = (k − 1) + (h_(k-1) − H) / (h_(k-1) − h_k), with status `reached`.
 6. **Drop-out.** Otherwise, let e be the exit week counted in weeks after the peak. A title that leaves the list had less of the ranking quantity than the rank-10 row, so the test uses that quantity:
    - **Exit week ending on or before 2023-06-11 (ranked by hours):** let R10 be the hours of the list's rank-10 row in the exit week. If R10 ≤ H: `half_life_weeks` = e, status `dropout`.
-   - **Exit week ending on or after 2023-06-18 (ranked by views):** let V be the run's highest `weekly_views` (missing if any of the run's weeks has no views, as every week before 2023-06-18 does) and R10v the views of the rank-10 row in the exit week. If R10v ≤ V / 2: `half_life_weeks` = e, status `dropout`.
+   - **Exit week ending on or after 2023-06-18 (ranked by views):** let V be the run's highest `weekly_views` (missing if any of the run's weeks has no views, as every week before 2023-06-18 does) and R10v the views of the rank-10 row in the exit week. If R10v ≤ V / 2, and the run's `runtime_hours` is present, above 0 and the same in every one of its weeks: `half_life_weeks` = e, status `dropout`.
    - Otherwise, or if R10, R10v or V is missing: null, status `dropout_unknown`.
    - **Why:** the drop-out test infers that the run's own value fell to half or below from the rank-10 value. That holds only in the quantity the list was ranked by. In a views-ranked week, a title with fewer views than rank 10 can still have more hours than rank 10, if its runtime is longer.
+   - **Why the runtime check:** the half-life is in hours, and the views test shows that views fell to half. Views are hours ÷ runtime, so views falling to half means hours fell to half only when the runtime stays the same. A TV season's runtime grows when episodes are added during the run. A runtime of 0 means the views are not hours ÷ runtime. Added 2026-12-24; in the published window (to 2026-12-06), 54 of 399 views drop-outs fail the check (49 with a runtime that varies, 5 with runtime 0 in every week), all TV, and become `dropout_unknown`.
    - **The switch:** Netflix's lists are "ranked by views" from the lists published 2023-06-20, for the week ending 2023-06-18 (https://about.netflix.com/en/news/top-10-week-of-june-12-chris-hemsworths-extraction-2-is-the-weeks-most). In the data every list is ordered by hours through the week ending 2023-06-11, and by views from 2023-06-18.
 
 ## 4. Country reach

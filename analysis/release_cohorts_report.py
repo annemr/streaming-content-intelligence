@@ -59,6 +59,59 @@ def classification_fix(pop: list[dict]) -> str:
     )
 
 
+def _sens_table(rows: list[dict], key: str, lists: list[str]) -> str:
+    by = {(r[key], r["list"], r["cohort"]): r for r in rows}
+    groups = list(dict.fromkeys(r[key] for r in rows))
+
+    def cell(k, field, fmt):
+        r = by.get(k)
+        return "none" if r is None else fmt(r[field])
+
+    def rho(v):
+        return "n/a" if v is None else f"{v:.3f}"
+
+    return table(
+        ["", "List", "Runs, new / catalog", "ρ new release", "ρ catalog",
+         "Mean weeks, new / catalog", "One week only, new / catalog"],
+        [
+            [
+                grp,
+                lst,
+                f"{cell((grp, lst, 'new_release'), 'n', n)} / "
+                f"{cell((grp, lst, 'catalog'), 'n', n)}",
+                cell((grp, lst, "new_release"), "spearman_rho", rho),
+                cell((grp, lst, "catalog"), "spearman_rho", rho),
+                f"{cell((grp, lst, 'new_release'), 'weeks_mean', lambda v: f'{v:.2f}')} / "
+                f"{cell((grp, lst, 'catalog'), 'weeks_mean', lambda v: f'{v:.2f}')}",
+                f"{cell((grp, lst, 'new_release'), 'share_one_week', pct)} / "
+                f"{cell((grp, lst, 'catalog'), 'share_one_week', pct)}",
+            ]
+            for grp in groups
+            for lst in lists
+        ],
+    )  # fmt: skip
+
+
+def sensitivity(lists: list[str]) -> str:
+    """The Sensitivity section: the new-release boundary moved (d05), and the split by when the
+    run first charted (d06)."""
+    return (
+        "## Sensitivity\n\n"
+        "Report only. Both tables cover the runs D compares (new releases and catalog titles).\n\n"
+        "**The new-release boundary.** New release: the first charted week is in the IMDb start "
+        "year only (catalog: 1 or more years after); in the start year or the year after (the "
+        "main rule, as above); or up to 2 years after (catalog: 3 or more). "
+        f"Source: `{Q}/d05_sensitivity_definition.sql`.\n\n"
+        + _sens_table(saved("d05_sensitivity_definition"), "new_release_rule", lists)
+        + "\n\n**When the run first charted.** Before the week ending 2023-06-18, when the lists "
+        "were ranked by hours, or from it, when they were ranked by views; a run that started "
+        "before the switch and charted past it counts as before. Main rule. "
+        f"Source: `{Q}/d06_sensitivity_period.sql`.\n\n"
+        + _sens_table(saved("d06_sensitivity_period"), "first_charted", lists)
+        + "\n"
+    )
+
+
 def main() -> int:
     pop = saved("d01_population")
     tot = {k: sum(r[k] for r in pop) for k in pop[0] if k != "list"}
@@ -211,6 +264,7 @@ def main() -> int:
         )
         + "\n"
     )
+    s.append(sensitivity(lists))
     s.append("## Conclusion: new releases against catalog titles\n")
     if CONCLUSION.exists():
         s.append(CONCLUSION.read_text(encoding="utf-8"))

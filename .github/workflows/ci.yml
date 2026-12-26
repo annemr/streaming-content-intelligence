@@ -1,6 +1,7 @@
 # CI, on pull requests to main and on pushes to main. One job runs `make check`: lint, pytest,
 # `dbt parse`, offline, with no dependency cache. When the change (a PR against its base, or a push
-# against the commit before it) touches files under dbt/, the same job also
+# against the commit before it) touches files under dbt/, matching/, ingestion/, infra/ or
+# orchestration/, or the Makefile, the same job also
 # starts the Compose stack and runs `make check-dbt` (dbt build on the sample data and the golden
 # fixtures, then the golden tests) with timeout-minutes: 20, and generates the dbt docs as an
 # artifact. It is a step of the existing job `ci`, so a broken dbt test fails the same check.
@@ -38,7 +39,7 @@ jobs:
       - name: make check
         run: make check
 
-      - name: Does this change touch dbt files?
+      - name: Does this change touch files the dbt build depends on?
         id: dbt
         env:
           EVENT: ${{ github.event_name }}
@@ -53,8 +54,9 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- dbt/ | wc -l)
-          echo "dbt files changed: $changed"
+          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- \
+            dbt/ matching/ ingestion/ infra/ orchestration/ Makefile | wc -l)
+          echo "changed files under dbt/, matching/, ingestion/, infra/, orchestration/ or Makefile: $changed"
           echo "changed=$([ "$changed" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: dbt build on the sample data and golden fixtures (make check-dbt)

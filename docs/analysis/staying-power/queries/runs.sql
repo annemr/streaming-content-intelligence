@@ -4,6 +4,7 @@
 -- (null before 2023-06-18). half_life_weeks: metric 3. country_reach: metric 4.
 -- censored: charting in the first or last week of the data window (metric 2 flags).
 -- merged_work: one of the 6 merged-work titles, every run, every list (c).
+-- first_week_charted: the run's first charted week (metric 2), for the sensitivity split.
 with run_hours as (
     select
         title_key,
@@ -29,6 +30,7 @@ select
     h.half_life_status,
     c.country_reach,
     v.runtime_normalized_views as week_one_views,
+    w.first_week_charted,
     (w.charting_in_first_week or w.charting_in_last_week) as censored,
     f1.show_title in (
         'Dhamaka', 'Noise', 'Aftermath', 'Dragon', 'Kingdom', 'The Mummy'

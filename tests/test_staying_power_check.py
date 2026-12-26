@@ -27,7 +27,7 @@ COLS = [
     "censored",
     "merged_work",
 ]
-EXTRA_COLS = ["peak_hours", "total_hours", "country_reach", "week_one_views"]
+EXTRA_COLS = ["peak_hours", "total_hours", "country_reach", "week_one_views", "first_week_charted"]
 
 
 def golden_runs() -> list[dict]:

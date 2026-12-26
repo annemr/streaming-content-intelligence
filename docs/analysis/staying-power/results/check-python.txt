@@ -13,8 +13,10 @@ q07_half_life_status: 16 rows, MATCH
 q08_sensitivity_censored: 4 rows, MATCH
 q09_half_life_subset: 8 rows, MATCH
 q10_weeks_by_list: 4 rows, MATCH
-q11_half_life_top: 28 rows, MATCH
+q11_half_life_top: 32 rows, MATCH
 q12_conclusion_shares: 4 rows, MATCH
+q13_sensitivity_period_spearman: 16 rows, MATCH
+q14_sensitivity_period_bins: 40 rows, MATCH
 x01_independent_base: MATCH
 x02_merged_names: ['Aftermath', 'Dhamaka', 'Dragon', 'Kingdom', 'Noise', 'The Mummy', 'The Reunion']; not in the excluded list: ['The Reunion']; listed but without a difference: [] (FINDING, reported, not a failure)
 ALL RECOMPUTED NUMBERS MATCH
