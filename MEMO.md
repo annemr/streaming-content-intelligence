@@ -4,8 +4,8 @@
 
 ## In short
 - **Big launches last longer.** In all four lists, the top fifth of runs by hours in their first charted week stayed in the Top 10 for a median of 4 to 5 weeks; the bottom fifth stayed 1 to 2.
-- **But they fade slightly faster.** Half-life falls as hours in the first charted week rise (Spearman ρ −0.16 to −0.18).
-- **New releases and catalog titles differ.** A first charted week predicts weeks charted much less for catalog films (ρ 0.23 and 0.44) than for new-release films (0.72 and 0.71).
+- **But they fade slightly faster.** Half-life falls as hours in the first charted week rise (Spearman ρ −0.12 to −0.18).
+- **New releases and catalog titles differ.** A first charted week predicts weeks charted less for catalog titles than for new releases, in every list and every sensitivity check. Under the main rule, the gap is largest for English films (ρ 0.23 against 0.72).
 - **Decay picks different winners.** Half-life's top set shares at most one run with any volume metric, in every list.
 
 ## How I tested it
@@ -19,9 +19,11 @@ I used Netflix's public global Top 10, weeks ending 2021-07-04 to 2026-12-06, in
 
 **Correction (2026-12-23).** My first version tested drop-outs after June 2023 against the #10 title's hours. But from the week ending 2023-06-18, Netflix ranks by views, so a longer title can leave the chart with more hours than #10. I now compare views from that week on. 237 of 4,056 runs changed half-life status, and the half-life correlation moved from −0.11 to −0.19 to −0.16 to −0.18. The weeks-charted results did not change.
 
+**Update (2026-12-24).** 54 TV runs whose runtime changed between weeks, or was 0, can't use the views test, so their half-life is now unknown. The half-life correlation is now −0.12 to −0.18.
+
 **Possible explanations, not tested here:** big launches may start far enough above the rest of the chart to stay on it while they fade; word of mouth may spread more slowly across countries for non-English TV.
 
-**Limits:** only titles that reached a global Top 10; a series with several seasons counts once per season; about half the runs have a half-life (42% to 53% per list), and those had higher median hours in their first charted week in every list; these are correlations, not causes.
+**Limits:** only titles that reached a global Top 10; a series with several seasons counts once per season; about half the runs have a half-life (41% to 53% per list), and those had higher median hours in their first charted week in every list; these are correlations, not causes. I count a drop-out from a list ranked by views as a half-life only when the run's runtime is the same in every week, because only then does a fall to half in views mean a fall to half in hours: 54 of 399 such runs, all TV, failed that check and have no half-life.
 
 **Sources:** full results and figures in `docs/analysis/staying-power-results.md`, and new releases against catalog titles in `docs/analysis/release-cohorts-results.md`; every number traces to a saved query output in `docs/analysis/staying-power/results/`; the dashboard runs with `make dashboard`.
 

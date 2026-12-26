@@ -50,13 +50,14 @@ select
     cast(half_life_status as varchar) as half_life_status,
     cast(country_reach as bigint) as country_reach,
     cast(week_one_views as bigint) as week_one_views,
+    cast(first_week_charted as date) as first_week_charted,
     cast(censored as boolean) as censored,
     cast(merged_work as boolean) as merged_work
 from (values
 {rows}
 ) as t (list, title_key, season_key, show_title, week_one_hours, weeks_charted,
     half_life_weeks, half_life_status, censored, merged_work, peak_hours, total_hours,
-    country_reach, week_one_views)
+    country_reach, week_one_views, first_week_charted)
 """
 
 

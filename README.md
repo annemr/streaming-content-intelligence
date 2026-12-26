@@ -7,8 +7,8 @@ Built with Apache Iceberg, Trino, dbt, Dagster, DataJunction, Streamlit, Garage 
 **Result:** don't judge a title by its first charted week alone.
 
 - Across 4,056 runs in Netflix's global Top 10 from 2021-07-04 to 2026-12-06, the top fifth by hours in the first charted week stayed for a median of 4 to 5 weeks, and the bottom fifth for 1 to 2.
-- Big launches fade slightly faster: among the runs with a half-life (42% to 53% per list), half-life against hours in the first charted week has Spearman ρ −0.16 to −0.18.
-- New releases and catalog titles differ. A first charted week predicts weeks charted much less for catalog films (ρ 0.23 and 0.44) than for new-release films (0.72 and 0.71).
+- Big launches fade slightly faster: among the runs with a half-life (41% to 53% per list), half-life against hours in the first charted week has Spearman ρ −0.12 to −0.18.
+- New releases and catalog titles differ. A first charted week predicts weeks charted less for catalog titles than for new releases, in every list and every sensitivity check. Under the main rule, the gap is largest for English films (ρ 0.23 against 0.72).
 
 A run's first charted week is its first week in the global Top 10, which may come long after the title's release. Full results and method: [MEMO.md](MEMO.md); new releases against catalog titles: [docs/analysis/release-cohorts-results.md](docs/analysis/release-cohorts-results.md).
 

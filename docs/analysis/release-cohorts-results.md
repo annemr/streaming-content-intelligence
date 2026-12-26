@@ -119,11 +119,45 @@ Within each list and group, runs are split into fifths by hours in the first cha
 | TV (Non-English) | catalog | 4 | 9 | 2 | 2 to 3 | 11.1% |
 | TV (Non-English) | catalog | 5 | 9 | 3 | 3 to 6 | 11.1% |
 
+## Sensitivity
+
+Report only. Both tables cover the runs D compares (new releases and catalog titles).
+
+**The new-release boundary.** New release: the first charted week is in the IMDb start year only (catalog: 1 or more years after); in the start year or the year after (the main rule, as above); or up to 2 years after (catalog: 3 or more). Source: `docs/analysis/release-cohorts/queries/d05_sensitivity_definition.sql`.
+
+|  | List | Runs, new / catalog | ρ new release | ρ catalog | Mean weeks, new / catalog | One week only, new / catalog |
+|---|---|---|---|---|---|---|
+| 1 same year | Films (English) | 408 / 552 | 0.750 | 0.258 | 3.11 / 2.22 | 20.1% / 52.7% |
+| 1 same year | Films (Non-English) | 755 / 267 | 0.692 | 0.644 | 2.67 / 1.84 | 24.0% / 53.6% |
+| 1 same year | TV (English) | 411 / 90 | 0.693 | 0.350 | 2.86 / 3.09 | 32.4% / 40.0% |
+| 1 same year | TV (Non-English) | 541 / 76 | 0.387 | 0.242 | 3.37 / 4.32 | 21.6% / 22.4% |
+| 2 main: gap 0 or 1 | Films (English) | 501 / 459 | 0.717 | 0.228 | 2.99 / 2.17 | 24.6% / 54.5% |
+| 2 main: gap 0 or 1 | Films (Non-English) | 926 / 96 | 0.713 | 0.442 | 2.54 / 1.61 | 28.4% / 63.5% |
+| 2 main: gap 0 or 1 | TV (English) | 434 / 67 | 0.680 | 0.336 | 2.83 / 3.31 | 32.9% / 38.8% |
+| 2 main: gap 0 or 1 | TV (Non-English) | 570 / 47 | 0.391 | 0.064 | 3.42 / 4.23 | 21.8% / 21.3% |
+| 3 up to 2 years | Films (English) | 547 / 413 | 0.697 | 0.232 | 2.92 / 2.17 | 27.2% / 54.2% |
+| 3 up to 2 years | Films (Non-English) | 950 / 72 | 0.706 | 0.551 | 2.52 / 1.58 | 29.5% / 61.1% |
+| 3 up to 2 years | TV (English) | 448 / 53 | 0.668 | 0.335 | 2.88 / 3.02 | 32.8% / 41.5% |
+| 3 up to 2 years | TV (Non-English) | 587 / 30 | 0.390 | -0.043 | 3.39 / 5.30 | 22.1% / 13.3% |
+
+**When the run first charted.** Before the week ending 2023-06-18, when the lists were ranked by hours, or from it, when they were ranked by views; a run that started before the switch and charted past it counts as before. Main rule. Source: `docs/analysis/release-cohorts/queries/d06_sensitivity_period.sql`.
+
+|  | List | Runs, new / catalog | ρ new release | ρ catalog | Mean weeks, new / catalog | One week only, new / catalog |
+|---|---|---|---|---|---|---|
+| before 2023-06-18 | Films (English) | 200 / 202 | 0.684 | 0.197 | 3.02 / 2.80 | 21.0% / 43.1% |
+| before 2023-06-18 | Films (Non-English) | 315 / 48 | 0.715 | 0.299 | 2.80 / 1.79 | 25.7% / 52.1% |
+| before 2023-06-18 | TV (English) | 133 / 24 | 0.676 | 0.203 | 3.11 / 4.50 | 33.8% / 33.3% |
+| before 2023-06-18 | TV (Non-English) | 170 / 22 | 0.390 | -0.149 | 3.98 / 5.82 | 26.5% / 13.6% |
+| from 2023-06-18 | Films (English) | 301 / 257 | 0.738 | 0.260 | 2.97 / 1.68 | 26.9% / 63.4% |
+| from 2023-06-18 | Films (Non-English) | 611 / 48 | 0.707 | 0.602 | 2.41 / 1.44 | 29.8% / 75.0% |
+| from 2023-06-18 | TV (English) | 301 / 43 | 0.707 | 0.397 | 2.71 / 2.65 | 32.6% / 41.9% |
+| from 2023-06-18 | TV (Non-English) | 400 / 25 | 0.395 | 0.335 | 3.19 / 2.84 | 19.8% / 28.0% |
+
 ## Conclusion: new releases against catalog titles
 
-I predicted that a title's first charted week would predict staying power more strongly for new releases than for catalog titles. That held in all four lists. Spearman ρ between first-charted-week hours and weeks charted was 0.72 and 0.71 for new-release films against 0.23 and 0.44 for catalog films, 0.68 against 0.34 for English TV, and 0.39 against 0.06 for non-English TV.
+I predicted that a title's first charted week would predict staying power more strongly for new releases than for catalog titles. That held in all four lists. Spearman ρ between first-charted-week hours and weeks charted was 0.72 and 0.71 for new-release films against 0.23 and 0.44 for catalog films, 0.68 against 0.34 for English TV, and 0.39 against 0.06 for non-English TV. For non-English films the gap is smaller and less stable: across the sensitivity checks, catalog ρ ranges from 0.30 to 0.64 against 0.69 to 0.72 for new releases.
 
-I also predicted that catalog titles would stay on the chart for fewer weeks. That held for films: catalog films stayed a median of 1 week against 2 for new releases, and 54% and 64% of them charted for one week only, against 25% and 28%. Even the catalog films with the biggest first charted weeks stayed a median of 2 weeks, half as long as the biggest new releases (4 weeks), though their first weeks were much smaller (about 10.6M to 42.8M hours against 33.1M to 148.7M for English films), and 21% to 35% of them left after one week. For TV, the prediction is not supported: catalog first seasons had the same median (2 weeks) as new releases and a higher mean (3.31 and 4.23 against 2.83 and 3.42), though these groups are small (67 and 47 runs). In English TV, catalog seasons did chart for one week only more often (39% against 33%).
+I also predicted that catalog titles would stay on the chart for fewer weeks. That held for films: catalog films stayed a median of 1 week against 2 for new releases, and 54% and 64% of them charted for one week only, against 25% and 28%. Even the catalog films with the biggest first charted weeks stayed a median of 2 weeks, half as long as the biggest new releases (4 weeks), though their first weeks were much smaller (about 10.6M to 42.8M hours against 33.1M to 148.7M for English films), and 21% to 35% of them left after one week. For TV, the prediction is not supported: catalog first seasons had the same median (2 weeks) as new releases. Their higher mean (3.31 and 4.23 against 2.83 and 3.42) does not hold for runs that first charted from the week ending 2023-06-18, and the groups are small (67 and 47 runs).
 
 What I would tell a content team: a big first charted week says much less about a catalog film than about a new release, so judge the two separately.
 

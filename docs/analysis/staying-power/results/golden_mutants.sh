@@ -40,4 +40,15 @@ mutant m8-peak-is-total $Q/q06_metric_pairs.sql "cast(peak_hours as double) as v
 mutant m9-ties-not-counted $Q/q11_half_life_top.sql "count(*) as runs" "count(distinct list) as runs"
 # 10. Half-life status filter dropped in the conclusion shares.
 mutant m10-shares-no-status-filter $Q/q12_conclusion_shares.sql "count_if(half_life_status in ('reached', 'dropout')) as with_half_life" "count(half_life_weeks) as with_half_life"
+# Sensitivity split by first charted week (q13, q14), added 2026-12-24.
+# 11. The switch week counted as before (<=).
+mutant m11-q13-switch-week-before $Q/q13_sensitivity_period_spearman.sql "i.first_week_charted < date '2023-06-18'" "i.first_week_charted <= date '2023-06-18'"
+# 12. The split one week early.
+mutant m12-q13-split-one-week-early $Q/q13_sensitivity_period_spearman.sql "i.first_week_charted < date '2023-06-18'" "i.first_week_charted < date '2023-06-11'"
+# 13. Half-life status filter dropped in the split.
+mutant m13-q13-no-status-filter $Q/q13_sensitivity_period_spearman.sql "    where half_life_status in ('reached', 'dropout')" "    where true"
+# 14. The switch week counted as before in the bins.
+mutant m14-q14-switch-week-before $Q/q14_sensitivity_period_bins.sql "i.first_week_charted < date '2023-06-18'" "i.first_week_charted <= date '2023-06-18'"
+# 15. Fifths over the whole list, not within each side of the switch.
+mutant m15-q14-bins-whole-list $Q/q14_sensitivity_period_bins.sql "partition by first_charted, list order by week_one_hours" "partition by list order by week_one_hours"
 git status --short -- analysis $Q

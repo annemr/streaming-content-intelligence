@@ -1,0 +1,44 @@
+# query: docs/analysis/staying-power/queries/q14_sensitivity_period_bins.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-24
+first_charted	list	bin	n	week_one_hours_min	week_one_hours_max	weeks_median
+before 2023-06-18	Films (English)	1	89	3200000	6450000	1.0
+before 2023-06-18	Films (English)	2	88	6480000	8350000	2.0
+before 2023-06-18	Films (English)	3	89	8360000	11470000	2.0
+before 2023-06-18	Films (English)	4	88	11630000	21090000	2.0
+before 2023-06-18	Films (English)	5	88	21270000	148720000	4.0
+before 2023-06-18	Films (Non-English)	1	81	1120000	2380000	1.0
+before 2023-06-18	Films (Non-English)	2	80	2400000	3430000	1.0
+before 2023-06-18	Films (Non-English)	3	81	3440000	5990000	2.0
+before 2023-06-18	Films (Non-English)	4	80	6030000	10710000	2.0
+before 2023-06-18	Films (Non-English)	5	80	10880000	75860000	4.0
+before 2023-06-18	TV (English)	1	61	7910000	14160000	1.0
+before 2023-06-18	TV (English)	2	62	14180000	18680000	2.0
+before 2023-06-18	TV (English)	3	59	18710000	24150000	2.0
+before 2023-06-18	TV (English)	4	61	24290000	44370000	3.0
+before 2023-06-18	TV (English)	5	60	45090000	341230000	5.0
+before 2023-06-18	TV (Non-English)	1	51	5420000	9090000	2.0
+before 2023-06-18	TV (Non-English)	2	51	9100000	11130000	2.0
+before 2023-06-18	TV (Non-English)	3	51	11170000	14790000	2.0
+before 2023-06-18	TV (Non-English)	4	51	14870000	22060000	3.0
+before 2023-06-18	TV (Non-English)	5	51	22230000	201910000	5.0
+from 2023-06-18	Films (English)	1	135	2600000	5700000	1.0
+from 2023-06-18	Films (English)	2	141	5800000	7500000	1.0
+from 2023-06-18	Films (English)	3	127	7600000	10100000	1.0
+from 2023-06-18	Films (English)	4	130	10200000	16800000	2.0
+from 2023-06-18	Films (English)	5	133	16900000	98700000	4.0
+from 2023-06-18	Films (Non-English)	1	168	700000	2300000	1.0
+from 2023-06-18	Films (Non-English)	2	140	2400000	3300000	1.0
+from 2023-06-18	Films (Non-English)	3	146	3400000	5300000	2.0
+from 2023-06-18	Films (Non-English)	4	150	5400000	9900000	2.0
+from 2023-06-18	Films (Non-English)	5	149	10000000	70900000	4.0
+from 2023-06-18	TV (English)	1	138	900000	5400000	1.0
+from 2023-06-18	TV (English)	2	127	5500000	9500000	1.0
+from 2023-06-18	TV (English)	3	133	9600000	16100000	2.0
+from 2023-06-18	TV (English)	4	133	16300000	32300000	2.0
+from 2023-06-18	TV (English)	5	131	33000000	284200000	5.0
+from 2023-06-18	TV (Non-English)	1	115	800000	5000000	2.0
+from 2023-06-18	TV (Non-English)	2	115	5100000	8600000	2.0
+from 2023-06-18	TV (Non-English)	3	114	8700000	13200000	2.0
+from 2023-06-18	TV (Non-English)	4	115	13300000	21500000	3.0
+from 2023-06-18	TV (Non-English)	5	114	21900000	487600000	4.0

@@ -137,6 +137,55 @@ def by_list(rows: list[dict]) -> dict[str, list[dict]]:
     return dict(sorted(out.items()))
 
 
+def q1_correlations(included: list[dict]) -> tuple[list[tuple], list[tuple]]:
+    """q03 and q04 rows: per list, week-one hours against each staying-power measure."""
+    q3, q4 = [], []
+    for lst, rs in by_list(included).items():
+        for staying in ("half_life_weeks", "weeks_charted"):
+            sub = [
+                r
+                for r in rs
+                if r["week_one_hours"] is not None
+                and r[staying] is not None
+                and (staying != "half_life_weeks" or r["half_life_status"] in HAS_HALF_LIFE)
+            ]
+            if not sub:
+                continue
+            x = [r["week_one_hours"] for r in sub]
+            y = [r[staying] for r in sub]
+            q3.append((lst, staying, len(sub), spearman(x, y)))
+            if len(sub) >= 2:
+                q4.append((lst, staying, len(sub), kendall_tau_b(x, y)))
+    return q3, q4
+
+
+def q1_bins(included: list[dict]) -> list[tuple]:
+    """q05 rows: per list, quintile bins by week-one hours (competition rank, ascending)."""
+    q5 = []
+    for lst, rs in by_list(included).items():
+        rs = [r for r in rs if r["week_one_hours"] is not None]
+        n = len(rs)
+        bins = defaultdict(list)
+        for r in rs:
+            rank_asc = 1 + sum(1 for o in rs if o["week_one_hours"] < r["week_one_hours"])
+            bins[math.floor(5 * (rank_asc - 1) / n) + 1].append(r)
+        for b, members in sorted(bins.items()):
+            hrs = [m["week_one_hours"] for m in members]
+            q5.append(
+                (lst, b, len(members), min(hrs), max(hrs))
+                + quartiles([m["weeks_charted"] for m in members])
+            )
+    return q5
+
+
+# The week ending 2023-06-18: the first list ranked by views. ISO dates compare as text.
+SWITCH = "2023-06-18"
+
+
+def first_charted(r: dict) -> str:
+    return "before 2023-06-18" if str(r["first_week_charted"]) < SWITCH else "from 2023-06-18"
+
+
 def compute(runs: list[dict]) -> dict[str, list[tuple]]:
     included = [r for r in runs if not r["censored"] and not r["merged_work"]]
     res: dict[str, list[tuple]] = {}
@@ -160,40 +209,15 @@ def compute(runs: list[dict]) -> dict[str, list[tuple]]:
             merged[(r["show_title"], r["list"])][1] += r["censored"]
     res["q02_merged_runs"] = [(t, lst, n, c) for (t, lst), (n, c) in sorted(merged.items())]
 
-    q3, q4 = [], []
-    for lst, rs in by_list(included).items():
-        for staying in ("half_life_weeks", "weeks_charted"):
-            sub = [
-                r
-                for r in rs
-                if r["week_one_hours"] is not None
-                and r[staying] is not None
-                and (staying != "half_life_weeks" or r["half_life_status"] in HAS_HALF_LIFE)
-            ]
-            if not sub:
-                continue
-            x = [r["week_one_hours"] for r in sub]
-            y = [r[staying] for r in sub]
-            q3.append((lst, staying, len(sub), spearman(x, y)))
-            if len(sub) >= 2:
-                q4.append((lst, staying, len(sub), kendall_tau_b(x, y)))
-    res["q03_q1_spearman"], res["q04_q1_kendall"] = q3, q4
+    res["q03_q1_spearman"], res["q04_q1_kendall"] = q1_correlations(included)
+    res["q05_q1_bins"] = q1_bins(included)
 
-    q5 = []
-    for lst, rs in by_list(included).items():
-        rs = [r for r in rs if r["week_one_hours"] is not None]
-        n = len(rs)
-        bins = defaultdict(list)
-        for r in rs:
-            rank_asc = 1 + sum(1 for o in rs if o["week_one_hours"] < r["week_one_hours"])
-            bins[math.floor(5 * (rank_asc - 1) / n) + 1].append(r)
-        for b, members in sorted(bins.items()):
-            hrs = [m["week_one_hours"] for m in members]
-            q5.append(
-                (lst, b, len(members), min(hrs), max(hrs))
-                + quartiles([m["weeks_charted"] for m in members])
-            )
-    res["q05_q1_bins"] = q5
+    # q13, q14: q03 (Spearman only) and q05 (median only) within each side of the switch.
+    res["q13_sensitivity_period_spearman"], res["q14_sensitivity_period_bins"] = [], []
+    for side in ("before 2023-06-18", "from 2023-06-18"):
+        part = [r for r in included if first_charted(r) == side]
+        res["q13_sensitivity_period_spearman"] += [(side, *r) for r in q1_correlations(part)[0]]
+        res["q14_sensitivity_period_bins"] += [(side, *r[:5], r[6]) for r in q1_bins(part)]
 
     q6 = []
     for lst, rs in by_list(included).items():

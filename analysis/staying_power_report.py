@@ -110,7 +110,7 @@ def main() -> int:
         "- **Sections:** Q1 staying power vs first-charted-week hours; Q2 how the metric changes "
         "the "
         "ranking; survivor-bias handling; weeks charted per list (prediction 3); runs with a "
-        "half-life and one-week runs; checks; "
+        "half-life and one-week runs; sensitivity; checks; "
         "open items; conclusion.\n"
         "- **Reproduce:** `uv run python -m analysis.staying_power` (queries), "
         "`uv run python -m analysis.staying_power_check` (independent recomputation: all numbers "
@@ -386,6 +386,53 @@ def main() -> int:
                 for r in saved("q12_conclusion_shares")
             ],
         )
+        + "\n"
+    )
+
+    s.append("## Sensitivity\n")
+    s.append(
+        "Report only. Q1 split by when the run first charted: before the week ending 2023-06-18, "
+        "when the lists were ranked by hours, or from it, when they were ranked by views. A run "
+        "that started before the switch and charted past it counts as before. Sources: "
+        f"`{Q}/q13_sensitivity_period_spearman.sql`, `{Q}/q14_sensitivity_period_bins.sql` "
+        "(fifths within each side and list, as in Q1).\n"
+    )
+    q13 = {
+        (r["first_charted"], r["list"], r["staying"]): r
+        for r in saved("q13_sensitivity_period_spearman")
+    }
+    q14 = {
+        (r["first_charted"], r["list"], r["bin"]): r for r in saved("q14_sensitivity_period_bins")
+    }
+    sides = list(dict.fromkeys(k[0] for k in q13))
+    sens_lists = list(dict.fromkeys(k[1] for k in q13))
+    s.append(
+        table(
+            [
+                "First charted",
+                "List",
+                "Runs",
+                "ρ weeks charted",
+                "Runs with a half-life",
+                "ρ half-life",
+                "Median weeks, bottom fifth",
+                "Median weeks, top fifth",
+            ],
+            [
+                [
+                    side,
+                    lst,
+                    f"{q13[(side, lst, 'weeks_charted')]['n']:,}",
+                    f3(q13[(side, lst, "weeks_charted")]["spearman_rho"]),
+                    f"{q13[(side, lst, 'half_life_weeks')]['n']:,}",
+                    f3(q13[(side, lst, "half_life_weeks")]["spearman_rho"]),
+                    g(q14[(side, lst, 1)]["weeks_median"]),
+                    g(q14[(side, lst, 5)]["weeks_median"]),
+                ]
+                for side in sides
+                for lst in sens_lists
+            ],
+        )  # fmt: skip
         + "\n"
     )
 

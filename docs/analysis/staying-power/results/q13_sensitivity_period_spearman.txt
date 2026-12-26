@@ -1,0 +1,20 @@
+# query: docs/analysis/staying-power/queries/q13_sensitivity_period_spearman.sql
+# data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
+# run: 2026-12-24
+first_charted	list	staying	n	spearman_rho
+before 2023-06-18	Films (English)	half_life_weeks	206	-0.136566060566031
+before 2023-06-18	Films (English)	weeks_charted	442	0.46678035932015205
+before 2023-06-18	Films (Non-English)	half_life_weeks	235	-0.2234485874482328
+before 2023-06-18	Films (Non-English)	weeks_charted	402	0.6821518372697197
+before 2023-06-18	TV (English)	half_life_weeks	141	-0.19735741369952242
+before 2023-06-18	TV (English)	weeks_charted	303	0.6653634841445835
+before 2023-06-18	TV (Non-English)	half_life_weeks	122	-0.1570358412312647
+before 2023-06-18	TV (Non-English)	weeks_charted	255	0.3451285701241343
+from 2023-06-18	Films (English)	half_life_weeks	261	-0.22819178893068182
+from 2023-06-18	Films (English)	weeks_charted	666	0.6042812489336572
+from 2023-06-18	Films (Non-English)	half_life_weeks	382	-0.1526432213538233
+from 2023-06-18	Films (Non-English)	weeks_charted	753	0.7180168784282208
+from 2023-06-18	TV (English)	half_life_weeks	256	-0.12394560517824636
+from 2023-06-18	TV (English)	weeks_charted	662	0.7039938443136947
+from 2023-06-18	TV (Non-English)	half_life_weeks	276	-0.11828893475893655
+from 2023-06-18	TV (Non-English)	weeks_charted	573	0.41890625234169493

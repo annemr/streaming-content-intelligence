@@ -35,7 +35,14 @@ QUERY_DIR = ROOT / "docs" / "analysis" / "release-cohorts" / "queries"
 OUT_DIR = ROOT / "docs" / "analysis" / "release-cohorts" / "results"
 EXPORT = ROOT / "data" / "release-cohorts" / "runs.tsv"
 
-QUERIES = ["d01_population", "d02_weeks_by_cohort", "d03_spearman", "d04_bins"]
+QUERIES = [
+    "d01_population",
+    "d02_weeks_by_cohort",
+    "d03_spearman",
+    "d04_bins",
+    "d05_sensitivity_definition",
+    "d06_sensitivity_period",
+]
 
 COHORTS = r"""
 select

@@ -10,11 +10,11 @@ Films (Non-English)	dropout	207
 Films (Non-English)	dropout_unknown	151
 Films (Non-English)	reached	410
 Films (Non-English)	too_few_weeks	387
-TV (English)	dropout	97
-TV (English)	dropout_unknown	175
+TV (English)	dropout	80
+TV (English)	dropout_unknown	192
 TV (English)	reached	317
 TV (English)	too_few_weeks	376
-TV (Non-English)	dropout	145
-TV (Non-English)	dropout_unknown	199
+TV (Non-English)	dropout	108
+TV (Non-English)	dropout_unknown	236
 TV (Non-English)	reached	290
 TV (Non-English)	too_few_weeks	194

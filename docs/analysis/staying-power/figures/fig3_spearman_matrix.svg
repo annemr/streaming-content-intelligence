@@ -122,24 +122,24 @@
 <g><title>First-charted-week hours vs Weeks charted: rho 0.699, n = 965</title><rect x='151' y='559' width='44' height='44' rx='3' fill='#5885c0'/>
 <text x='173.0' y='585.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.70</text></g>
 <text x='144.0' y='631.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Half-life</text>
-<g><title>First-charted-week hours vs Half-life: rho -0.159, n = 414</title><rect x='151' y='605' width='44' height='44' rx='3' fill='#efd4d4'/>
-<text x='173.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.16</text></g>
-<g><title>Weeks charted vs Half-life: rho 0.030, n = 414</title><rect x='197' y='605' width='44' height='44' rx='3' fill='#e8eaed'/>
-<text x='219.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.03</text></g>
+<g><title>First-charted-week hours vs Half-life: rho -0.137, n = 397</title><rect x='151' y='605' width='44' height='44' rx='3' fill='#efd8d8'/>
+<text x='173.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.14</text></g>
+<g><title>Weeks charted vs Half-life: rho 0.023, n = 397</title><rect x='197' y='605' width='44' height='44' rx='3' fill='#eaebed'/>
+<text x='219.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.02</text></g>
 <text x='144.0' y='677.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Peak hours</text>
 <g><title>First-charted-week hours vs Peak hours: rho 0.961, n = 965</title><rect x='151' y='651' width='44' height='44' rx='3' fill='#1f5daf'/>
 <text x='173.0' y='677.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.96</text></g>
 <g><title>Weeks charted vs Peak hours: rho 0.784, n = 965</title><rect x='197' y='651' width='44' height='44' rx='3' fill='#4678ba'/>
 <text x='219.0' y='677.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.78</text></g>
-<g><title>Half-life vs Peak hours: rho -0.171, n = 414</title><rect x='243' y='651' width='44' height='44' rx='3' fill='#eed2d2'/>
+<g><title>Half-life vs Peak hours: rho -0.167, n = 397</title><rect x='243' y='651' width='44' height='44' rx='3' fill='#eed3d3'/>
 <text x='265.0' y='677.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.17</text></g>
 <text x='144.0' y='723.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Total hours</text>
 <g><title>First-charted-week hours vs Total hours: rho 0.913, n = 965</title><rect x='151' y='697' width='44' height='44' rx='3' fill='#2a64b2'/>
 <text x='173.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.91</text></g>
 <g><title>Weeks charted vs Total hours: rho 0.901, n = 965</title><rect x='197' y='697' width='44' height='44' rx='3' fill='#2c66b3'/>
 <text x='219.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.90</text></g>
-<g><title>Half-life vs Total hours: rho -0.054, n = 414</title><rect x='243' y='697' width='44' height='44' rx='3' fill='#efe6e6'/>
-<text x='265.0' y='723.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.05</text></g>
+<g><title>Half-life vs Total hours: rho -0.062, n = 397</title><rect x='243' y='697' width='44' height='44' rx='3' fill='#efe4e5'/>
+<text x='265.0' y='723.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.06</text></g>
 <g><title>Peak hours vs Total hours: rho 0.968, n = 965</title><rect x='289' y='697' width='44' height='44' rx='3' fill='#1e5cae'/>
 <text x='311.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.97</text></g>
 <text x='144.0' y='769.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Country reach</text>
@@ -147,8 +147,8 @@
 <text x='173.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.75</text></g>
 <g><title>Weeks charted vs Country reach: rho 0.780, n = 965</title><rect x='197' y='743' width='44' height='44' rx='3' fill='#4778bb'/>
 <text x='219.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.78</text></g>
-<g><title>Half-life vs Country reach: rho -0.176, n = 414</title><rect x='243' y='743' width='44' height='44' rx='3' fill='#eed1d1'/>
-<text x='265.0' y='769.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.18</text></g>
+<g><title>Half-life vs Country reach: rho -0.152, n = 397</title><rect x='243' y='743' width='44' height='44' rx='3' fill='#efd5d6'/>
+<text x='265.0' y='769.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.15</text></g>
 <g><title>Peak hours vs Country reach: rho 0.799, n = 965</title><rect x='289' y='743' width='44' height='44' rx='3' fill='#4276b9'/>
 <text x='311.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.80</text></g>
 <g><title>Total hours vs Country reach: rho 0.821, n = 965</title><rect x='335' y='743' width='44' height='44' rx='3' fill='#3e72b8'/>
@@ -158,8 +158,8 @@
 <text x='173.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.71</text></g>
 <g><title>Weeks charted vs First-charted-week views: rho 0.629, n = 662</title><rect x='197' y='789' width='44' height='44' rx='3' fill='#678fc5'/>
 <text x='219.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.63</text></g>
-<g><title>Half-life vs First-charted-week views: rho -0.222, n = 273</title><rect x='243' y='789' width='44' height='44' rx='3' fill='#eec9ca'/>
-<text x='265.0' y='815.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.22</text></g>
+<g><title>Half-life vs First-charted-week views: rho -0.182, n = 256</title><rect x='243' y='789' width='44' height='44' rx='3' fill='#eed0d0'/>
+<text x='265.0' y='815.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.18</text></g>
 <g><title>Peak hours vs First-charted-week views: rho 0.675, n = 662</title><rect x='289' y='789' width='44' height='44' rx='3' fill='#5d88c2'/>
 <text x='311.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.67</text></g>
 <g><title>Total hours vs First-charted-week views: rho 0.675, n = 662</title><rect x='335' y='789' width='44' height='44' rx='3' fill='#5d88c2'/>
@@ -178,24 +178,24 @@
 <g><title>First-charted-week hours vs Weeks charted: rho 0.405, n = 828</title><rect x='653' y='559' width='44' height='44' rx='3' fill='#97b1d4'/>
 <text x='675.0' y='585.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.41</text></g>
 <text x='646.0' y='631.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Half-life</text>
-<g><title>First-charted-week hours vs Half-life: rho -0.178, n = 435</title><rect x='653' y='605' width='44' height='44' rx='3' fill='#eed1d1'/>
-<text x='675.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.18</text></g>
-<g><title>Weeks charted vs Half-life: rho 0.132, n = 435</title><rect x='699' y='605' width='44' height='44' rx='3' fill='#d2dbe6'/>
-<text x='721.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.13</text></g>
+<g><title>First-charted-week hours vs Half-life: rho -0.117, n = 398</title><rect x='653' y='605' width='44' height='44' rx='3' fill='#efdbdb'/>
+<text x='675.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.12</text></g>
+<g><title>Weeks charted vs Half-life: rho 0.045, n = 398</title><rect x='699' y='605' width='44' height='44' rx='3' fill='#e5e8ec'/>
+<text x='721.0' y='631.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.04</text></g>
 <text x='646.0' y='677.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Peak hours</text>
 <g><title>First-charted-week hours vs Peak hours: rho 0.846, n = 828</title><rect x='653' y='651' width='44' height='44' rx='3' fill='#386eb6'/>
 <text x='675.0' y='677.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.85</text></g>
 <g><title>Weeks charted vs Peak hours: rho 0.684, n = 828</title><rect x='699' y='651' width='44' height='44' rx='3' fill='#5b87c1'/>
 <text x='721.0' y='677.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.68</text></g>
-<g><title>Half-life vs Peak hours: rho -0.121, n = 435</title><rect x='745' y='651' width='44' height='44' rx='3' fill='#efdbdb'/>
-<text x='767.0' y='677.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.12</text></g>
+<g><title>Half-life vs Peak hours: rho -0.140, n = 398</title><rect x='745' y='651' width='44' height='44' rx='3' fill='#efd7d7'/>
+<text x='767.0' y='677.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.14</text></g>
 <text x='646.0' y='723.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Total hours</text>
 <g><title>First-charted-week hours vs Total hours: rho 0.707, n = 828</title><rect x='653' y='697' width='44' height='44' rx='3' fill='#5684c0'/>
 <text x='675.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.71</text></g>
 <g><title>Weeks charted vs Total hours: rho 0.881, n = 828</title><rect x='699' y='697' width='44' height='44' rx='3' fill='#3169b4'/>
 <text x='721.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.88</text></g>
-<g><title>Half-life vs Total hours: rho 0.073, n = 435</title><rect x='745' y='697' width='44' height='44' rx='3' fill='#dfe4ea'/>
-<text x='767.0' y='723.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.07</text></g>
+<g><title>Half-life vs Total hours: rho 0.007, n = 398</title><rect x='745' y='697' width='44' height='44' rx='3' fill='#edeeef'/>
+<text x='767.0' y='723.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.01</text></g>
 <g><title>Peak hours vs Total hours: rho 0.927, n = 828</title><rect x='791' y='697' width='44' height='44' rx='3' fill='#2762b1'/>
 <text x='813.0' y='723.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.93</text></g>
 <text x='646.0' y='769.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Country reach</text>
@@ -203,8 +203,8 @@
 <text x='675.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.61</text></g>
 <g><title>Weeks charted vs Country reach: rho 0.648, n = 828</title><rect x='699' y='743' width='44' height='44' rx='3' fill='#638dc4'/>
 <text x='721.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.65</text></g>
-<g><title>Half-life vs Country reach: rho -0.239, n = 435</title><rect x='745' y='743' width='44' height='44' rx='3' fill='#eec7c7'/>
-<text x='767.0' y='769.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.24</text></g>
+<g><title>Half-life vs Country reach: rho -0.263, n = 398</title><rect x='745' y='743' width='44' height='44' rx='3' fill='#eec3c3'/>
+<text x='767.0' y='769.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.26</text></g>
 <g><title>Peak hours vs Country reach: rho 0.729, n = 828</title><rect x='791' y='743' width='44' height='44' rx='3' fill='#5280be'/>
 <text x='813.0' y='769.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.73</text></g>
 <g><title>Total hours vs Country reach: rho 0.722, n = 828</title><rect x='837' y='743' width='44' height='44' rx='3' fill='#5381bf'/>
@@ -214,7 +214,7 @@
 <text x='675.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.71</text></g>
 <g><title>Weeks charted vs First-charted-week views: rho 0.593, n = 573</title><rect x='699' y='789' width='44' height='44' rx='3' fill='#6f95c7'/>
 <text x='721.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.59</text></g>
-<g><title>Half-life vs First-charted-week views: rho -0.094, n = 313</title><rect x='745' y='789' width='44' height='44' rx='3' fill='#efdfdf'/>
+<g><title>Half-life vs First-charted-week views: rho -0.092, n = 276</title><rect x='745' y='789' width='44' height='44' rx='3' fill='#efdfdf'/>
 <text x='767.0' y='815.0' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >-0.09</text></g>
 <g><title>Peak hours vs First-charted-week views: rho 0.639, n = 573</title><rect x='791' y='789' width='44' height='44' rx='3' fill='#658ec4'/>
 <text x='813.0' y='815.0' font-size='11' fill='#ffffff' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0.64</text></g>

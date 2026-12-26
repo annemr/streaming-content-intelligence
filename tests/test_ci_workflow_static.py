@@ -57,9 +57,15 @@ def test_job_runs_make_check_and_needs_trino_only_when_dbt_files_change():
         assert forbidden not in "\n".join(runs), forbidden
 
 
-def test_the_dbt_change_step_diffs_only_dbt_files_against_the_pr_base():
+def test_the_dbt_change_step_diffs_the_dbt_build_paths_against_the_pr_base():
+    """The dbt build runs when dbt/ or what it depends on changes: matching/, ingestion/,
+    infra/, orchestration/ and the Makefile (decided 2026-12-24); exactly those paths."""
     steps = {s.get("id"): s for s in _steps(_load())}
-    assert 'git diff --name-only "$BASE_SHA...$HEAD_SHA" -- dbt/' in steps["dbt"]["run"]
+    run = " ".join(steps["dbt"]["run"].replace("\\\n", " ").split())
+    prefix = 'git diff --name-only "$BASE_SHA...$HEAD_SHA" -- '
+    assert prefix in run
+    paths = run.split(prefix, 1)[1].split(" |", 1)[0].split()
+    assert paths == ["dbt/", "matching/", "ingestion/", "infra/", "orchestration/", "Makefile"]
     assert steps["dbt"]["env"]["BASE_SHA"] == "${{ github.event.pull_request.base.sha }}"
     assert steps["dbt"]["env"]["HEAD_SHA"] == "${{ github.event.pull_request.head.sha }}"
 

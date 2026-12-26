@@ -6,7 +6,7 @@ Films (English)	half_life_weeks	467	-0.12506599385622133
 Films (English)	weeks_charted	1108	0.43805601371077724
 Films (Non-English)	half_life_weeks	617	-0.12639668887386252
 Films (Non-English)	weeks_charted	1155	0.5676758548906395
-TV (English)	half_life_weeks	414	-0.10880982027052842
+TV (English)	half_life_weeks	397	-0.09363370230429345
 TV (English)	weeks_charted	965	0.5613152432467379
-TV (Non-English)	half_life_weeks	435	-0.11939484370048593
+TV (Non-English)	half_life_weeks	398	-0.0762777794489525
 TV (Non-English)	weeks_charted	828	0.3097637303428866
