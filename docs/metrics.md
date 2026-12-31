@@ -38,6 +38,7 @@
 
 ## Shared rules
 - **Lists.** Every metric is computed per Netflix list (category: Films or TV, English or Non-English), never across lists.
+- **Works.** Decided 2026-12-31. A run key (title, content type, language group, season) can hold two works with the same title. In the global Top 10, a new work starts in a week where Netflix's `cumulative_weeks_in_top_10` is 1 and the key charted in an earlier week; work 1 keeps the season key, a later work gets its own (`work_season_key`, `dbt/macros/marts.sql`), and `work_number` says which. In the country lists, each country's weeks of a key split into stretches where that country's count is 1 (in one week, a row whose count goes on comes before a row at 1). A stretch goes to the global work that most recently started by the stretch's first week (work 1 if none had). If that work already owns an earlier stretch in the same country, the stretch is a country-only work: `work_number` NULL, its own season key, part of no global run. A key that never charted globally keeps its key. Golden rows: `tests/integration/golden_metrics.py`, case 8.
 - **Week.** Monday to Sunday, ending `week_end`.
 - **Data window.** The first and last weeks of the global Top 10 in the data: today 2021-07-04 and 2026-11-29.
 - **Ranks.**
@@ -107,7 +108,7 @@
    - **Exit week ending on or after 2023-06-18 (ranked by views):** let V be the run's highest `weekly_views` (missing if any of the run's weeks has no views, as every week before 2023-06-18 does) and R10v the views of the rank-10 row in the exit week. If R10v ≤ V / 2, and the run's `runtime_hours` is present, above 0 and the same in every one of its weeks: `half_life_weeks` = e, status `dropout`.
    - Otherwise, or if R10, R10v or V is missing: null, status `dropout_unknown`.
    - **Why:** the drop-out test infers that the run's own value fell to half or below from the rank-10 value. That holds only in the quantity the list was ranked by. In a views-ranked week, a title with fewer views than rank 10 can still have more hours than rank 10, if its runtime is longer.
-   - **Why the runtime check:** the half-life is in hours, and the views test shows that views fell to half. Views are hours ÷ runtime, so views falling to half means hours fell to half only when the runtime stays the same. A TV season's runtime grows when episodes are added during the run. A runtime of 0 means the views are not hours ÷ runtime. Added 2026-12-24; in the published window (to 2026-12-06), 54 of 399 views drop-outs fail the check (49 with a runtime that varies, 5 with runtime 0 in every week), all TV, and become `dropout_unknown`.
+   - **Why the runtime check:** the half-life is in hours, and the views test shows that views fell to half. Views are hours ÷ runtime, so views falling to half means hours fell to half only when the runtime stays the same. A TV season's runtime grows when episodes are added during the run. A runtime of 0 means the views are not hours ÷ runtime. Added 2026-12-24; in the published window (to 2026-12-06), 53 of 398 views drop-outs fail the check (48 with a runtime that varies, 5 with runtime 0 in every week; 54 of 399 before the works split of 2026-12-31), all TV, and become `dropout_unknown`.
    - **The switch:** Netflix's lists are "ranked by views" from the lists published 2023-06-20, for the week ending 2023-06-18 (https://about.netflix.com/en/news/top-10-week-of-june-12-chris-hemsworths-extraction-2-is-the-weeks-most). In the data every list is ordered by hours through the week ending 2023-06-11, and by views from 2023-06-18.
 
 ## 4. Country reach
@@ -123,6 +124,7 @@
 **Definition.**
 - **Grain.** One row per (title_key, season_key) found in `fct_title_week_country_rank` or `fct_title_week_global`.
 - **Value.** `country_reach` is the number of distinct `country_iso2` in which the run appears in the country lists, at any rank and in any week. A run that is only in the global list has 0.
+- **Works.** A run's country rows are the stretches assigned to its work ("Works" in the shared rules). A country-only work is its own key in the country fact and adds nothing to a global run's reach.
 - **Display.** `countries_listed` is the number of rows in `dim_country` (94 today), shown as "n of 94".
 
 ## 5. Catalog share
@@ -154,7 +156,7 @@ here means an old title by its IMDb start year; it is unrelated to metric 5, cat
 
 | Choice | Rule |
 |---|---|
-| Population | the staying-power included runs: not charting in the first or last week of the window, not one of the 6 merged-work titles |
+| Population | the staying-power included runs: not charting in the first or last week of the window (a name with two works is two runs, see "Works") |
 | Unit | one run (title_key, season_key) in its list |
 | Year compared | year of the run's first charted week against the matched title's IMDb start year |
 | Groups, in order | unmatched (no IMDb match or no start year); later TV season; before start (first charted week in an earlier year); new release (same year or the next); catalog (2 or more years later) |

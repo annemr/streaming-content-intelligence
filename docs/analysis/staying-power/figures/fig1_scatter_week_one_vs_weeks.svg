@@ -4,7 +4,7 @@
 <rect width='926' height='704' fill='#ffffff'/>
 <text x='56.0' y='26.0' font-size='16' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >First-charted-week hours vs weeks charted, one dot per run</text>
 <text x='56.0' y='46.0' font-size='12' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Included runs (not censored, not merged-work titles). First-charted-week hours, log scale. Dots 35% opaque: darker = overlap.</text>
-<text x='56.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (English)  (n = 1108)</text>
+<text x='56.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (English)  (n = 1112)</text>
 <line x1='56.0' y1='344.0' x2='456.0' y2='344.0' stroke='#e3e3e3' />
 <text x='50.0' y='348.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
 <line x1='56.0' y1='325.2' x2='456.0' y2='325.2' stroke='#e3e3e3' />
@@ -489,6 +489,8 @@
 <circle cx='243.3' cy='340.2' r='3'/>
 <circle cx='212.5' cy='340.2' r='3'/>
 <circle cx='189.3' cy='340.2' r='3'/>
+<circle cx='206.0' cy='340.2' r='3'/>
+<circle cx='234.5' cy='340.2' r='3'/>
 <circle cx='188.3' cy='336.5' r='3'/>
 <circle cx='223.6' cy='336.5' r='3'/>
 <circle cx='279.9' cy='336.5' r='3'/>
@@ -816,6 +818,8 @@
 <circle cx='188.9' cy='340.2' r='3'/>
 <circle cx='199.5' cy='336.5' r='3'/>
 <circle cx='274.5' cy='336.5' r='3'/>
+<circle cx='249.5' cy='340.2' r='3'/>
+<circle cx='271.3' cy='336.5' r='3'/>
 <circle cx='200.4' cy='336.5' r='3'/>
 <circle cx='209.7' cy='340.2' r='3'/>
 <circle cx='196.8' cy='332.7' r='3'/>
@@ -1155,7 +1159,7 @@
 <text x='256.9' y='88.0' font-size='11' fill='#191919' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >KPop Demon Hunters (69)</text>
 <text x='256.0' y='374.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >First-charted-week hours (log scale)</text>
 <text x='16.0' y='214.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 16 214.0)'>Weeks charted</text>
-<text x='506.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (Non-English)  (n = 1155)</text>
+<text x='506.0' y='76.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (Non-English)  (n = 1163)</text>
 <line x1='506.0' y1='344.0' x2='906.0' y2='344.0' stroke='#e3e3e3' />
 <text x='500.0' y='348.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
 <line x1='506.0' y1='325.2' x2='906.0' y2='325.2' stroke='#e3e3e3' />
@@ -1905,6 +1909,8 @@
 <circle cx='686.1' cy='317.6' r='3'/>
 <circle cx='602.3' cy='340.2' r='3'/>
 <circle cx='718.6' cy='332.7' r='3'/>
+<circle cx='646.8' cy='332.7' r='3'/>
+<circle cx='583.3' cy='336.5' r='3'/>
 <circle cx='679.4' cy='328.9' r='3'/>
 <circle cx='702.3' cy='328.9' r='3'/>
 <circle cx='680.0' cy='336.5' r='3'/>
@@ -1984,6 +1990,8 @@
 <circle cx='604.5' cy='340.2' r='3'/>
 <circle cx='633.2' cy='336.5' r='3'/>
 <circle cx='721.5' cy='328.9' r='3'/>
+<circle cx='609.6' cy='340.2' r='3'/>
+<circle cx='634.4' cy='332.7' r='3'/>
 <circle cx='679.7' cy='336.5' r='3'/>
 <circle cx='638.9' cy='340.2' r='3'/>
 <circle cx='653.7' cy='332.7' r='3'/>
@@ -2057,6 +2065,8 @@
 <circle cx='669.9' cy='332.7' r='3'/>
 <circle cx='610.6' cy='340.2' r='3'/>
 <circle cx='637.8' cy='332.7' r='3'/>
+<circle cx='656.8' cy='336.5' r='3'/>
+<circle cx='662.5' cy='332.7' r='3'/>
 <circle cx='610.6' cy='336.5' r='3'/>
 <circle cx='661.8' cy='336.5' r='3'/>
 <circle cx='691.2' cy='332.7' r='3'/>
@@ -2300,6 +2310,8 @@
 <circle cx='610.6' cy='340.2' r='3'/>
 <circle cx='612.4' cy='340.2' r='3'/>
 <circle cx='644.0' cy='340.2' r='3'/>
+<circle cx='661.0' cy='336.5' r='3'/>
+<circle cx='670.8' cy='336.5' r='3'/>
 <circle cx='682.2' cy='332.7' r='3'/>
 <circle cx='679.9' cy='332.7' r='3'/>
 <circle cx='635.2' cy='336.5' r='3'/>
@@ -2351,7 +2363,7 @@
 </g>
 <text x='706.0' y='374.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >First-charted-week hours (log scale)</text>
 <text x='466.0' y='214.0' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' transform='rotate(-90 466 214.0)'>Weeks charted</text>
-<text x='56.0' y='386.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (English)  (n = 965)</text>
+<text x='56.0' y='386.0' font-size='13' fill='#191919' text-anchor='start' font-weight='600' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (English)  (n = 966)</text>
 <line x1='56.0' y1='654.0' x2='456.0' y2='654.0' stroke='#e3e3e3' />
 <text x='50.0' y='658.0' font-size='10' fill='#666666' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >0</text>
 <line x1='56.0' y1='635.2' x2='456.0' y2='635.2' stroke='#e3e3e3' />
@@ -3017,7 +3029,8 @@
 <circle cx='222.7' cy='650.2' r='3'/>
 <circle cx='213.1' cy='646.5' r='3'/>
 <circle cx='133.3' cy='650.2' r='3'/>
-<circle cx='243.1' cy='646.5' r='3'/>
+<circle cx='173.9' cy='650.2' r='3'/>
+<circle cx='243.1' cy='650.2' r='3'/>
 <circle cx='243.3' cy='650.2' r='3'/>
 <circle cx='209.0' cy='650.2' r='3'/>
 <circle cx='250.8' cy='650.2' r='3'/>

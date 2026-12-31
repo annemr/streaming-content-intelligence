@@ -10,9 +10,9 @@ from analysis.staying_power import header_common
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "docs" / "analysis" / "staying-power" / "results"
-# The run date (UTC) of the saved results: the half-life correction rerun, on the window
-# of the first run.
-RUN_DATE = "2026-12-24"
+# The run date (UTC) of the saved results: the rerun on the pinned schema after the works split,
+# on the window of the first run.
+RUN_DATE = "2026-12-31"
 
 
 def header(path: Path) -> list[str]:

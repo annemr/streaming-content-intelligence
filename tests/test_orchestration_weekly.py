@@ -153,6 +153,7 @@ def wrapper(tmp_path, monkeypatch):
     monkeypatch.setattr(weekly, "load_env", lambda: {"DAGSTER_HOME": str(tmp_path)})
     monkeypatch.setattr(weekly, "_wait_for_docker", lambda log: True)
     monkeypatch.setattr(weekly, "_trino_up", lambda env: True)
+    monkeypatch.setattr(weekly, "current_branch", lambda: "main")
     sent = []
 
     def fake_send(body, env):
@@ -161,6 +162,35 @@ def wrapper(tmp_path, monkeypatch):
 
     monkeypatch.setattr(alert, "send", fake_send)
     return (lambda argv=(): weekly.main(list(argv))), sent
+
+
+def test_a_branch_other_than_main_skips_without_running_or_alerting(wrapper, monkeypatch, tmp_path):
+    run, sent = wrapper
+    monkeypatch.setattr(weekly, "current_branch", lambda: "merged-works-check")
+
+    def must_not_wait(log):
+        raise AssertionError("the refresh went past the branch check")
+
+    monkeypatch.setattr(weekly, "_wait_for_docker", must_not_wait)
+    assert run() == 4
+    assert sent == []
+    (log,) = (tmp_path / "logs").glob("*.log")
+    assert "skipped: the folder is on branch merged-works-check, not main" in log.read_text()
+
+
+def test_a_detached_head_skips(wrapper, monkeypatch):
+    run, sent = wrapper
+    monkeypatch.setattr(weekly, "current_branch", lambda: "HEAD")
+    assert run() == 4
+    assert sent == []
+
+
+def test_current_branch_reads_git(tmp_path, monkeypatch):
+    import subprocess
+
+    subprocess.run(["git", "init", "-q", "-b", "side", str(tmp_path)], check=True)
+    monkeypatch.setattr(weekly, "ROOT", tmp_path)
+    assert weekly.current_branch() == "side"
 
 
 def test_docker_down_alerts(wrapper, monkeypatch):

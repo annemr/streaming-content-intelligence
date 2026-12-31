@@ -8,7 +8,7 @@ rerun never drops or rewrites it.
 
 from __future__ import annotations
 
-from analysis.staying_power import MERGED_WORK_TITLES, OUT_DIR, ROOT
+from analysis.staying_power import OUT_DIR, ROOT
 from analysis.staying_power_figures import LISTS, METRIC_LABEL, saved
 
 DOC = ROOT / "docs" / "analysis" / "staying-power-results.md"
@@ -58,13 +58,6 @@ def tie_sentences(rows: list[dict]) -> str:
     return " ".join(out)
 
 
-def sensitivity_summary() -> dict[str, str]:
-    """The summary line of x04 (analysis.staying_power_check --also-exclude)."""
-    text = (OUT_DIR / "x04-sensitivity-reunion.txt").read_text(encoding="utf-8")
-    line = next(ln for ln in text.splitlines() if ln.startswith("summary: "))
-    return dict(kv.split("=", 1) for kv in line.removeprefix("summary: ").split())
-
-
 def mutant_counts() -> tuple[int, int]:
     text = (OUT_DIR / "golden_mutants.txt").read_text(encoding="utf-8").splitlines()
     run = [ln for ln in text if ln.startswith("== m") and "NOT RUN" not in ln]
@@ -91,10 +84,8 @@ def main() -> int:
     diff_later = [r for r in diff if r["direction"] == "in later load only"]
     diff_earlier = [r for r in diff if r["direction"] == "in earlier load only"]
     differences = sum(r["difference_rows"] for r in saved("x02_merged_names"))
-    extra_titles = sorted(
-        {r["show_title"] for r in saved("x02_merged_names")} - set(MERGED_WORK_TITLES)
-    )
-    sens = sensitivity_summary()
+    difference_titles = sorted({r["show_title"] for r in saved("x02_merged_names")})
+    merged_runs = saved("q02_merged_runs")
     mutants, mutants_failed = mutant_counts()
 
     s = []
@@ -123,6 +114,9 @@ def main() -> int:
         f"- **Data:** global Top 10 from {win['first_week']} to {win['last_week']}, "
         f"{win['weeks']} weeks, {win['rows_']:,} rows (`{Q}/x05_window.sql`). This includes the "
         "week the weekly refresh added.\n"
+        "- **Pinned:** every query reads only `iceberg.analysis_pinned`, a one-time copy of the "
+        "inputs with an Iceberg tag on every table, so a later refresh cannot change these "
+        "numbers (`analysis/pinned.py`).\n"
         f"- **Queries:** one file per table in `{Q}/`. Each reads `runs` (`runs.sql`) and "
         "`included` (runs neither censored nor merged-work).\n"
         f"- **Outputs:** `{M}/<query>.txt`, each with its query file, data window "
@@ -150,10 +144,13 @@ def main() -> int:
     )
     s.append(
         "Merged-work runs excluded: "
-        + "; ".join(
-            f"{r['show_title']} ({r['list']}, {r['runs']} run)" for r in saved("q02_merged_runs")
+        + (
+            "; ".join(f"{r['show_title']} ({r['list']}, {r['runs']} run)" for r in merged_runs)
+            if merged_runs
+            else "none. A name that covers two works is split into two runs where Netflix's "
+            'running count restarts at 1 (`docs/metrics.md`, "Works")'
         )
-        + ". None of them is censored.\n"
+        + ".\n"
     )
 
     s.append("## Q1. Staying power vs first-charted-week hours\n")
@@ -278,13 +275,12 @@ def main() -> int:
         f"- **Censoring.** Runs charting in the first week ({win['first_week']}) or the last "
         f"week ({win['last_week']}) of the data window are excluded from every table except "
         "the sensitivity table below. Their weeks charted is a lower bound.\n"
-        "- **Merged-work titles.** The 6 titles in `docs/limitations.md` are excluded in every "
-        "list.\n"
+        "- **Works sharing a name.** Split into separate runs where Netflix's running count "
+        "restarts at 1, so no title is excluded for it (`docs/limitations.md`).\n"
     )
     s.append(
         f"### Sensitivity: Q1 with censored runs included\n\nSource: "
-        f"`{Q}/q08_sensitivity_censored.sql`. Weeks charted; merged-work titles still "
-        "excluded.\n"
+        f"`{Q}/q08_sensitivity_censored.sql`. Weeks charted.\n"
     )
     s.append(
         table(
@@ -456,39 +452,29 @@ def main() -> int:
 
     s.append("## Open items\n")
     r_weeks = ", ".join(str(r["week_end"]) for r in reunion)
-    r_runtimes = " and ".join(f"{r['runtime_hours']:g}" for r in reunion)
-    r_netflix = sorted({r["netflix_running_count"] for r in reunion})
+    r_netflix = ", ".join(str(r["netflix_running_count"]) for r in reunion)
+    r_charted = " and ".join(str(r["weeks_charted"]) for r in reunion)
     later_n = sum(r["rows_"] for r in diff_later)
     earlier_n = sum(r["rows_"] for r in diff_earlier)
     by_cat = "; ".join(f"{r['category']} {r['rows_']}" for r in diff_later)
-    changed = ", ".join(
-        f"{k} {v}"
-        for k, v in sens.items()
-        if k.startswith("q") and k != "q06_top10_count_changes" and v != "0"
-    )
     s.append(
-        f'1. **A 7th merged-work candidate, "The Reunion" (TV English).**\n'
-        f"   - Titles whose running count differs from the recomputed one: "
-        f"{len(MERGED_WORK_TITLES) + len(extra_titles)} ({differences} rows); not in the "
-        f"excluded list: {', '.join(extra_titles)} (`{Q}/x02_merged_names.sql`).\n"
-        f'   - "The Reunion" charted in the weeks {r_weeks}, with runtimes {r_runtimes}. '
-        f"Netflix's running count: {', '.join(map(str, r_netflix))} "
+        "1. **Names that covered two works (corrected 2026-12-31).**\n"
+        "   - Seven names each covered two works. They are now split where Netflix's running "
+        "count restarts at 1, and every result above is on the split runs "
+        "(`docs/analysis/merged-works-correction.md`).\n"
+        "   - Check: rows where Netflix's running count differs from the recomputed one: "
+        f"{differences}"
+        + (f" ({', '.join(difference_titles)})" if difference_titles else "")
+        + f" (`{Q}/x02_merged_names.sql`).\n"
+        f'   - "The Reunion" (TV English) charted in the weeks {r_weeks}; Netflix\'s running '
+        f"count: {r_netflix}. It is now {len(reunion)} runs, of {r_charted} weeks charted "
         f"(`{Q}/x07_reunion_rows.sql`).\n"
-        f"   - It is one included run ({reunion[0]['weeks_charted']} weeks charted, half-life "
-        f"status {reunion[0]['half_life_status']}).\n"
-        "   - With it also excluded: the largest change in any correlation is "
-        f"{sens['max_abs_correlation_change']}; top-10 counts that change: "
-        f"{sens['q06_top10_count_changes']}; rows that change per output: {changed} "
-        f"(`{M}/x04-sensitivity-reunion.txt`).\n"
-        "   - The results above follow choice c (the 6 titles).\n"
-        "   - **Kept:** the 6-title exclusion chosen before the analysis; the "
-        "sensitivity result is reported beside it.\n"
         "2. **Past weeks differ between two downloads of Netflix's Top 10 file.**\n"
         "   - Weeks up to 2026-11-29, compared between the earlier load and the one the "
         f"weekly refresh added: {later_n} rows are only in the later load ({by_cat}), "
         f"and {earlier_n} only in the earlier one (`{Q}/x06_load_diff.sql`).\n"
         "   - Staging reads the latest load. An earlier measurement, on the metric build's "
-        f"data, found 11 running-count differences; today's data has {differences}.\n"
+        f"data, found 11 running-count differences; after the split there are {differences}.\n"
         "   - **Not done:** reconciling past weeks across downloads is future work "
         "(`docs/limitations.md`).\n"
     )

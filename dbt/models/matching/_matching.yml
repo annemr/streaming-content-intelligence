@@ -19,7 +19,7 @@ sources:
     # them, so they never run against the previous output.
     config:
       tags: [matcher_output]
-    schema: "{{ target.schema if var('use_fixtures', false) else 'matching' }}"
+    schema: "{{ target.schema if var('use_fixtures', false) else var('matching_schema') }}"
     tables:
       - name: title_match
         description: >

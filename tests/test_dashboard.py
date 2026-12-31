@@ -139,9 +139,14 @@ def test_findings_page_reads_only_saved_analysis_outputs(fake, monkeypatch):
     numbers = [e for e in at.expander if e.label == "Numbers"]
     assert numbers and not numbers[0].proto.expanded
     assert len(numbers[0].dataframe) == 4
-    # The Spearman table carries the saved q03 value for Films (English), weeks charted.
+    # The Spearman table carries the saved q03 value for Films (English), weeks charted:
+    # 0.5592 in docs/analysis/staying-power/results/q03_q1_spearman.txt since the works split
+    # (2026-12-31; was 0.561), to 3 decimals.
     q3 = numbers[0].dataframe[0].value
-    assert q3.loc[q3["list"] == "Films (English)", "weeks_charted"].item() == 0.561
+    assert q3.loc[q3["list"] == "Films (English)", "weeks_charted"].item() == 0.559
+    # Each figure has a plain caption: no file path or "Source:" line.
+    assert all("Source" not in c.value and "/" not in c.value[:60] for c in at.caption[:3])
+    assert len([c for c in at.caption if c.value.startswith(("Each ", "The tick"))]) == 3
     # The window caption is there, and the analysis window ends 2026-12-06.
     assert any(
         c.value == "From the saved analysis, weeks ending 2021-07-04 to 2026-12-06."
@@ -279,3 +284,18 @@ def test_ties_are_ordered_by_name_not_by_hidden_key():
 def test_chart_labels_never_merge_two_runs():
     labels = ui.unique_labels(pd.Series(["Dhamaka", "Dhamaka", "Noise"]))
     assert list(labels) == ["Dhamaka", "Dhamaka (2)", "Noise"]
+
+
+def test_findings_figures_are_the_dark_copies_without_a_box_or_source_line():
+    for name in ("fig2_weeks_by_quintile", "fig3_spearman_matrix", "fig4_weeks_by_list"):
+        svg = Path(data.findings_figure(name)).read_text()
+        assert "/dashboard/" in data.findings_figure(name).replace("\\", "/")
+        assert "<rect width=" not in svg  # no full-size background box
+        assert "Source:" not in svg
+
+
+def test_dashboard_uses_the_dark_theme():
+    import tomllib
+
+    config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
+    assert config["theme"]["base"] == "dark"

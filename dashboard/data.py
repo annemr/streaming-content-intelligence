@@ -20,7 +20,8 @@ from semantic.datajunction import NS, Client
 
 ROOT = Path(__file__).resolve().parent.parent
 FINDINGS_TSV = ROOT / "docs" / "analysis" / "staying-power" / "results"
-FINDINGS_FIGURES = ROOT / "docs" / "analysis" / "staying-power" / "figures"
+# The dashboard shows the dark copies of the figures (analysis.staying_power_figures --dashboard).
+FINDINGS_FIGURES = ROOT / "docs" / "analysis" / "staying-power" / "figures" / "dashboard"
 
 # The Trino user names the caller in Trino's query log (the spot checks use their own).
 TRINO_USER = os.environ.get("DASHBOARD_TRINO_USER", "dashboard")

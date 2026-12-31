@@ -555,7 +555,261 @@ WEEKLY_HOURS = {
     ],
 }
 
+
+# ---------------------------------------------------------------------------------------------
+# 8. Works (written before the split code). Global: a key's weeks split into works where
+#    Netflix's running count is 1 in a week after the key's first week. Work 1 keeps the season
+#    key; work n > 1 gets sip_key('work', season key, n).
+#    Country (rule decided 2026-12-31, rows added before its code): each country's weeks of a key
+#    split into stretches at that country's own restarts (in one week, a row whose count goes on
+#    comes before a row at 1, then the better rank). A stretch goes to the global work that most
+#    recently started by the stretch's first week (work 1 if none has started yet). If that work
+#    already owns an earlier stretch in the same country, the stretch is a country-only work:
+#    work_number NULL, key sip_key('country work', season key, country, stretch), no global run.
+#    A key that never charts globally keeps its season key. Inputs are staging rows; the key
+#    strings are computed here from the key definitions in dbt/macros/marts.sql.
+# ---------------------------------------------------------------------------------------------
+def _sip(*parts) -> str:
+    from hashlib import md5
+
+    return md5(chr(31).join("" if p is None else str(p) for p in parts).encode()).hexdigest()
+
+
+def _title(show, ctype, lang):
+    return _sip("top10", show, ctype, lang)
+
+
+def _season(title_key, season):
+    return _sip(title_key, "n/a") if season is None else _sip("season", title_key, season)
+
+
+def _work(season_key, n):
+    return season_key if n == 1 else _sip("work", season_key, n)
+
+
+def _country_work(season_key, country, stretch):
+    """A country-only work: a country stretch whose global work already owns an earlier stretch."""
+    return _sip("country work", season_key, country, stretch)
+
+
+def sg(week, category, rank, show, ctype, lang, cum, season=None):
+    """A stg_netflix_top10_global row (the columns the fact table reads)."""
+    return {"week": week, "category": category, "weekly_rank": rank, "show_title": show,
+            "content_type": ctype, "language_group": lang, "season_title": season,
+            "weekly_hours_viewed": 1 * M, "runtime_hours": None, "weekly_views": None,
+            "cumulative_weeks_in_top_10": cum}  # fmt: skip
+
+
+def sc(country, week, rank, show, ctype, cum, season=None):
+    """A stg_netflix_top10_countries row."""
+    return {"country_iso2": country, "week": week,
+            "category": "Films" if ctype == "film" else "TV", "weekly_rank": rank,
+            "show_title": show, "content_type": ctype, "season_title": season,
+            "cumulative_weeks_in_top_10": cum}  # fmt: skip
+
+
+ALPHA = _title("Alpha", "film", "English")
+ECHO = _title("Echo", "tv", "English")
+_A = _season(ALPHA, None)
+_E1, _E2 = _season(ECHO, "Echo: Season 1"), _season(ECHO, "Echo: Season 2")
+_B = _season(_title("Beta", "film", "English"), None)
+_G = _season(_title("Gamma", "film", "English"), None)
+_D = _season(_title("Delta", "film", "English"), None)
+_F = _season(_title("Foxtrot", "film", "English"), None)
+HOTEL = _title("Hotel", "film", "English")
+_H = _season(HOTEL, None)
+INDIA = _title("India", "film", None)  # country lists only: no language group
+_I = _season(INDIA, None)
+
+WORKS = {
+    "given": {
+        "stg_netflix_top10_global": [
+            # Alpha: one restart (count 1 again in W5) -> works 1, 1, 2, 2.
+            sg(W1, FILM_EN, 1, "Alpha", "film", "English", 1),
+            sg(W2, FILM_EN, 1, "Alpha", "film", "English", 2),
+            sg(W5, FILM_EN, 1, "Alpha", "film", "English", 1),
+            sg(W6, FILM_EN, 1, "Alpha", "film", "English", 2),
+            # Beta: two restarts (W3, W7) -> works 1, 2, 2, 3.
+            sg(W1, FILM_EN, 2, "Beta", "film", "English", 1),
+            sg(W3, FILM_EN, 2, "Beta", "film", "English", 1),
+            sg(W4, FILM_EN, 2, "Beta", "film", "English", 2),
+            sg(W7, FILM_EN, 2, "Beta", "film", "English", 1),
+            # Gamma: a gap with the count going on (3 in W6) -> one work.
+            sg(W1, FILM_EN, 3, "Gamma", "film", "English", 1),
+            sg(W2, FILM_EN, 3, "Gamma", "film", "English", 2),
+            sg(W6, FILM_EN, 3, "Gamma", "film", "English", 3),
+            # Delta: first week in the data has count 5 (charted before the data); 1 in W4 is a
+            # restart -> works 1, 1, 2.
+            sg(W1, FILM_EN, 4, "Delta", "film", "English", 5),
+            sg(W2, FILM_EN, 4, "Delta", "film", "English", 6),
+            sg(W4, FILM_EN, 4, "Delta", "film", "English", 1),
+            # Foxtrot: a missing count is not a restart -> one work.
+            sg(W1, FILM_EN, 5, "Foxtrot", "film", "English", 1),
+            sg(W2, FILM_EN, 5, "Foxtrot", "film", "English", None),
+            # Hotel: one work, first global week W3.
+            sg(W3, FILM_EN, 6, "Hotel", "film", "English", 1),
+            sg(W4, FILM_EN, 6, "Hotel", "film", "English", 2),
+            # Echo: two seasons each starting at 1 are two season keys, not a restart.
+            sg(W1, TV_EN, 1, "Echo", "tv", "English", 1, "Echo: Season 1"),
+            sg(W3, TV_EN, 1, "Echo", "tv", "English", 1, "Echo: Season 2"),
+        ],
+        "stg_netflix_top10_countries": [
+            # AA: Alpha with the country's count restarting in W5 -> works 1, 1, 2, 2.
+            sc("AA", W1, 1, "Alpha", "film", 1),
+            sc("AA", W2, 1, "Alpha", "film", 2),
+            sc("AA", W5, 1, "Alpha", "film", 1),
+            sc("AA", W6, 1, "Alpha", "film", 2),
+            # BB: the older work charts again in W7, after the newer one charted globally (W5);
+            # the country's count goes on (2), so it stays work 1.
+            sc("BB", W1, 1, "Alpha", "film", 1),
+            sc("BB", W7, 1, "Alpha", "film", 2),
+            # CC: restart in W5, then the count goes on in W8 -> works 1, 2, 2.
+            sc("CC", W1, 1, "Alpha", "film", 1),
+            sc("CC", W5, 1, "Alpha", "film", 1),
+            sc("CC", W8, 1, "Alpha", "film", 2),
+            # DD: a gap with the count going on -> work 1 both weeks.
+            sc("DD", W1, 1, "Alpha", "film", 1),
+            sc("DD", W6, 1, "Alpha", "film", 2),
+            # EE: both works in the same country week (W5): the newer at rank 1 with count 1, the
+            # older at rank 2 with its count going on (3). Within a week the continuing row comes
+            # first, so the older stays work 1 and the newer is work 2, whatever the ranks.
+            sc("EE", W1, 1, "Alpha", "film", 1),
+            sc("EE", W2, 1, "Alpha", "film", 2),
+            sc("EE", W5, 1, "Alpha", "film", 1),
+            sc("EE", W5, 2, "Alpha", "film", 3),
+            # FF: two stretches start together (W1, counts 1 and 1; the better rank first). Both
+            # start before Alpha's work 2 (W5), so both would be work 1; work 1 already owns the
+            # first, so the second is a country-only work.
+            sc("FF", W1, 2, "Alpha", "film", 1),
+            sc("FF", W1, 3, "Alpha", "film", 1),
+            # GG (like Noise): the country charts only the newer work. Its one stretch starts in W5,
+            # when global work 2 has started -> work 2.
+            sc("GG", W5, 1, "Alpha", "film", 1),
+            sc("GG", W6, 1, "Alpha", "film", 2),
+            # HH (like The Killer): Gamma is one work globally; the country's count restarts in W3.
+            # Stretch 2 would be work 1 again, which owns stretch 1 -> a country-only work.
+            sc("HH", W1, 1, "Gamma", "film", 1),
+            sc("HH", W2, 1, "Gamma", "film", 2),
+            sc("HH", W3, 1, "Gamma", "film", 1),
+            sc("HH", W6, 1, "Gamma", "film", 2),
+            # JJ: Beta's three global works start W1, W3, W7; the country's stretches start W2, W4,
+            # W8 -> works 1, 2, 3.
+            sc("JJ", W2, 1, "Beta", "film", 1),
+            sc("JJ", W4, 1, "Beta", "film", 1),
+            sc("JJ", W8, 1, "Beta", "film", 1),
+            # MM: Hotel charts in the country (W1) before its first global week (W3): no global work
+            # has started by then, so the stretch goes to work 1.
+            sc("MM", W1, 1, "Hotel", "film", 1),
+            sc("MM", W2, 1, "Hotel", "film", 2),
+            # NN: India never charts globally: its stretches keep the key's own season key
+            # (work 1), as before the split; they count toward no global run either way.
+            sc("NN", W1, 1, "India", "film", 1),
+            sc("NN", W3, 1, "India", "film", 1),
+            # AA: Echo seasons, each from 1, stay work 1 of their own season key.
+            sc("AA", W1, 1, "Echo", "tv", 1, "Echo: Season 1"),
+            sc("AA", W3, 1, "Echo", "tv", 1, "Echo: Season 2"),
+        ],
+        "int_top10_title_keys": [
+            {
+                "show_title": "Alpha",
+                "content_type": "film",
+                "title_key": ALPHA,
+                "is_resolved_key": True,
+            },
+            {
+                "show_title": "Echo",
+                "content_type": "tv",
+                "title_key": ECHO,
+                "is_resolved_key": True,
+            },
+            {
+                "show_title": "Beta",
+                "content_type": "film",
+                "title_key": _title("Beta", "film", "English"),
+                "is_resolved_key": True,
+            },
+            {
+                "show_title": "Gamma",
+                "content_type": "film",
+                "title_key": _title("Gamma", "film", "English"),
+                "is_resolved_key": True,
+            },
+            {
+                "show_title": "Hotel",
+                "content_type": "film",
+                "title_key": HOTEL,
+                "is_resolved_key": True,
+            },
+            {
+                "show_title": "India",
+                "content_type": "film",
+                "title_key": INDIA,
+                "is_resolved_key": True,
+            },
+        ],  # fmt: skip
+    },
+    # (show_title, week_end, work_number, season_key)
+    "expect_global": [
+        ("Alpha", W1, 1, _A),
+        ("Alpha", W2, 1, _A),
+        ("Alpha", W5, 2, _work(_A, 2)),
+        ("Alpha", W6, 2, _work(_A, 2)),
+        ("Beta", W1, 1, _B),
+        ("Beta", W3, 2, _work(_B, 2)),
+        ("Beta", W4, 2, _work(_B, 2)),
+        ("Beta", W7, 3, _work(_B, 3)),
+        ("Gamma", W1, 1, _G),
+        ("Gamma", W2, 1, _G),
+        ("Gamma", W6, 1, _G),
+        ("Delta", W1, 1, _D),
+        ("Delta", W2, 1, _D),
+        ("Delta", W4, 2, _work(_D, 2)),
+        ("Foxtrot", W1, 1, _F),
+        ("Foxtrot", W2, 1, _F),
+        ("Hotel", W3, 1, _H),
+        ("Hotel", W4, 1, _H),
+        ("Echo", W1, 1, _E1),
+        ("Echo", W3, 1, _E2),
+    ],  # fmt: skip
+    # (country_iso2, show_title, week_end, work_number, season_key)
+    "expect_country": [
+        ("AA", "Alpha", W1, 1, _A),
+        ("AA", "Alpha", W2, 1, _A),
+        ("AA", "Alpha", W5, 2, _work(_A, 2)),
+        ("AA", "Alpha", W6, 2, _work(_A, 2)),
+        ("BB", "Alpha", W1, 1, _A),
+        ("BB", "Alpha", W7, 1, _A),
+        ("CC", "Alpha", W1, 1, _A),
+        ("CC", "Alpha", W5, 2, _work(_A, 2)),
+        ("CC", "Alpha", W8, 2, _work(_A, 2)),
+        ("DD", "Alpha", W1, 1, _A),
+        ("DD", "Alpha", W6, 1, _A),
+        ("EE", "Alpha", W1, 1, _A),
+        ("EE", "Alpha", W2, 1, _A),
+        ("EE", "Alpha", W5, 1, _A),
+        ("EE", "Alpha", W5, 2, _work(_A, 2)),
+        ("FF", "Alpha", W1, 1, _A),
+        ("FF", "Alpha", W1, None, _country_work(_A, "FF", 2)),
+        ("GG", "Alpha", W5, 2, _work(_A, 2)),
+        ("GG", "Alpha", W6, 2, _work(_A, 2)),
+        ("HH", "Gamma", W1, 1, _G),
+        ("HH", "Gamma", W2, 1, _G),
+        ("HH", "Gamma", W3, None, _country_work(_G, "HH", 2)),
+        ("HH", "Gamma", W6, None, _country_work(_G, "HH", 2)),
+        ("JJ", "Beta", W2, 1, _B),
+        ("JJ", "Beta", W4, 2, _work(_B, 2)),
+        ("JJ", "Beta", W8, 3, _work(_B, 3)),
+        ("MM", "Hotel", W1, 1, _H),
+        ("MM", "Hotel", W2, 1, _H),
+        ("NN", "India", W1, 1, _I),
+        ("NN", "India", W3, 1, _I),
+        ("AA", "Echo", W1, 1, _E1),
+        ("AA", "Echo", W3, 1, _E2),
+    ],  # fmt: skip
+}
+
 CASES = {
+    "works": WORKS,
     "runtime_normalized_views": VIEWS,
     "weeks_charted": WEEKS,
     "decay_half_life": HALF_LIFE,

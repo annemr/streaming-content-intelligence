@@ -4,4 +4,4 @@ select
     max(week_end) as last_week,
     count(distinct week_end) as weeks,
     count(*) as rows_
-from analytics.fct_title_week_global
+from analysis_pinned.fct_title_week_global

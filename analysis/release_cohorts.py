@@ -94,11 +94,12 @@ def compose(body: str, runs_sql: str, cohort_input_sql: str) -> str:
     return f"{prefix}\n{body}"
 
 
-def main(schema: str = "analytics", out_dir: Path = OUT_DIR, export: Path = EXPORT) -> int:
-    """Run every D query with `analytics.` pointed at `schema`; write results and the export."""
+def main(schema: str = sp.PINNED, out_dir: Path = OUT_DIR, export: Path = EXPORT) -> int:
+    """Run every D query on `schema` (the pinned schema unless a check points it elsewhere);
+    write results and the export."""
 
     def in_schema(sql: str) -> str:
-        return sql.replace("analytics.", f"{schema}.")
+        return sql.replace(f"{sp.PINNED}.", f"{schema}.")
 
     cursor = sp.connect()
     runs_sql = in_schema(sp.read("runs"))

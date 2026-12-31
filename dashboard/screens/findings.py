@@ -23,6 +23,10 @@ st.markdown(
     "after the title's release."
 )
 st.image(data.findings_figure("fig2_weeks_by_quintile"))
+st.caption(
+    "Each dot is the median run in that fifth of first-charted-week hours; the bar spans the "
+    "middle half of runs."
+)
 
 st.subheader("Launch size and staying power are different kinds of success")
 st.markdown(
@@ -30,6 +34,10 @@ st.markdown(
     "ranks runs differently: its top set shares at most one run with any volume metric."
 )
 st.image(data.findings_figure("fig3_spearman_matrix"))
+st.caption(
+    "Each cell compares how two measures rank the same runs: 1 is the same order, 0 is no "
+    "relation, and red means opposite."
+)
 
 st.subheader("The lists can't be compared directly")
 st.markdown(
@@ -37,6 +45,10 @@ st.markdown(
     "medians are the same; the difference comes from fewer one-week runs."
 )
 st.image(data.findings_figure("fig4_weeks_by_list"))
+st.caption(
+    "The tick is the median, the diamond the mean, and the bar the middle half of runs in each "
+    "list."
+)
 
 with st.expander("Numbers", expanded=False):
     cols, rows = data.findings_tsv("q03_q1_spearman")

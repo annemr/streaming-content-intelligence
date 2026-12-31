@@ -68,6 +68,7 @@ markers = [
     "large: slow, memory-heavy integration test; selected by make smoke-large",
     "dbt: needs the stack up and `dbt build` already run; selected by make check-dbt, not smoke",
     "dagster: needs the stack up and Postgres published on 127.0.0.1:55432; selected by make check-dagster",
+    "pinned: needs the stack up and the pinned analysis schema (python -m analysis.pinned create); selected by make check-pinned, not CI",
     "local_data: needs git-ignored local files (data/matching-golden-imdb.tsv); not in CI",
 ]
 # strict = strict_config, strict_markers, strict_xfail, strict_parametrization_ids

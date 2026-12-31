@@ -1,3 +1,4 @@
+# superseded 2026-12-31: kept as the record of the 6-title exclusion. The results now split every name with two works (docs/analysis/merged-works-correction.md).
 # query: analysis/staying_power_check.py --also-exclude The Reunion
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
 # run: 2026-12-24

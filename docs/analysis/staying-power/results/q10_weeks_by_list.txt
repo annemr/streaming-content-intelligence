@@ -1,8 +1,8 @@
 # query: docs/analysis/staying-power/queries/q10_weeks_by_list.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-24
+# run: 2026-12-31
 list	n	weeks_mean	weeks_q1	weeks_median	weeks_q3
-Films (English)	1108	2.502707581227437	1.0	2.0	3.0
-Films (Non-English)	1155	2.4051948051948053	1.0	2.0	3.0
-TV (English)	965	2.849740932642487	1.0	2.0	4.0
+Films (English)	1112	2.4982014388489207	1.0	2.0	3.0
+Films (Non-English)	1163	2.404127257093723	1.0	2.0	3.0
+TV (English)	966	2.846790890269151	1.0	2.0	4.0
 TV (Non-English)	828	3.345410628019324	2.0	2.0	4.0

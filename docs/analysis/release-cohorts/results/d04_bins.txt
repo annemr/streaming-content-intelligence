@@ -1,6 +1,6 @@
 # query: docs/analysis/release-cohorts/queries/d04_bins.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-24
+# run: 2026-12-31
 list	cohort	bin	n	hours_min	hours_max	weeks_q1	weeks_median	weeks_q3	share_one_week
 Films (English)	catalog	1	93	2600000	5500000	1.0	1.0	2.0	0.6989247311827957
 Films (English)	catalog	2	91	5540000	6700000	1.0	1.0	2.0	0.5494505494505495
@@ -14,12 +14,12 @@ Films (English)	new_release	4	100	19360000	33000000	2.0	3.0	4.0	0.01
 Films (English)	new_release	5	100	33100000	148720000	3.75	4.0	6.0	0.0
 Films (Non-English)	catalog	1	20	1120000	1600000	1.0	1.0	1.0	0.85
 Films (Non-English)	catalog	2	22	1700000	2300000	1.0	1.0	2.0	0.6818181818181818
-Films (Non-English)	catalog	3	16	2400000	2850000	1.0	1.0	1.0	0.9375
-Films (Non-English)	catalog	4	19	2880000	4500000	1.0	1.0	2.0	0.5263157894736842
-Films (Non-English)	catalog	5	19	4600000	18900000	2.0	2.0	3.0	0.21052631578947367
+Films (Non-English)	catalog	3	17	2400000	2880000	1.0	1.0	1.0	0.9411764705882353
+Films (Non-English)	catalog	4	19	2970000	4600000	1.0	1.0	2.0	0.5263157894736842
+Films (Non-English)	catalog	5	19	4700000	18900000	2.0	2.0	3.0	0.15789473684210525
 Films (Non-English)	new_release	1	186	1100000	2490000	1.0	1.0	2.0	0.6881720430107527
 Films (Non-English)	new_release	2	192	2500000	3700000	1.0	2.0	2.0	0.4791666666666667
-Films (Non-English)	new_release	3	180	3730000	6200000	2.0	2.0	2.0	0.21666666666666667
+Films (Non-English)	new_release	3	181	3730000	6200000	2.0	2.0	2.0	0.2154696132596685
 Films (Non-English)	new_release	4	184	6300000	11000000	2.0	3.0	3.0	0.016304347826086956
 Films (Non-English)	new_release	5	184	11010000	75860000	3.0	4.0	5.0	0.005434782608695652
 TV (English)	catalog	1	14	1700000	9490000	1.0	1.0	2.0	0.5714285714285714

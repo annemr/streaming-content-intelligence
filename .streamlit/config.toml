@@ -3,5 +3,9 @@
 # "minimal": only options set externally; no developer menu, rerun or Deploy button.
 toolbarMode = "minimal"
 
+[theme]
+# The dashboard is designed on the dark theme; the Findings figures are drawn for it.
+base = "dark"
+
 [browser]
 gatherUsageStats = false
