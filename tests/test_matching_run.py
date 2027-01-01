@@ -106,3 +106,39 @@ def test_top10_gets_the_age_check_when_any_linked_pair_has_a_differing_original(
     assert out[top[0]].differing_original and out[top[0]].original_titles == ()
     assert out[top2[0]].differing_original
     assert not out[top3[0]].differing_original
+
+
+def _schemas(env_extra: dict) -> list[str]:
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    env = {k: v for k, v in os.environ.items() if not k.startswith("SIP_MATCHING_")} | env_extra
+    out = subprocess.run(
+        [sys.executable, "-c", "import matching.run as r; print(r.A); print(r.OUT_SCHEMA)"],
+        cwd=Path(__file__).resolve().parent.parent,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return out.stdout.split()
+
+
+def test_matcher_schemas_default_to_analytics_and_matching():
+    assert _schemas({}) == ["iceberg.analytics", "iceberg.matching"]
+
+
+def test_matcher_schemas_come_from_the_environment():
+    env = {"SIP_MATCHING_INPUT_SCHEMA": "pin_build", "SIP_MATCHING_OUTPUT_SCHEMA": "pin_matching"}
+    assert _schemas(env) == ["iceberg.pin_build", "iceberg.pin_matching"]
+
+
+def test_matcher_schema_names_must_be_plain_identifiers():
+    import subprocess
+
+    import pytest
+
+    with pytest.raises(subprocess.CalledProcessError):
+        _schemas({"SIP_MATCHING_OUTPUT_SCHEMA": "matching; drop table x"})

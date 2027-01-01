@@ -1,0 +1,45 @@
+{
+  "catalogs": [
+    {"user": "analyst", "catalog": "iceberg", "allow": "read-only"},
+    {"user": "analyst", "allow": "none"},
+    {"user": "(?!analyst$).*", "allow": "all"}
+  ],
+  "schemas": [
+    {"user": "analyst", "owner": false},
+    {"user": "(?!analyst$).*", "owner": true}
+  ],
+  "tables": [
+    {
+      "user": "analyst",
+      "catalog": "iceberg",
+      "schema": "analyst_frozen(_test_[0-9]+)?",
+      "privileges": ["SELECT"],
+      "filter": "true"
+    },
+    {"user": "analyst", "privileges": [], "filter": "true"},
+    {
+      "user": "(?!analyst$).*",
+      "privileges": ["SELECT", "INSERT", "DELETE", "UPDATE", "OWNERSHIP", "GRANT_SELECT"]
+    }
+  ],
+  "functions": [
+    {"user": "analyst", "privileges": []},
+    {"user": "(?!analyst$).*", "privileges": ["EXECUTE", "GRANT_EXECUTE", "OWNERSHIP"]}
+  ],
+  "procedures": [
+    {"user": "analyst", "privileges": []},
+    {"user": "(?!analyst$).*", "privileges": ["EXECUTE", "GRANT_EXECUTE"]}
+  ],
+  "queries": [
+    {"user": "analyst", "allow": ["execute"]},
+    {"user": "(?!analyst$).*", "allow": ["execute", "view", "kill"]}
+  ],
+  "system_information": [
+    {"user": "analyst", "allow": []},
+    {"user": "(?!analyst$).*", "allow": ["read"]}
+  ],
+  "authorization": [
+    {"original_user": "analyst", "new_user": ".*", "new_role": ".*", "allow": false},
+    {"original_user": "(?!analyst$).*", "new_user": ".*", "new_role": ".*"}
+  ]
+}

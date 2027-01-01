@@ -2,11 +2,20 @@
 
 Project rule: no skipped tests. A skip (or xfail) is turned into a failure, so a
 test can never silently stop running.
+
+Git's own variables are dropped, because pytest also runs in the pre-commit hook. In a linked
+worktree git sets GIT_DIR for the hook, and every git call of a test would go to that repository.
 """
+
+import os
+import subprocess
 
 import pytest
 
 pytest_plugins = ["pytester"]
+
+for _name in subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).split():
+    os.environ.pop(_name, None)
 
 
 @pytest.hookimpl(wrapper=True)

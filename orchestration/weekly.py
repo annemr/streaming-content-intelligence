@@ -5,6 +5,8 @@
 
 Every run writes data/logs/weekly/<UTC timestamp>.log (git-ignored). Steps:
 1. One run at a time (lock data/.weekly.lock); a second start exits with code 3.
+   Runs only when the folder is on main: on any other branch, or a detached HEAD, it logs the skip
+   and exits with code 4, so an unmerged branch never builds the analytics schema.
 2. Waits up to 10 minutes for Docker (at WSL start it may not be up yet; crontab(5): @reboot runs
    at cron's start, possibly before other daemons). If Trino is down, starts the core stack and
    stops it again at the end, so the machine is left as it was.
@@ -15,7 +17,8 @@ Every run writes data/logs/weekly/<UTC timestamp>.log (git-ignored). Steps:
 5. On failure, opens or updates the GitHub alert issue (orchestration/alert.py). If the alert
    cannot be sent, the log says so and the exit code is 2.
 Any unexpected error in these steps is logged and alerted like a failed run.
-Exit codes: 0 success or nothing to do, 1 the run failed (alert sent), 2 alert not sent, 3 locked.
+Exit codes: 0 success or nothing to do, 1 the run failed (alert sent), 2 alert not sent, 3 locked,
+4 skipped: the folder is not on main (no alert).
 """
 
 import argparse
@@ -49,6 +52,16 @@ def load_env(path: Path = ROOT / ".env") -> dict[str, str]:
                 k, v = line.split("=", 1)
                 values[k.strip()] = v.strip()
     return {**values, **os.environ}
+
+
+def current_branch() -> str:
+    """The branch the folder is on (git symbolic-ref); "HEAD" when HEAD is detached."""
+    proc = subprocess.run(
+        ["git", "-C", str(ROOT), "symbolic-ref", "--short", "-q", "HEAD"],
+        capture_output=True,
+        text=True,
+    )
+    return proc.stdout.strip() if proc.returncode == 0 else "HEAD"
 
 
 def catch_up_needed(last_success_end: datetime | None, now: datetime) -> bool:
@@ -148,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
 
 def _locked(args, env: dict[str, str], log: Log) -> int:
     log(f"weekly refresh ({'catch-up' if args.catch_up else 'scheduled'}); log {log.path}")
+    branch = current_branch()
+    if branch != "main":
+        log(f"skipped: the folder is on branch {branch}, not main; the refresh runs only from main")
+        return 4
     if not _wait_for_docker(log):
         return _alert(env, log, "Docker was not available, so the weekly refresh did not run.")
     started = False

@@ -128,6 +128,8 @@ def main() -> int:
         f"{n(tot['new_release'])} new releases and {n(tot['catalog_titles'])} catalog titles.\n"
         "- **Method:** the staying-power runs, split by the year of the first charted week "
         "against the IMDb start year. Aggregates only; no per-title IMDb value is saved.\n"
+        "- **Pinned:** every query reads only `iceberg.analysis_pinned`, a one-time copy of the "
+        "inputs and title matches with an Iceberg tag on every table (`analysis/pinned.py`).\n"
         f"- **Predictions:** written before any query, in `{PREDICTIONS}`.\n"
         "- **Status:** computed results, then the conclusion in the last section.\n"
     )
@@ -135,10 +137,13 @@ def main() -> int:
     s.append("## Groups\n")
     s.append(
         "The runs are the staying-power analysis's included runs (not cut off by the start or "
-        "end of the data, not one of the 6 merged-work titles). A run's first charted week is "
+        "end of the data; a name that covers two works is two runs). A run's first charted "
+        "week is "
         "its first week in the global Top 10, which may come long after the title's release. "
         "Each run gets one group, in this order:\n\n"
-        "1. **Unmatched:** the title has no IMDb match, or its match has no start year.\n"
+        "1. **Unmatched:** the title has no IMDb match, or its match has no start year. A "
+        "later work of a name has no start year: the match is by title and belongs to the "
+        "first work.\n"
         "2. **Later TV season:** a TV run whose Netflix season title, after the show title (the "
         "whole season title when it does not start with the show title), "
         'holds "Season N", "Part N", "Volume N" or "Chapter N" with N of 2 or more, or is the '

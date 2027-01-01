@@ -1,19 +1,19 @@
 # query: docs/analysis/staying-power/queries/q07_half_life_status.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-24
+# run: 2026-12-31
 list	half_life_status	runs
-Films (English)	dropout	156
+Films (English)	dropout	157
 Films (English)	dropout_unknown	187
 Films (English)	reached	311
-Films (English)	too_few_weeks	454
-Films (Non-English)	dropout	207
-Films (Non-English)	dropout_unknown	151
-Films (Non-English)	reached	410
-Films (Non-English)	too_few_weeks	387
+Films (English)	too_few_weeks	457
+Films (Non-English)	dropout	208
+Films (Non-English)	dropout_unknown	152
+Films (Non-English)	reached	415
+Films (Non-English)	too_few_weeks	388
 TV (English)	dropout	80
-TV (English)	dropout_unknown	192
+TV (English)	dropout_unknown	191
 TV (English)	reached	317
-TV (English)	too_few_weeks	376
+TV (English)	too_few_weeks	378
 TV (Non-English)	dropout	108
 TV (Non-English)	dropout_unknown	236
 TV (Non-English)	reached	290

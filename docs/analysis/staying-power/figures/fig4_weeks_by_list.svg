@@ -17,23 +17,23 @@
 <line x1='690.0' x2='690.0' y1='64' y2='254' stroke='#e3e3e3'/>
 <text x='690.0' y='270.0' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >5</text>
 <text x='160.0' y='97.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (English)</text>
-<g><title>Films (English): n = 1108, mean 2.50, 25th 1, median 2, 75th 3</title>
+<g><title>Films (English): n = 1112, mean 2.50, 25th 1, median 2, 75th 3</title>
 <rect x='274.0' y='84.0' width='208.0' height='18' rx='4' fill='#257de0' fill-opacity='0.45'/>
 <line x1='378.0' x2='378.0' y1='81.0' y2='105.0' stroke='#1757ac' stroke-width='3'/>
-<path d='M430.3 87.0 L436.3 93.0 L430.3 99.0 L424.3 93.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
-<text x='496.0' y='97.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.50, n = 1108</text>
+<path d='M429.8 87.0 L435.8 93.0 L429.8 99.0 L423.8 93.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
+<text x='496.0' y='97.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.50, n = 1112</text>
 <text x='160.0' y='143.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >Films (Non-English)</text>
-<g><title>Films (Non-English): n = 1155, mean 2.41, 25th 1, median 2, 75th 3</title>
+<g><title>Films (Non-English): n = 1163, mean 2.40, 25th 1, median 2, 75th 3</title>
 <rect x='274.0' y='130.0' width='208.0' height='18' rx='4' fill='#257de0' fill-opacity='0.45'/>
 <line x1='378.0' x2='378.0' y1='127.0' y2='151.0' stroke='#1757ac' stroke-width='3'/>
-<path d='M420.1 133.0 L426.1 139.0 L420.1 145.0 L414.1 139.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
-<text x='496.0' y='143.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.41, n = 1155</text>
+<path d='M420.0 133.0 L426.0 139.0 L420.0 145.0 L414.0 139.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
+<text x='496.0' y='143.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.40, n = 1163</text>
 <text x='160.0' y='189.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (English)</text>
-<g><title>TV (English): n = 965, mean 2.85, 25th 1, median 2, 75th 4</title>
+<g><title>TV (English): n = 966, mean 2.85, 25th 1, median 2, 75th 4</title>
 <rect x='274.0' y='176.0' width='312.0' height='18' rx='4' fill='#257de0' fill-opacity='0.45'/>
 <line x1='378.0' x2='378.0' y1='173.0' y2='197.0' stroke='#1757ac' stroke-width='3'/>
-<path d='M466.4 179.0 L472.4 185.0 L466.4 191.0 L460.4 185.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
-<text x='600.0' y='189.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.85, n = 965</text>
+<path d='M466.1 179.0 L472.1 185.0 L466.1 191.0 L460.1 185.0 Z' fill='#191919' stroke='#ffffff' stroke-width='1.5'/></g>
+<text x='600.0' y='189.0' font-size='10' fill='#666666' text-anchor='start' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >mean 2.85, n = 966</text>
 <text x='160.0' y='235.0' font-size='12' fill='#191919' text-anchor='end' font-weight='normal' font-family='system-ui, -apple-system, Segoe UI, sans-serif' >TV (Non-English)</text>
 <g><title>TV (Non-English): n = 828, mean 3.35, 25th 2, median 2, 75th 4</title>
 <rect x='378.0' y='222.0' width='208.0' height='18' rx='4' fill='#257de0' fill-opacity='0.45'/>

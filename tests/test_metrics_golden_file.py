@@ -69,6 +69,7 @@ def test_the_checks_can_fail():
 
 def test_every_metric_has_a_case():
     assert set(golden_metrics.CASES) == {
+        "works",
         "runtime_normalized_views",
         "weeks_charted",
         "decay_half_life",
@@ -77,3 +78,16 @@ def test_every_metric_has_a_case():
         "catalog_share",
         "weekly_hours",
     }
+
+
+def test_works_rows_are_unique_on_the_staging_grain():
+    given = golden_metrics.WORKS["given"]
+    assert _duplicates(given["stg_netflix_top10_global"], ["week", "category", "weekly_rank"]) == []
+    country = given["stg_netflix_top10_countries"]
+    assert _duplicates(country, ["country_iso2", "week", "category", "weekly_rank"]) == []
+
+
+def test_works_expect_one_row_per_input_row():
+    given = golden_metrics.WORKS["given"]
+    assert len(golden_metrics.WORKS["expect_global"]) == len(given["stg_netflix_top10_global"])
+    assert len(golden_metrics.WORKS["expect_country"]) == len(given["stg_netflix_top10_countries"])

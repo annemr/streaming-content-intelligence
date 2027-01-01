@@ -1,12 +1,12 @@
 # query: docs/analysis/staying-power/queries/q09_half_life_subset.sql
 # data: Netflix global Top 10, weeks ending 2021-07-04 to 2026-12-06
-# run: 2026-12-24
+# run: 2026-12-31
 list	has_half_life	n	hours_q1	hours_median	hours_q3
-Films (English)	False	641	5630000.0	7100000.0	9150000.0
-Films (English)	True	467	11200000.0	17800000.0	30900000.0
-Films (Non-English)	False	538	2000000.0	2500000.0	3400000.0
-Films (Non-English)	True	617	4900000.0	7800000.0	12700000.0
-TV (English)	False	568	5600000.0	11035000.0	17000000.0
+Films (English)	False	644	5645000.0	7100000.0	9200000.0
+Films (English)	True	468	11200000.0	17865000.0	30900000.0
+Films (Non-English)	False	540	1995000.0	2500000.0	3400000.0
+Films (Non-English)	True	623	4950000.0	7800000.0	12700000.0
+TV (English)	False	569	5600000.0	11000000.0	17000000.0
 TV (English)	True	397	20500000.0	32300000.0	55900000.0
 TV (Non-English)	False	430	5025000.0	8200000.0	11492500.0
 TV (Non-English)	True	398	12022500.0	17720000.0	27995000.0

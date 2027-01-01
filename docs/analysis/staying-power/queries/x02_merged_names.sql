@@ -5,8 +5,8 @@ select
     f.show_title,
     f.category as list,
     count(*) as difference_rows
-from analytics.rpt_cumulative_weeks_differences as d
-inner join analytics.fct_title_week_global as f
+from analysis_pinned.rpt_cumulative_weeks_differences as d
+inner join analysis_pinned.fct_title_week_global as f
     on
         d.title_key = f.title_key
         and d.season_key = f.season_key

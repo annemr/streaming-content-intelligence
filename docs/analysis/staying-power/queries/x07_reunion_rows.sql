@@ -10,15 +10,15 @@ select
     r.cumulative_weeks_recomputed as recomputed_running_count,
     w.weeks_charted,
     h.half_life_status
-from analytics.fct_title_week_global as f
-inner join analytics.mtr_title_week_running_weeks as r
+from analysis_pinned.fct_title_week_global as f
+inner join analysis_pinned.mtr_title_week_running_weeks as r
     on
         f.title_key = r.title_key
         and f.season_key = r.season_key
         and f.week_end = r.week_end
-inner join analytics.mtr_run_weeks_charted as w
+inner join analysis_pinned.mtr_run_weeks_charted as w
     on f.title_key = w.title_key and f.season_key = w.season_key
-inner join analytics.mtr_run_half_life as h
+inner join analysis_pinned.mtr_run_half_life as h
     on f.title_key = h.title_key and f.season_key = h.season_key
 where f.show_title = 'The Reunion'
 order by f.week_end

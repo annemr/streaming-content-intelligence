@@ -8,6 +8,7 @@ Each table is written as <name>__new, then swapped in, so a crash never leaves a
 """
 
 import json
+import os
 import re
 import resource
 import sys
@@ -22,8 +23,18 @@ from ingestion.trino_load import LANDING_SCHEMA, Trino
 from matching.engine import Decision, ImdbTitle, NetflixTitle, decide, top10_title, www_title
 from matching.keys import normalize, strip_suffixes, title_keys
 
-A = "iceberg.analytics"
-OUT_SCHEMA = "iceberg.matching"
+
+def _schema(variable: str, default: str) -> str:
+    """iceberg.<schema>: the schema from the environment variable, else the default. The pinned
+    analysis (analysis/pinned.py) points both at its own schemas; normal runs use the defaults."""
+    name = os.environ.get(variable, default)
+    if not re.fullmatch(r"[a-z_][a-z0-9_]*", name):
+        raise SystemExit(f"{variable}={name!r} is not a plain schema name")
+    return f"iceberg.{name}"
+
+
+A = _schema("SIP_MATCHING_INPUT_SCHEMA", "analytics")
+OUT_SCHEMA = _schema("SIP_MATCHING_OUTPUT_SCHEMA", "matching")
 ROOT = Path(__file__).resolve().parent.parent
 OVERRIDES = ROOT / "data/matching-overrides.tsv"  # reviewed decisions, git-ignored
 

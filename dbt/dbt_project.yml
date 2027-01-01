@@ -22,6 +22,9 @@ test-paths: ["tests"]
 vars:
   use_fixtures: false
   raw_schema: raw
+  # matching_schema: the matcher's output schema when not in fixture mode; the pinned analysis
+  # (analysis/pinned.py) builds on its own copy.
+  matching_schema: matching
 
 # tag sample: the plumbing sample (check-dbt only). tag fixture: the fixture raw tables.
 models:

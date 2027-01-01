@@ -11,7 +11,7 @@ with data_window as (
     select
         min(week_end) as first_week,
         max(week_end) as last_week
-    from analytics.fct_title_week_global
+    from analysis_pinned.fct_title_week_global
 ),
 
 numbered as (
@@ -26,7 +26,7 @@ numbered as (
         row_number() over (
             partition by title_key, season_key order by week_end
         ) as week_number
-    from analytics.fct_title_week_global
+    from analysis_pinned.fct_title_week_global
 ),
 
 reach as (
@@ -34,7 +34,7 @@ reach as (
         title_key,
         season_key,
         count(distinct country_iso2) as countries
-    from analytics.fct_title_week_country_rank
+    from analysis_pinned.fct_title_week_country_rank
     group by title_key, season_key
 ),
 
@@ -50,11 +50,9 @@ per_run as (
         sum(n.weekly_hours_viewed) as total,
         min(n.week_end) = arbitrary(d.first_week)
         or max(n.week_end) = arbitrary(d.last_week) as censored,
-        bool_or(
-            n.show_title in (
-                'Dhamaka', 'Noise', 'Aftermath', 'Dragon', 'Kingdom', 'The Mummy'
-            )
-        ) as merged
+        -- No merged works since 2026-12-31: the fact tables split a name's works where
+        -- Netflix's running count restarts at 1 (checked apart from this query).
+        bool_or(false) as merged
     from numbered as n
     cross join data_window as d
     group by n.title_key, n.season_key
@@ -75,7 +73,7 @@ checked as (
         coalesce(r.countries, 0) as countries,
         not p.censored and not p.merged as included
     from per_run as p
-    left join analytics.mtr_run_half_life as h
+    left join analysis_pinned.mtr_run_half_life as h
         on p.title_key = h.title_key and p.season_key = h.season_key
     left join reach as r
         on p.title_key = r.title_key and p.season_key = r.season_key

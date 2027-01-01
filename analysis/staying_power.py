@@ -8,7 +8,7 @@ Every query in docs/analysis/staying-power/queries/ reads two relations:
 `compose` puts the two in front of a query as CTEs. The golden test (tests/integration/
 test_staying_power_golden.py) swaps runs.sql for a hand-built table.
 
-Run (repo root, stack up, dbt built in `analytics`):
+Run (repo root, stack up, `iceberg.analysis_pinned` made by analysis/pinned.py):
     uv run python -m analysis.staying_power
 Each query's output goes to docs/analysis/staying-power/results/<query>.txt. A per-run export for
 the independent check and the scatter goes to data/staying-power/runs.tsv (git-ignored).
@@ -20,6 +20,8 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+
+from analysis.pinned import PINNED
 
 ROOT = Path(__file__).resolve().parent.parent
 QUERY_DIR = ROOT / "docs" / "analysis" / "staying-power" / "queries"
@@ -76,8 +78,9 @@ RUNS_COLUMNS = [
     "merged_work",
 ]
 
-# The 6 merged-work titles, excluded until staging can split them (docs/limitations.md).
-MERGED_WORK_TITLES = ["Dhamaka", "Noise", "Aftermath", "Dragon", "Kingdom", "The Mummy"]
+# Merged-work titles excluded from the analysis. Empty since 2026-12-31: the fact tables split a key
+# into works where Netflix's running count restarts, so no run holds two works.
+MERGED_WORK_TITLES: list[str] = []
 
 
 def read(name: str) -> str:
@@ -143,10 +146,11 @@ def _git(*args: str) -> str:
 
 
 def connect():
+    """The analysis reads only the pinned schema (analysis/pinned.py)."""
     import trino
 
     return trino.dbapi.connect(
-        host="127.0.0.1", port=8080, user="staying-power", catalog="iceberg", schema="analytics"
+        host="127.0.0.1", port=8080, user="staying-power", catalog="iceberg", schema=PINNED
     ).cursor()
 
 

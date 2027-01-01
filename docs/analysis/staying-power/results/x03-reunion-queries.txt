@@ -1,3 +1,4 @@
+# superseded 2026-12-31: kept as the record of the 6-title exclusion. The results now split every name with two works (docs/analysis/merged-works-correction.md).
 select count(*) from analytics.rpt_cumulative_weeks_differences
 select _load_id, min(week), max(week), count(*) from raw.netflix_top10_global group by _load_id order by _load_id
 select _load_id, week, category, weekly_rank, show_title, season_title, cumulative_weeks_in_top_10, runtime from raw.netflix_top10_global where show_title = 'The Reunion' order by _load_id, week

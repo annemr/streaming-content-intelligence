@@ -23,7 +23,8 @@ models:
   - name: dim_season
     description: >
       Grain: one row per season_key: each Top 10 (title_key, season title)
-      (G1 B: a global season sits under its language-group key), plus one "not applicable" member per dim_title row.
+      (G1 B: a global season sits under its language-group key), plus one "not applicable" member per dim_title row,
+      plus one member per later work of a key (work_number > 1).
     columns:
       - name: season_key
         data_tests: [unique, not_null]
@@ -75,6 +76,12 @@ models:
         data_tests:
           - not_null
           - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+      - name: work_number
+        description: >
+          1, or n for the n-th work under one (title_key, season key): a new work starts in a
+          week where Netflix's running count is 1 after the key's first week (per country in the
+          country lists). Work n > 1 has its own season_key.
+        data_tests: [not_null]
 
   - name: fct_title_week_country_rank
     description: "Grain: one row per (country_iso2, week_end, category, weekly_rank)."
@@ -99,6 +106,13 @@ models:
         data_tests:
           - not_null
           - relationships: {arguments: {to: "ref('dim_season')", field: season_key}}
+      - name: work_number
+        description: >
+          The global work this country stretch belongs to: a country's weeks of a key split at
+          that country's own restarts, and each stretch goes to the global work that most recently
+          started by its first week (1 if none had). NULL for a country-only work: the stretch's
+          work already owns an earlier stretch in that country, so it counts toward no global run
+          and has its own season_key.
 
   - name: fct_title_halfyear
     description: >

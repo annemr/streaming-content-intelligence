@@ -13,7 +13,7 @@ with earlier as (
         runtime,
         weekly_views,
         cumulative_weeks_in_top_10
-    from raw.netflix_top10_global
+    from analysis_pinned.raw_netflix_top10_global
     where _load_id = 'netflix_top10_global-37fbd92dcf9b8c43'
 ),
 
@@ -28,7 +28,7 @@ later as (
         runtime,
         weekly_views,
         cumulative_weeks_in_top_10
-    from raw.netflix_top10_global
+    from analysis_pinned.raw_netflix_top10_global
     where
         _load_id = 'netflix_top10_global-678d351229928c6f'
         and week <= '2026-11-29'

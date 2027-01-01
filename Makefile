@@ -24,7 +24,7 @@ export DBT_TRINO_HOST := $(TRINO_HOST)
 export DBT_TRINO_PORT := $(TRINO_PORT)
 DBT_FLAGS := --project-dir dbt --profiles-dir dbt
 
-.PHONY: help setup sync lint test dbt-parse trino-up check check-dbt check-dagster transform transform-dev match match-golden semantic dashboard weekly schedule-install docs all env up down smoke smoke-large download ingest ingest-imdb imdb-retention backfill
+.PHONY: help setup sync lint test dbt-parse trino-up check check-dbt check-pinned check-dagster transform transform-dev match match-golden semantic dashboard weekly schedule-install docs all env up down smoke smoke-large download ingest ingest-imdb imdb-retention backfill
 
 help:
 	@echo "Targets: setup sync lint test dbt-parse check check-dbt check-dagster transform transform-dev match match-golden semantic dashboard weekly schedule-install docs all env up down smoke smoke-large download ingest ingest-imdb imdb-retention backfill"
@@ -77,6 +77,13 @@ check-dbt: trino-up sync
 	$(UV) run dbt seed $(DBT_FLAGS) --select tag:fixture --vars '{use_fixtures: true}'
 	$(UV) run dbt build $(DBT_FLAGS) --exclude tag:fixture --vars '{use_fixtures: true}'
 	$(UV) run pytest -m dbt tests/integration
+
+# The pinned analysis schema (analysis/pinned.py): the copy still matches its manifest and tag, and
+# Trino's plan for every published analysis query reads only that schema. Needs the stack up and
+# the pinned schema made; not in CI, which has no real data.
+check-pinned: trino-up sync
+	$(UV) run python -m analysis.pinned verify
+	$(UV) run pytest -m pinned tests/integration
 
 # Dagster CLI materialization on the host, run storage in the `dagster` database on Postgres.
 check-dagster: trino-up sync
@@ -183,7 +190,7 @@ env:
 # Needs the stack up (`make up`). Runs the tests marked `integration`, minus the slow `large` ones.
 smoke: sync
 	bash scripts/smoke.sh
-	$(UV) run pytest -m "integration and not large and not dbt and not dagster" tests/integration
+	$(UV) run pytest -m "integration and not large and not dbt and not dagster and not pinned" tests/integration
 
 # TPC-H sf1 lineitem CTAS: multipart write to Garage. Memory heavy.
 smoke-large: sync

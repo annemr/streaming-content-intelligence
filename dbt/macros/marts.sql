@@ -33,3 +33,12 @@
 {% macro www_title_key(title_english, title_original) -%}
     {{ sip_key(["'www'", title_english, title_original]) }}
 {%- endmacro %}
+
+{#- A work's season key. Work 1 keeps the season key; a later work of the same key
+    (Netflix's running count restarted) gets its own. -#}
+{% macro work_season_key(season_key, work_number) -%}
+    case
+        when {{ work_number }} = 1 then {{ season_key }}
+        else {{ sip_key(["'work'", season_key, work_number]) }}
+    end
+{%- endmacro %}

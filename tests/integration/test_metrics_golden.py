@@ -43,6 +43,36 @@ INPUT_COLUMNS = {
         "season_key": "varchar",
     },
     "dim_country": {"country_iso2": "varchar"},
+    # The works case: the fact tables' own inputs.
+    "stg_netflix_top10_global": {
+        "week": "date",
+        "category": "varchar",
+        "weekly_rank": "integer",
+        "show_title": "varchar",
+        "content_type": "varchar",
+        "language_group": "varchar",
+        "season_title": "varchar",
+        "weekly_hours_viewed": "bigint",
+        "runtime_hours": "double",
+        "weekly_views": "bigint",
+        "cumulative_weeks_in_top_10": "integer",
+    },
+    "stg_netflix_top10_countries": {
+        "country_iso2": "varchar",
+        "week": "date",
+        "category": "varchar",
+        "weekly_rank": "integer",
+        "show_title": "varchar",
+        "content_type": "varchar",
+        "season_title": "varchar",
+        "cumulative_weeks_in_top_10": "integer",
+    },
+    "int_top10_title_keys": {
+        "show_title": "varchar",
+        "content_type": "varchar",
+        "title_key": "varchar",
+        "is_resolved_key": "boolean",
+    },
     "fct_title_halfyear": {
         "report_period": "varchar",
         "title_key": "varchar",
@@ -53,6 +83,7 @@ INPUT_COLUMNS = {
 }
 
 MODELS = {
+    "works": ["fct_title_week_global", "fct_title_week_country_rank"],
     "runtime_normalized_views": ["mtr_title_week_views"],
     "weeks_charted": [
         "mtr_run_weeks_charted",
@@ -68,6 +99,18 @@ MODELS = {
 
 # (model, output columns in the golden tuple order, golden key)
 CHECKS = {
+    "works": [
+        (
+            "fct_title_week_global",
+            "show_title, cast(week_end as varchar), work_number, season_key",
+            "expect_global",
+        ),
+        (
+            "fct_title_week_country_rank",
+            "country_iso2, show_title, cast(week_end as varchar), work_number, season_key",
+            "expect_country",
+        ),
+    ],
     "runtime_normalized_views": [
         (
             "mtr_title_week_views",

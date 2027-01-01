@@ -12,7 +12,9 @@ Numbers only: titles state what is plotted, never what it means.
 from __future__ import annotations
 
 import math
+import sys
 from html import escape
+from pathlib import Path
 
 from analysis.staying_power import OUT_DIR, ROOT, read_tsv
 from analysis.staying_power_check import METRICS, _val, load_runs
@@ -21,8 +23,32 @@ FIG_DIR = ROOT / "docs" / "analysis" / "staying-power" / "figures"
 LISTS = ["Films (English)", "Films (Non-English)", "TV (English)", "TV (Non-English)"]
 
 # Reference palette (dataviz skill, references/palette.md): light surface, text inks, blue.
-SURFACE, INK, INK2, GRID = "#ffffff", "#191919", "#666666", "#e3e3e3"
-BLUE, BLUE_DARK, RED, MID = "#257de0", "#1757ac", "#ec4647", "#efefef"
+# LIGHT draws the published figures. DARK draws the dashboard's copies (--dashboard): no
+# background box, so they sit on Streamlit's dark background (#171614, theme.backgroundColor
+# default for base "dark" in Streamlit 1.67.0), lighter inks and blues, and no source line (the
+# page gives a plain caption instead). The diverging poles keep white cell text at 4.5:1 or more.
+LIGHT = {
+    "SURFACE": "#ffffff", "BOX": "#ffffff", "INK": "#191919", "INK2": "#666666",
+    "GRID": "#e3e3e3", "BLUE": "#257de0", "BLUE_DARK": "#1757ac", "RED": "#ec4647",
+    "MID": "#efefef", "DIV_POS": "#1757ac", "DIV_NEG": "#ec4647", "STRONG_INK": "#ffffff",
+    "SOURCES": True,
+}  # fmt: skip
+DARK = {
+    "SURFACE": "#171614", "BOX": None, "INK": "#fafafa", "INK2": "#b4b2ad",
+    "GRID": "#3a3935", "BLUE": "#3b7fd4", "BLUE_DARK": "#9cc6f7", "RED": "#f06b6b",
+    "MID": "#3a3935", "DIV_POS": "#2f6fc4", "DIV_NEG": "#c94545", "STRONG_INK": "#ffffff",
+    "SOURCES": False,
+}  # fmt: skip
+SURFACE = BOX = INK = INK2 = GRID = BLUE = BLUE_DARK = RED = MID = DIV_POS = DIV_NEG = ""
+STRONG_INK = ""
+SOURCES = True
+
+
+def use(theme: dict) -> None:
+    globals().update(theme)
+
+
+use(LIGHT)
 FONT = "font-family='system-ui, -apple-system, Segoe UI, sans-serif'"
 
 METRIC_LABEL = {
@@ -41,14 +67,16 @@ def saved(name: str) -> list[dict]:
     return [dict(zip(cols, map(_val, r), strict=True)) for r in rows]
 
 
-def text(x, y, s, size=12, fill=INK, anchor="start", weight="normal", extra=""):
+def text(x, y, s, size=12, fill=None, anchor="start", weight="normal", extra=""):
+    fill = INK if fill is None else fill
     return (
         f"<text x='{x:.1f}' y='{y:.1f}' font-size='{size}' fill='{fill}' "
         f"text-anchor='{anchor}' font-weight='{weight}' {FONT} {extra}>{escape(str(s))}</text>"
     )
 
 
-def line(x1, y1, x2, y2, stroke=GRID, extra=""):
+def line(x1, y1, x2, y2, stroke=None, extra=""):
+    stroke = GRID if stroke is None else stroke
     return (
         f"<line x1='{x1:.1f}' y1='{y1:.1f}' x2='{x2:.1f}' y2='{y2:.1f}' stroke='{stroke}' {extra}/>"
     )
@@ -58,7 +86,8 @@ def svg(w, h, body, title, desc):
     return (
         f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' "
         f"viewBox='0 0 {w} {h}' role='img'>\n<title>{escape(title)}</title>\n"
-        f"<desc>{escape(desc)}</desc>\n<rect width='{w}' height='{h}' fill='{SURFACE}'/>\n"
+        f"<desc>{escape(desc)}</desc>\n"
+        + (f"<rect width='{w}' height='{h}' fill='{BOX}'/>\n" if BOX else "")
         + "\n".join(body)
         + "\n</svg>\n"
     )
@@ -171,17 +200,18 @@ def fig_scatter() -> str:
                 extra=f"transform='rotate(-90 {ox - 40} {oy + ph / 2})'",
             )
         )
-    body.append(
-        text(
-            ml,
-            H - 10,
-            "Labels: the 5 included runs with the most weeks charted (ties: more "
-            "first-charted-week hours, then title), weeks in brackets. "
-            "Source: data/staying-power/runs.tsv.",
-            10,
-            INK2,
+    if SOURCES:
+        body.append(
+            text(
+                ml,
+                H - 10,
+                "Labels: the 5 included runs with the most weeks charted (ties: more "
+                "first-charted-week hours, then title), weeks in brackets. "
+                "Source: data/staying-power/runs.tsv.",
+                10,
+                INK2,
+            )
         )
-    )
     return svg(
         W,
         H,
@@ -260,16 +290,17 @@ def fig_bins() -> str:
                 extra=f"transform='rotate(-90 {ox - 40} {oy + ph / 2})'",
             )
         )
-    body.append(
-        text(
-            ml,
-            H - 10,
-            "Source: docs/analysis/staying-power/results/q05_q1_bins.txt "
-            "(bin = quintile of first-charted-week hours by competition rank).",
-            10,
-            INK2,
+    if SOURCES:
+        body.append(
+            text(
+                ml,
+                H - 10,
+                "Source: docs/analysis/staying-power/results/q05_q1_bins.txt "
+                "(bin = quintile of first-charted-week hours by competition rank).",
+                10,
+                INK2,
+            )
         )
-    )
     return svg(
         W,
         H,
@@ -286,7 +317,7 @@ def diverging(r: float) -> str:
         cb = [int(b[i : i + 2], 16) for i in (1, 3, 5)]
         return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(ca, cb, strict=True))
 
-    return mix(MID, BLUE_DARK, r) if r >= 0 else mix(MID, RED, -r)
+    return mix(MID, DIV_POS, r) if r >= 0 else mix(MID, DIV_NEG, -r)
 
 
 def fig_matrix() -> str:
@@ -329,7 +360,7 @@ def fig_matrix() -> str:
                     continue
                 rho = r["spearman_rho"]
                 fill = diverging(rho)
-                ink = SURFACE if abs(rho) > 0.55 else INK
+                ink = STRONG_INK if abs(rho) > 0.55 else INK
                 tip = (
                     f"{METRIC_LABEL[METRICS[b]]} vs {METRIC_LABEL[METRICS[a]]}: rho "
                     f"{rho:.3f}, n = {r['n']}"
@@ -355,17 +386,18 @@ def fig_matrix() -> str:
                     extra=f"transform='rotate(-40 {x} {y})'",
                 )
             )
-    body.append(
-        text(
-            ml,
-            H - 10,
-            "Source: docs/analysis/staying-power/results/q06_metric_pairs.txt. "
-            "Half-life: runs with status reached or dropout. First-charted-week views: from "
-            "2023-06-18.",
-            10,
-            INK2,
+    if SOURCES:
+        body.append(
+            text(
+                ml,
+                H - 10,
+                "Source: docs/analysis/staying-power/results/q06_metric_pairs.txt. "
+                "Half-life: runs with status reached or dropout. First-charted-week views: from "
+                "2023-06-18.",
+                10,
+                INK2,
+            )
         )
-    )
     return svg(
         W,
         H,
@@ -434,15 +466,16 @@ def fig_weeks_by_list() -> str:
             )
         )
     body.append(text(ml + pw / 2, mt + len(LISTS) * rowh + 34, "Weeks charted", 11, INK2, "middle"))
-    body.append(
-        text(
-            20,
-            H - 10,
-            "Source: docs/analysis/staying-power/results/q10_weeks_by_list.txt.",
-            10,
-            INK2,
+    if SOURCES:
+        body.append(
+            text(
+                20,
+                H - 10,
+                "Source: docs/analysis/staying-power/results/q10_weeks_by_list.txt.",
+                10,
+                INK2,
+            )
         )
-    )
     return svg(
         W,
         H,
@@ -452,7 +485,37 @@ def fig_weeks_by_list() -> str:
     )
 
 
+DASHBOARD = [
+    ("fig2_weeks_by_quintile.svg", "fig_bins"),
+    ("fig3_spearman_matrix.svg", "fig_matrix"),
+    ("fig4_weeks_by_list.svg", "fig_weeks_by_list"),
+]
+
+
+def dashboard(out: Path) -> None:
+    """The dashboard's dark copies of figures 2 to 4, from the saved outputs only (figure 1 needs
+    the per-run export and is not on the dashboard)."""
+    out.mkdir(parents=True, exist_ok=True)
+    use(DARK)
+    try:
+        for name, make in DASHBOARD:
+            (out / name).write_text(globals()[make](), encoding="utf-8")
+            print(f"wrote {name}")
+    finally:
+        use(LIGHT)
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["--dashboard"]:
+        dashboard(Path(sys.argv[2]) if len(sys.argv) > 2 else FIG_DIR / "dashboard")
+        return 0
+    if sys.argv[1:2] == ["--light-to"]:
+        # Light figures 2 to 4 to another folder, to compare with the published ones.
+        out = Path(sys.argv[2])
+        out.mkdir(parents=True, exist_ok=True)
+        for name, make in DASHBOARD:
+            (out / name).write_text(globals()[make](), encoding="utf-8")
+        return 0
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     for name, make in [
         ("fig1_scatter_week_one_vs_weeks.svg", fig_scatter),
